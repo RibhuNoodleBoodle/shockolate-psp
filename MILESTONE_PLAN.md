@@ -172,13 +172,13 @@ Use M04 device result to open one sink, preallocate voice handles and mix ring. 
 
 Verified 2026-12-19 — `port/audio.h`, `port/psp/audio.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M21.cmake` passed: single-sink `48000 Hz` stereo S16 mixer using native `sceAudioSRCChReserve`/`sceAudioSRCOutputBlocking`/`sceAudioSRCChRelease` (`pspaudio`, zero `libSDL2.a`/`libGL.a`/`libUI_LIB.a` in `shockolate_psp.map`), 16 generation-tagged preallocated voices + 4096-frame mix/aux rings + borrowed/copied sample ownership, close & clean device reopen (`open=2 reopen=1`), invalid/stale handle safety (`inv=4`), impulse stereo panning & staggered concurrent timing (`l=964347 rl=7654 conc=964417/723464 r=723330 crc=0xd80386bb`), underflow zero-silence padding (`und=3 sil=448`), and suspend ring drain (`drain=1`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M21_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M22 Renderer profile decision.
 
-## M22 Renderer profile decision
+## M22 Renderer profile decision (PASSED)
 
 After M21, inspect src/MacSrc/OpenGL.cc draw_vertex and opengl_bitmap, src/GameSrc/frpipe.c. Deliver port/psp/ge_metrics.c, port/renderer-decision.md.
 
 Time dense world and HUD separately, capture state transitions and upload bytes. Evaluate indexed route against budget. If draw-bound specify isolated ordered batch experiment for approval before replacing any path.
 
-Pass when verified — Publish measurements and retain working fallback, reject incomplete traces. Block dependent performance signoff if new renderer work required. Risk — Premature optimization. Hand off to M23 Speech and cutscenes.
+Verified 2026-12-19 — `port/psp/ge_metrics.c`, `port/renderer-decision.md`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M22.cmake` passed: separate dense world (`fr_render`) vs HUD (`2D_LIB`/`PortCanvas`) vs GE present (`GU_PSM_T8` `131072` B + `1024` B CLUT vs `CPU16` `262144` B fallback, `strips=1`, `st_hud=5`, `st_pres=3`, `crc=0x16e46d57`) profiling, incomplete-trace rejection (`rej=3`), and draw-bound blocking (`db_blk=1`): host (`world_us=2436 hud_us=10 t8_us=10624 cpu16_us=6949 total_us=13070 b30=1 b60=1`) and `PPSSPPHeadless v2.0.1` (`world_us=16535 hud_us=94 t8_us=64164 cpu16_us=46578 total_us=80793 b30=0 b60=0`, matching `GM_PROFILE` byte-for-byte, `M22_TEST_EXIT=0`). Working `T8_CLUT` and `CPU16_FALLBACK` paths retained; dependent performance signoff flagged blocked (`route=BATCH_EXPERIMENT`) with isolated ordered batch experiment specified in `port/renderer-decision.md`. Physical PSP hardware remains pending device availability. Handed off to M23 Speech and cutscenes.
 
 ## M23 Speech and cutscenes
 
