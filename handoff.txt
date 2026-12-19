@@ -1,13 +1,13 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01–M22 (`6b490ad`..`fcb9109`) pushed to origin/main.
-Current M23 Speech and cutscenes PASSED; handing off to M24 Music sequencing.
-M23 files added/updated: port/stream.h, port/psp/stream.c, port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M23.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M23.build.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
+M01–M23 (`6b490ad`..`aa37802`) pushed to origin/main.
+Current M24 Music sequencing PASSED; handing off to M25 Persistence and preferences.
+M24 files added/updated: port/music.h, port/psp/music.c, port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M24.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M24.build.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
 Constraint: PSP rendering is 100% native GE (sceGu/sceGe) with zero OpenGL wrapper (no libGL/libSDL2/libpspvram in shockolate_psp).
 GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
-M23 verified: desktop systemshock build (EXIT 0), cmake --build .port/psp (EXIT 0, 790968-byte EBOOT ELF), M23.cmake (M23_TEST_EXIT=0: host/PPSSPPHeadless v2.0.1 byte-for-byte parity on STREAM_INTRO: frames=10 drift=0 pause=1 pal=4/3 pres=0x3aef8b3b and STREAM_LOG: trunc=1 skip=1 alog_ms=384 bufs=0 crc=0xc698a556, zero libUI_LIB.a/OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware test pending device availability.
-Single next task: execute implementation_prompts/24_music_sequencing.md to inspect src/MacSrc/Xmi.c (MyThread, ShutdownReadXMI), src/MusicSrc/MusicDevice.c, and src/GameSrc/musicai.c, connect theme changes to XMI scheduler, measure ADLMIDI cost and route synthesis into M21 PortAudioSystem sink with bounded sync and shutdown join, create port/music.h and port/psp/music.c, update targets.cmake/CMakeLists.txt/main.c, and create port/tests/M24.cmake. From root run:
+M24 verified: desktop systemshock build (EXIT 0), cmake --build .port/psp (EXIT 0, 1367356-byte EBOOT ELF with shockolate_psp_adlmidi), M24.cmake (M24_TEST_EXIT=0: host/PPSSPPHeadless v2.0.1 byte-for-byte parity on MUSIC_SEQ: sw=1 notes=4/2 drift_ms=1 samps=9216 bank_rej=1 join=1 crc=0x8fe25f6c, dosbox=2184 us vs nuked=28910 us > 21333 us budget on PSP, downshift=1, zero libUI_LIB.a/OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware test pending device availability.
+Single next task: execute implementation_prompts/25_persistence_and_preferences.md to inspect src/GameSrc/gamewrap.c (save_game), saveload.c (save_current_map), and src/MacSrc/Prefs.c (GetPrefsPathFilename), redirect settings & current archive to writable tree, preserve enhanced PlayerLayout_M64 & legacy PlayerLayout_M32 decoder, implement temp-sibling atomic write + verify + backup recovery in port/storage.h and port/psp/storage.c, update targets.cmake/CMakeLists.txt/main.c, and create port/tests/M25.cmake. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
@@ -15,4 +15,4 @@ export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
 cmake --build .port/desktop --target systemshock -j4
 psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release
 cmake --build .port/psp -j4
-cmake -P port/tests/M24.cmake
+cmake -P port/tests/M25.cmake

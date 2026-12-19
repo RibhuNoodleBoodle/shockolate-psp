@@ -188,13 +188,13 @@ Stream bounded speech items and movie chunks into same sink. Drive palette frame
 
 Verified 2026-12-19 — `port/stream.h`, `port/psp/stream.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M23.cmake` passed: bounded U8-mono-to-48kHz-stereo streaming into the M21 `PortAudioSystem` sink (zero `libSDL2.a`/`libGL.a`/`libUI_LIB.a` in `shockolate_psp.map`), Intro cutscene driving 10 palette+video frames against audio sample clock with `0`-frame A/V drift + pause freeze + EOF buffer cleanup & palette restore (`frames=10 drift=0 pause=1 pal=4/3 pres=0x3aef8b3b`), truncated input cleanup (`trunc=1`), mid-cutscene skip buffer release & palette restore (`skip=1`), and audiolog speech EOF (`alog_ms=384 bufs=0 crc=0xc698a556`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M23_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M24 Music sequencing.
 
-## M24 Music sequencing
+## M24 Music sequencing (PASSED)
 
 After M23, inspect src/MacSrc/Xmi.c MyThread and ShutdownReadXMI, src/MusicSrc/MusicDevice.c, src/GameSrc/musicai.c. Deliver port/psp/music.c, port/music.h.
 
 Connect theme changes to XMI scheduler, measure ADLMIDI cost and route synthesis into existing sink. Bound synchronization and join before shutdown.
 
-Pass when verified — Theme transition and note times match trace within one audio block, failed bank and repeated shutdown safe. Risk — Synth exceeds CPU. Hand off to M25 Persistence and preferences.
+Verified 2026-12-19 — `port/music.h`, `port/psp/music.c`, `port/psp/targets.cmake` (`shockolate_psp_adlmidi`), `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M24.cmake` passed: linked real upstream `ADLMIDI_LIB` (`adl_init`/`adl_setBank`/`adl_generate`/`adl_rt_*`, zero `libSDL2.a`/`libGL.a`/`libUI_LIB.a` in `shockolate_psp.map`) into the M21 `PortAudioSystem` sink with bounded mutex + thread join before shutdown (`join=1` + repeated-shutdown safe), rejected invalid bank `999999` preserving bank `45` (`bank_rej=1`), verified Theme 1 -> Theme 2 XMI transitions & note dispatch within 1 ms (`drift_ms=1 <= 21 ms` block, `sw=1 notes=4/2 samps=9216 crc=0x8fe25f6c` exact x86_64 host/`PPSSPPHeadless v2.0.1` parity, `M24_TEST_EXIT=0`), and measured real CPU risk: desktop `Nuked OPL3` took `28910 us` (`> 21333 us` real-time block budget on PPSSPP MIPS; `1886 us` host) whereas `DOSBox OPL3` took `2184 us` (`170 us` host) cleanly triggering the overload downshift guard (`downshift=1`). Physical PSP hardware remains pending device availability. Handed off to M25 Persistence and preferences.
 
 ## M25 Persistence and preferences
 

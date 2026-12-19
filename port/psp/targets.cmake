@@ -27,6 +27,7 @@ set(SHOCKOLATE_PSP_INCLUDE_DIRS
     "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source"
     "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS"
     "${SHOCKOLATE_ROOT}/src/Libraries/VOX/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/include"
     "${SHOCKOLATE_ROOT}/src/GameSrc/Headers"
 )
 
@@ -265,6 +266,23 @@ set(SHOCKOLATE_PSP_PLAY_SOURCES
     "${SHOCKOLATE_ROOT}/src/GameSrc/mainloop.c"
 )
 
+set(SHOCKOLATE_PSP_ADLMIDI_SOURCES
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/adlmidi_sequencer.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/chips/dosbox/dbopl.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/chips/dosbox_opl3.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/chips/nuked_opl3_v174.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/chips/nuked/nukedopl3_174.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/chips/nuked/nukedopl3.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/chips/nuked_opl3.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/wopl/wopl_file.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/adlmidi_opl3.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/adlmidi_private.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/adlmidi_midiplay.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/adlmidi.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/adlmidi_load.cpp"
+    "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/adldata.cpp"
+)
+
 set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
@@ -287,6 +305,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/audio.c"
     "${CMAKE_CURRENT_LIST_DIR}/ge_metrics.c"
     "${CMAKE_CURRENT_LIST_DIR}/stream.c"
+    "${CMAKE_CURRENT_LIST_DIR}/music.c"
     "${CMAKE_CURRENT_LIST_DIR}/world.c"
 )
 
@@ -486,4 +505,12 @@ function(shockolate_psp_register_libraries)
     target_compile_options(shockolate_psp_play PRIVATE -include "${_psp_shims_dir}/fr_precomp.h")
     target_link_libraries(shockolate_psp_play PUBLIC shockolate_psp_lg m)
     shockolate_psp_apply_common_flags(shockolate_psp_play)
+
+    add_library(shockolate_psp_adlmidi STATIC ${SHOCKOLATE_PSP_ADLMIDI_SOURCES})
+    target_include_directories(shockolate_psp_adlmidi PUBLIC
+        "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi/include"
+        "${SHOCKOLATE_ROOT}/src/Libraries/adlmidi"
+    )
+    target_compile_options(shockolate_psp_adlmidi PRIVATE -O2)
+    shockolate_psp_apply_common_flags(shockolate_psp_adlmidi)
 endfunction()
