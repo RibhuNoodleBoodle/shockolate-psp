@@ -54,7 +54,7 @@ list(REMOVE_ITEM PSP_SDL2_LINK_LIBS SDL2main)
 
 shockolate_psp_register_libraries()
 
-set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m20")
+set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m21")
 
 add_executable(shockolate_psp
     ${SHOCKOLATE_PSP_HARNESS_SOURCES}
@@ -98,12 +98,13 @@ target_link_libraries(shockolate_psp PRIVATE
     pspgu
     pspctrl
     psppower
+    pspaudio
     m
 )
 
 create_pbp_file(
     TARGET shockolate_psp
-    TITLE "Shockolate PSP M20"
+    TITLE "Shockolate PSP M21"
     VERSION "00.78"
 )
 

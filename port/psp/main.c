@@ -17,6 +17,7 @@
 #include "port/psp/ge.h"
 #include "port/psp/scene.h"
 #include "port/actors.h"
+#include "port/audio.h"
 #include "port/menu.h"
 #include "port/resources.h"
 #include "port/simulation.h"
@@ -24,7 +25,7 @@
 #include "shockolate_version.h"
 
 #ifndef SHOCKOLATE_PSP_BUILD_ID
-#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m20"
+#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m21"
 #endif
 
 extern int shockolate_psp_abi_probe(char *out_buf, size_t out_cap);
@@ -72,24 +73,26 @@ int main(void) {
     char menu_buf[1024];
     char mg_buf[1024];
     char txt_buf[1024];
+    char aud_buf[1024];
     int abi_rc = shockolate_psp_abi_probe(abi_buf, sizeof(abi_buf));
     int life_test_rc = port_platform_run_self_test(life_buf, sizeof(life_buf));
-    int paths_test_rc = port_paths_run_self_test("m20tmp", paths_buf, sizeof(paths_buf));
+    int paths_test_rc = port_paths_run_self_test("m21tmp", paths_buf, sizeof(paths_buf));
     int pad_test_rc = port_pad_run_self_test(pad_buf, sizeof(pad_buf));
     int ctrl_test_rc = port_psp_controller_run_self_test(ctrl_buf, sizeof(ctrl_buf));
     int ge_test_rc = port_ge_run_self_test(ge_buf, sizeof(ge_buf));
     int pres_test_rc = port_present_run_self_test(pres_buf, sizeof(pres_buf));
     int cnv_test_rc = port_canvas_run_self_test(true, cnv_buf, sizeof(cnv_buf));
-    int res_test_rc = port_res_run_self_test("m20res", res_buf, sizeof(res_buf));
+    int res_test_rc = port_res_run_self_test("m21res", res_buf, sizeof(res_buf));
     int model_test_rc = port_model_run_self_test(model_buf, sizeof(model_buf));
     int scene_test_rc = port_scene_run_self_test(true, scene_buf, sizeof(scene_buf));
-    int world_test_rc = port_world_run_self_test(".", "m20w", true, world_buf, sizeof(world_buf));
+    int world_test_rc = port_world_run_self_test(".", "m21w", true, world_buf, sizeof(world_buf));
     int sim_test_rc = port_sim_run_self_test(".", sim_buf, sizeof(sim_buf));
     int actors_test_rc = port_actors_run_self_test(".", actors_buf, sizeof(actors_buf));
     int play_test_rc = port_play_run_self_test(".", true, play_buf, sizeof(play_buf));
     int menu_test_rc = port_menu_run_self_test(".", true, menu_buf, sizeof(menu_buf));
     int mg_test_rc = port_minigame_run_self_test(true, mg_buf, sizeof(mg_buf));
     int txt_test_rc = port_text_run_self_test(true, txt_buf, sizeof(txt_buf));
+    int aud_test_rc = port_audio_run_self_test(true, aud_buf, sizeof(aud_buf));
 
     HelloDisplayState disp_state = {false};
     PortStageOps stages[1] = {
@@ -119,6 +122,8 @@ int main(void) {
                              mg_test_rc == 0 ? "PASS" : "FAIL", mg_test_rc);
         pspDebugScreenPrintf("%sTEXT_TEST: %s (%d)\n", txt_buf,
                              txt_test_rc == 0 ? "PASS" : "FAIL", txt_test_rc);
+        pspDebugScreenPrintf("%sAUDIO_TEST: %s (%d)\n", aud_buf,
+                             aud_test_rc == 0 ? "PASS" : "FAIL", aud_test_rc);
     }
 
     printf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
@@ -142,6 +147,7 @@ int main(void) {
     printf("%sMENU_TEST: %s (%d)\n", menu_buf, menu_test_rc == 0 ? "PASS" : "FAIL", menu_test_rc);
     printf("%sMINIGAME_TEST: %s (%d)\n", mg_buf, mg_test_rc == 0 ? "PASS" : "FAIL", mg_test_rc);
     printf("%sTEXT_TEST: %s (%d)\n", txt_buf, txt_test_rc == 0 ? "PASS" : "FAIL", txt_test_rc);
+    printf("%sAUDIO_TEST: %s (%d)\n", aud_buf, aud_test_rc == 0 ? "PASS" : "FAIL", aud_test_rc);
 
     for (int i = 0; i < 6 && plat_rc == 0 && !port_platform_should_exit(&plat); i++) {
         port_platform_poll_callbacks(&plat);
@@ -159,7 +165,7 @@ int main(void) {
             ctrl_test_rc == 0 && ge_test_rc == 0 && pres_test_rc == 0 && cnv_test_rc == 0 &&
             res_test_rc == 0 && model_test_rc == 0 && scene_test_rc == 0 && world_test_rc == 0 &&
             sim_test_rc == 0 && actors_test_rc == 0 && play_test_rc == 0 && menu_test_rc == 0 &&
-            mg_test_rc == 0 && txt_test_rc == 0 && plat_rc == 0)
+            mg_test_rc == 0 && txt_test_rc == 0 && aud_test_rc == 0 && plat_rc == 0)
                ? 0
                : 1;
 }

@@ -284,6 +284,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/menu.c"
     "${CMAKE_CURRENT_LIST_DIR}/minigame.c"
     "${CMAKE_CURRENT_LIST_DIR}/text.c"
+    "${CMAKE_CURRENT_LIST_DIR}/audio.c"
     "${CMAKE_CURRENT_LIST_DIR}/world.c"
 )
 

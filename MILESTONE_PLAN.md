@@ -164,13 +164,13 @@ Extract GamesMenu transition for stop action, forward modified click via Triangl
 
 Verified 2026-12-19 — `src/GameSrc/mfdgames.c`, `port/psp/minigame.c`, `port/psp/text.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M20.cmake` passed: extracted `mfd_games_enter_menu`, `mfd_games_stop_to_menu`, and `mfd_games_split_modified_click` in `mfdgames.c` (verified in desktop `libGAME_LIB.a` / `systemshock`), pure-native GE + `2D_LIB` + `PortPad` (`PORT_CTX_MINIGAME` / `PORT_CTX_UI`) + `PortPointer` minigame and pointer-keyboard text entry (zero `libUI_LIB.a`/`libSDL2.a`/`libGL.a` in `shockolate_psp.map`), Pong playfield simulation (`ticks=30 pad=40 bounces=1 score=0 pres=0x04f26170`), Triangle modified click vs unmodified Cross (`mod=1/1`), `GamesMenu` transition (`gbox=1`), long-hold Circle non-stop + short Circle stop-once without parent MFD pop or right-click conflict (`cstop=1 pops=0 rblk=4 crc=0x940b7d89`), full-length `player_struct.name[20]` (`19/19`) accept + `saveload_string[30]` (`14/29`) right-tap & CNL cancel restoring backup, overflow blocking (`ovf=4`), and handled key-grid right-tap (`right=1/1 pres=0xd02d008e crc=0x2cc1b2ec`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M20_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M21 Audio output and SFX.
 
-## M21 Audio output and SFX
+## M21 Audio output and SFX (PASSED)
 
 After M20, inspect src/MacSrc/SDLSound.c snd_start_digital and snd_sample_play, src/GameSrc/sndcall.c. Deliver port/audio.h, port/psp/audio.c.
 
 Use M04 device result to open one sink, preallocate voice handles and mix ring. Preserve stop, pan, volumes and sample ownership. Silence on underflow and drain on suspend.
 
-Pass when verified — Impulse stereo and concurrent effects match timing, invalid handle harmless, device reopen succeeds. Risk — Callback starvation. Hand off to M22 Renderer profile decision.
+Verified 2026-12-19 — `port/audio.h`, `port/psp/audio.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M21.cmake` passed: single-sink `48000 Hz` stereo S16 mixer using native `sceAudioSRCChReserve`/`sceAudioSRCOutputBlocking`/`sceAudioSRCChRelease` (`pspaudio`, zero `libSDL2.a`/`libGL.a`/`libUI_LIB.a` in `shockolate_psp.map`), 16 generation-tagged preallocated voices + 4096-frame mix/aux rings + borrowed/copied sample ownership, close & clean device reopen (`open=2 reopen=1`), invalid/stale handle safety (`inv=4`), impulse stereo panning & staggered concurrent timing (`l=964347 rl=7654 conc=964417/723464 r=723330 crc=0xd80386bb`), underflow zero-silence padding (`und=3 sil=448`), and suspend ring drain (`drain=1`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M21_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M22 Renderer profile decision.
 
 ## M22 Renderer profile decision
 
