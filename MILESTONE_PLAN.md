@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01 passed; M02–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–02 passed; M03–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -12,13 +12,13 @@ Inventory SDL and mixer headers and imported targets. Pin a compatible local mix
 
 Verified 2026-12-19 — `port/desktop.cmake`, `port/requirements.md`, and `port/tests/M01.cmake` passed: `systemshock` linked offline twice via pinned `.port/deps/SDL_mixer` (`2.8.2`, `b208916`), missing dependency reports actionable `SDL2_mixer` error, `ENABLE_SOUND=OFF` reproduces `SDL_mixer.h` failure at `lgsndx.h:31`, and headless startup with private `game/app/SSHOCK/DATA` reached `SETUP_LOOP` (`Showing main menu, starting game loop`). Handed off to M02 SDK smoke.
 
-## M02 SDK smoke
+## M02 SDK smoke (PASSED)
 
 After M01, inspect REFERENCES.md B, CMakeLists.txt:443. Deliver port/psp/CMakeLists.txt, port/psp/main.c, port/sdk.lock.
 
 Verify local SDK identity and cross tools. Build a separate C hello target with module metadata, exit callback and create_pbp_file. Print build ID, check link map and PBP.
 
-Pass when verified — PPSSPP shows correct ID and exits cleanly three times, absent toolchain fails before host fallback. Risk — Host linker leakage. Hand off to M03 Target structure and ABI.
+Verified 2026-12-19 — `port/sdk.lock`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M02.cmake` passed: `psp-gcc` 15.2.0 (`pspdev` `v20261203`) built ELF32 MIPS `shockolate_psp` and `EBOOT.PBP` with zero `psp-fixup-imports` warnings and zero host linker paths in `shockolate_psp.map`; missing-toolchain configure fails before host fallback; confined `PPSSPPHeadless` (`v2.0.1`) printed `BUILD_ID: shockolate-psp-0.7.8-m02` and exited `0` across 3/3 runs. Hardware PSP verification remains pending device access. Handed off to M03 Target structure and ABI.
 
 ## M03 Target structure and ABI
 

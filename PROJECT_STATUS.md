@@ -1,10 +1,10 @@
 # Shockolate PSP • 2026-12-19
 
-M01 Desktop baseline passed. M02–29 gates remain pending. Next task: `implementation_prompts/02_sdk_smoke.md`.
+M01–02 passed. M03–29 gates remain pending. Next task: `implementation_prompts/03_target_structure_and_abi.md`.
 
-Source baseline main dc3529780c4b14370695c4258f852b12d1424cab verified on origin, with planning checkpoint c86f0f0 on `main`. README.md and LICENSE modified. Source, build support, master prompt, `game/`, and `.port/` (including staged `pspdev` v20261203 at `.port/sdk` and `SDL_mixer` 2.8.2 at `.port/deps/SDL_mixer`) are local untracked inputs.
+Source baseline main dc3529780c4b14370695c4258f852b12d1424cab verified on origin, with M01 commit `6b490ad` pushed to `origin/main`. README.md and LICENSE modified. Source, build support, master prompt, `game/`, and `.port/` (including `.port/sdk` `pspdev` v20261203, `.port/deps/SDL_mixer` 2.8.2, and `.port/ppsspp/app` PPSSPP `v2.0.1`) are local untracked inputs.
 
-M01 verified:
-- `cmake -S . -B .port/desktop -C port/desktop.cmake -DFETCHCONTENT_FULLY_DISCONNECTED=ON` and `cmake --build .port/desktop --target systemshock -j4` succeeded offline (`BUILD_EXIT=0`).
-- `cmake -P port/tests/M01.cmake` passed (`TEST_EXIT=0`), confirming offline relink, actionable missing-dependency failure, `ENABLE_SOUND=OFF` failure at `src/Libraries/SND/Source/lgsndx.h:31`, and headless startup to `SETUP_LOOP` (`Showing main menu, starting game loop`) in `.port/logs/M01.startup.log` using `game/app/SSHOCK/DATA`.
-- PSPDEV v20261203 (`psp-gcc` 15.2.0) is installed locally at `.port/sdk`. Target PPSSPP / hardware checks begin in M02 (`ppsspp` not yet installed on host; check availability during M02).
+M01–02 verified:
+- M01 (`6b490ad`): offline `systemshock` desktop oracle build (`port/desktop.cmake`), `M01.cmake` (5/5 checks), and headless startup capture to `SETUP_LOOP`.
+- M02: `port/sdk.lock` verified against `.port/sdk` (`psp-gcc` 15.2.0, `psp-ld` 2.44); `psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release` built ELF32 MIPS `shockolate_psp`, `EBOOT.PBP`, and `shockolate_psp.map` with zero host linker paths; missing-toolchain configure fails before host fallback; `PPSSPPHeadless` `v2.0.1` printed `BUILD_ID: shockolate-psp-0.7.8-m02` and exited `0` across 3/3 runs (`port/tests/M02.cmake`, `M02_TEST_EXIT=0`).
+- Physical PSP hardware verification remains pending authorized device availability.

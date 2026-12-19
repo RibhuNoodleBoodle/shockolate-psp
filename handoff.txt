@@ -1,16 +1,17 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-Planning checkpoint c86f0f0 passed git diff --cached --check and was pushed to origin/main.
-Current M01 Desktop baseline PASSED; handing off to M02 SDK smoke.
-M01 files added: port/desktop.cmake, port/requirements.md, port/tests/M01.cmake. Local evidence: .port/logs/M01.{configure,build,startup,test}.log, .port/desktop/systemshock, .port/deps/SDL_mixer (release-2.8.2 b208916), .port/sdk (pspdev v20261203).
+M01 Desktop baseline (`6b490ad`) pushed to origin/main.
+Current M02 SDK smoke PASSED; handing off to M03 Target structure and ABI.
+M02 files added: port/psp/CMakeLists.txt, port/psp/main.c, port/sdk.lock, port/tests/M02.cmake. Local evidence: .port/logs/M02.{sdk,configure,build,ppsspp,test}.log, .port/psp/{shockolate_psp,EBOOT.PBP,shockolate_psp.map}, .port/ppsspp/app/bin/PPSSPPHeadless (v2.0.1).
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
-GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned root-local SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin.
-M01 verified: offline configure and build (EXIT 0), M01.cmake (EXIT 0: second offline link, missing-dep actionable error, ENABLE_SOUND=OFF missing SDL_mixer.h at lgsndx.h:31), headless startup to SETUP_LOOP (`Showing main menu, starting game loop`). Note: ppsspp not found in PATH yet (needed for M02 runtime test).
-Single next task: execute implementation_prompts/02_sdk_smoke.md to create port/psp/CMakeLists.txt, port/psp/main.c, port/sdk.lock, and port/tests/M02.cmake using .port/sdk. From root run:
+GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
+M02 verified: psp-cmake + cmake --build .port/psp (EXIT 0, zero psp-fixup-imports warnings), M02.cmake (EXIT 0: sdk.lock SHA256s, ELF32 MIPS + PBP magic + no host paths in map, absent toolchain refuses host fallback, PPSSPPHeadless printed BUILD_ID and exited 0 three times). Physical PSP hardware test pending device availability.
+Single next task: execute implementation_prompts/03_target_structure_and_abi.md to create port/psp/abi.cpp, port/psp/targets.cmake, and port/tests/M03.cmake. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
 export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
+cmake --build .port/desktop --target systemshock -j4
 psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release
 cmake --build .port/psp -j4
-cmake -P port/tests/M02.cmake
+cmake -P port/tests/M03.cmake
