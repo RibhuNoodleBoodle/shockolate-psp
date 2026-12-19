@@ -199,6 +199,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/ge.c"
     "${CMAKE_CURRENT_LIST_DIR}/present.c"
     "${CMAKE_CURRENT_LIST_DIR}/canvas.c"
+    "${CMAKE_CURRENT_LIST_DIR}/resources.c"
 )
 
 function(shockolate_psp_apply_common_flags target_name)

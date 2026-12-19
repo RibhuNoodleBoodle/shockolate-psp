@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–11 passed; M12–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–12 passed; M13–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -92,13 +92,13 @@ Link minimal flat8 and font paths with indexed storage. Bind rowbytes and palett
 
 Verified 2026-12-19 — `port/psp/canvas.h`, `port/psp/canvas.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, `port/psp/ge.c` (`SHOCKOLATE_GE_SDL_COEXIST` guard), and `port/tests/M11.cmake` passed: linked Shockolate `2D_LIB` + `GR_LIB` (`shockolate_psp_2d`, `shockolate_psp_gr`) natively with zero `libGL`/`libSDL2`/`libpspvram` in `shockolate_psp.map` (`456,784`-byte ELF), bound `gScreenAddress`/`gScreenRowbytes`/`SetSDLPalette` to `PortCanvas` + `PortPalette256`, verified pitched `320x200` (`pitch=384`) sentinel preservation (`pad=1`), clipped synthetic `grs_font` (`gr_set_font` + `gr_set_cliprect` + `gr_string`), bounded missing-glyph fallback (`?`), cursor, and `port_present_frame` GE output (`idx=0xb1603d15`, `pres_crc=0x1305da88`) matching desktop `lib2D_LIB.a` byte-for-byte in `PPSSPPHeadless v2.0.1`. Physical PSP hardware remains pending device availability. Handed off to M12 Bitmap resources.
 
-## M12 Bitmap resources
+## M12 Bitmap resources (PASSED)
 
 After M11, inspect src/GameSrc/citres.c master_load_bitmap_from_res, src/Libraries/RES/Source/resload.c:93, lzw.c. Deliver port/psp/resources.c, port/resources.h.
 
 Connect paths to RES read subset. Validate lengths, instrument locks and scratch, decode raw and RSD8 fixtures, cap cache and release between levels.
 
-Pass when verified — Compare bytes and anchors with desktop, truncated stream and forced eviction cannot free pinned data. Risk — Decode spikes. Hand off to M13 Object interpreter safety.
+Verified 2026-12-19 — `port/resources.h`, `port/psp/resources.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M12.cmake` passed: connected `PortPaths` mixed-case archive open/read to bounded `LG Res File v2` reader (`port_res_archive_*`), alignment-safe `FrameDesc` + bounds-checked `port_res_rsd8_unpack_safe` (tested on odd-offset `+1` input, zero unaligned `uint32_t*` derefs), bounded cache with lock pinning (`evict=1`, `skips=3`, forced eviction returns `PORT_RES_ERR_CACHE_FULL` without freeing pinned entries), truncated stream rejection (`-4`), level release preserving pinned data, and exact raw (`0x5c1e1a51`) + RSD8 (`0x472b6ab7`) CRC/anchor parity between host and `PPSSPPHeadless v2.0.1`. Physical PSP hardware remains pending device availability. Handed off to M13 Object interpreter safety.
 
 ## M13 Object interpreter safety
 
