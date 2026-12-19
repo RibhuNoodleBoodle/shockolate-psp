@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–08 passed; M09–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–09 passed; M10–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -68,13 +68,13 @@ Read native samples into bounded queue, apply classifier once per generation. Pr
 
 Verified 2026-12-19 — `port/pointer.h`, `port/pointer.c`, `port/psp/controller.c`, `port/pad.c` (`nub_require_neutral` fix), `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M08.cmake` passed: shared `320x200 -> 480x272` viewport (`dst=(22,0,435x272)`), all-corner clamping `(0,0)`..`(319,199)`, 15 ms short tap, squared-magnitude fine drift + 400 ms boost, held drag + nested owner switch releasing `LEFT_UP` to old owner and restoring coords without gameplay leakage, generation-token duplicate-pump suppression, and live `sceCtrl` sampling + disconnect recovery (`CTRL_LIVE: samples=3 dropped=0 gens=1 disc_rec=OK`), matching host and `PPSSPPHeadless v2.0.1` byte-for-byte. Physical PSP hardware remains pending device availability. Handed off to M09 GE display.
 
-## M09 GE display
+## M09 GE display (PASSED)
 
 After M08, inspect src/MacSrc/Shock.c SDLDraw, REFERENCES.md E/G. Deliver port/psp/ge.c, port/psp/ge.h.
 
 Reserve VRAM offsets and aligned list, implement begin, finish, fence and swap. Clear alternating colors with four corner markers, add guard checks and teardown.
 
-Pass when verified — 1000 correct frames and resume, forced undersized list fails safely, nonvideo SDL coexistence checked. Risk — Cache or stride artifacts. Hand off to M10 Indexed frame transport.
+Verified 2026-12-19 — `port/psp/ge.h`, `port/psp/ge.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M09.cmake` passed: native `sceGu`/`sceGe` double-buffered `GU_PSM_8888` (`1,392,640` bytes VRAM < 2 MB eDRAM) + 64-byte aligned 256 KB display list, zero GL headers/calls in `ge.c`, undersized (`-3`) and unaligned (`-2`) guard rejections, 1010 alternating frames with 4 `GU_SPRITES` corner markers + mid-run `port_ge_suspend`/`port_ge_resume` (`resumes=1`, `max_list=212`), and non-video SDL coexistence (`sdl_coexist=1`) verified in `PPSSPPHeadless v2.0.1` and host. Physical PSP hardware remains pending device availability. Handed off to M10 Indexed frame transport.
 
 ## M10 Indexed frame transport
 

@@ -38,6 +38,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${SHOCKOLATE_ROOT}/port/pad.c"
     "${SHOCKOLATE_ROOT}/port/pointer.c"
     "${CMAKE_CURRENT_LIST_DIR}/controller.c"
+    "${CMAKE_CURRENT_LIST_DIR}/ge.c"
 )
 
 function(shockolate_psp_apply_common_flags target_name)
