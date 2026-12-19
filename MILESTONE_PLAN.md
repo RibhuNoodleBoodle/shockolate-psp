@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–07 passed; M08–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–08 passed; M09–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -60,13 +60,13 @@ Define timestamped samples, ownership and action edges. Implement complete input
 
 Verified 2026-12-19 — `port/pad.h`, `port/pad.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M07.cmake` passed: 12 ms debounce with onset preservation, 200 ms tap/hold deadline advancement before equality release, Circle+D-pad chord/stance/lean/suppression table, opposing D-pad and L+R neutral gates, Start>Select, radial nub deadzone hysteresis (`0.18`/`0.14`) with 400 ms `>0.8` boost, context-switch neutral gate/hold release, duplicate timestamp ignore, and queue overflow safe cancel produce identical serialized traces (`132:JUMP,500:WEAP_NEXT,811:LOOK,1100:STANCE_UP,1500:LEANL_DN,1562:LEANL_UP,2212:MENU`) across 15/30/60 Hz and match host/`PPSSPPHeadless v2.0.1` byte-for-byte. Physical PSP hardware remains pending device availability. Handed off to M08 Pad and pointer transport.
 
-## M08 Pad and pointer transport
+## M08 Pad and pointer transport (PASSED)
 
 After M07, inspect src/Libraries/INPUT/Source/sdl_events.c pump_events, mouse.c:655, src/Libraries/UI/Source/event.c uiPoll. Deliver port/psp/controller.c, port/pointer.c, port/pointer.h.
 
 Read native samples into bounded queue, apply classifier once per generation. Produce logical mouse motion, button pairs and capture using shared viewport. Instrument sample loss with mock UI sink.
 
-Pass when verified — Device trace covers all corners, drift, held drag, disconnect and nested switch without gameplay leakage. Risk — Missed short taps. Hand off to M09 GE display.
+Verified 2026-12-19 — `port/pointer.h`, `port/pointer.c`, `port/psp/controller.c`, `port/pad.c` (`nub_require_neutral` fix), `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M08.cmake` passed: shared `320x200 -> 480x272` viewport (`dst=(22,0,435x272)`), all-corner clamping `(0,0)`..`(319,199)`, 15 ms short tap, squared-magnitude fine drift + 400 ms boost, held drag + nested owner switch releasing `LEFT_UP` to old owner and restoring coords without gameplay leakage, generation-token duplicate-pump suppression, and live `sceCtrl` sampling + disconnect recovery (`CTRL_LIVE: samples=3 dropped=0 gens=1 disc_rec=OK`), matching host and `PPSSPPHeadless v2.0.1` byte-for-byte. Physical PSP hardware remains pending device availability. Handed off to M09 GE display.
 
 ## M09 GE display
 

@@ -236,7 +236,7 @@ int port_pad_set_context(PortPad *pad, PortPadContext new_ctx, uint64_t timestam
         }
     }
     pad->suppress_mask = held_mask;
-    pad->nub_require_neutral = true;
+    pad->nub_require_neutral = pad->nub_active;
     pad->nub_active = false;
     pad->nub_x = 0.0f;
     pad->nub_y = 0.0f;
