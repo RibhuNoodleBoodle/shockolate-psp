@@ -1,12 +1,12 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01 (`6b490ad`) and M02 (`0e28d41`) pushed to origin/main.
-Current M03 Target structure and ABI PASSED; handing off to M04 SDL2 compatibility.
-M03 files added/updated: port/psp/targets.cmake, port/psp/abi.cpp, port/psp/CMakeLists.txt, port/psp/main.c, port/tests/M03.cmake. Local evidence: .port/logs/M03.{desktop,configure,build,ppsspp,test}.log, .port/psp/{generated/shockolate_version.h,shockolate_psp,EBOOT.PBP,shockolate_psp.map}.
+M01 (`6b490ad`), M02 (`0e28d41`), and M03 (`3089b30`) pushed to origin/main.
+Current M04 SDL2 compatibility PASSED; handing off to M05 Lifecycle and clock.
+M04 files added/updated: port/psp/sdl_probe.c, port/services.md, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/psp/main.c, port/tests/M04.cmake. Local evidence: .port/logs/M04.{configure,build,build2,nonvideo,video,desktop,test}.log, .port/psp/{EBOOT.PBP,shockolate_psp.map,vprobe/EBOOT.PBP,sdl_video_probe.map}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
-GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
-M03 verified: desktop systemshock incremental build (EXIT 0), psp-cmake + cmake --build .port/psp (EXIT 0, 179368-byte C+C++ ELF with -fno-exceptions -fno-rtti), M03.cmake (EXIT 0: clean map, host/PPSSPPHeadless ABI vector parity including odd-offset packed loads and FIX math, wrong-width static_assert failure). Physical PSP hardware test pending device availability.
-Single next task: execute implementation_prompts/04_sdl2_compatibility.md to create port/psp/sdl_probe.c, port/services.md, and port/tests/M04.cmake. From root run:
+GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PSPDEV SDL2 2.32.10, PPSSPP v2.0.1 at .port/ppsspp/app.
+M04 verified: desktop systemshock incremental build (EXIT 0), psp-cmake + cmake --build .port/psp (EXIT 0), M04.cmake (EXIT 0: zero SDL3 linkage, GU claim in sdl_video_probe.map, non-video SDL2 services + failure unwind + hello return in PPSSPPHeadless, isolated video probe in PPSSPPHeadless). Physical PSP hardware test pending device availability.
+Single next task: execute implementation_prompts/05_lifecycle_and_clock.md to create port/platform.h, port/psp/lifecycle.c, update port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, and create port/tests/M05.cmake. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
@@ -14,4 +14,4 @@ export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
 cmake --build .port/desktop --target systemshock -j4
 psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release
 cmake --build .port/psp -j4
-cmake -P port/tests/M04.cmake
+cmake -P port/tests/M05.cmake

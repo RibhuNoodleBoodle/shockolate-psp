@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–03 passed; M04–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–04 passed; M05–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -28,13 +28,13 @@ Split PSP source manifest from desktop, wire C and C++ link probe with generated
 
 Verified 2026-12-19 — `port/psp/targets.cmake`, `port/psp/abi.cpp`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M03.cmake` passed: split PSP targets (`shockolate_psp_lg`, `shockolate_psp_fix`) built with `-fno-exceptions -fno-rtti` (ELF size 179,368 bytes, clean map), PSP `EBOOT.PBP` output in `PPSSPPHeadless` (`v2.0.1`) matched host `abi.cpp` + `FIX` vectors byte-for-byte (signed char, widths, alignment, little-endian, odd-offset packed reads, `fix_mul`/`fix_div`/`fix_mul_div`/`fix_sqrt`/`fix_sin`/`fix_cos`), and `-DSHOCKOLATE_ABI_TEST_WRONG_WIDTH` failed `static_assert` compilation. Hardware PSP verification remains pending device access. Handed off to M04 SDL2 compatibility.
 
-## M04 SDL2 compatibility
+## M04 SDL2 compatibility (PASSED)
 
 After M03, inspect src/MacSrc/Shock.c:229, src/MacSrc/SDLSound.c:18. Deliver port/psp/sdl_probe.c, port/services.md.
 
 Build isolated SDL2 probe using platform research table. Separate video from nonvideo tests, record exact version, drivers and errors. Choose per-service native fallback and verify a clean return to hello.
 
-Pass when verified — Each service has a measured result or an explicit disabled path, no SDL3 linkage, failed initialization unwinds. Risk — SDL video may claim GU. Hand off to M05 Lifecycle and clock.
+Verified 2026-12-19 — `port/psp/sdl_probe.c`, `port/services.md`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M04.cmake` passed: PSPDEV SDL2 `2.32.10` (zero SDL3 linkage in maps) measured in `PPSSPPHeadless` `v2.0.1`; non-video `EBOOT.PBP` passed timer, joystick (`PSP builtin joypad`), audio (`psp` 48kHz 2ch), 8-bit indexed surface/palette, thread/mutex, invalid-driver failure unwind (`was_init=0x0`), and clean return to `pspDebugScreen` hello; isolated `vprobe/EBOOT.PBP` passed (`drv=PSP`, `480x272`, renderer `PSP`) and confirmed `sceGuInit`/`sceGuClearDepth` GU ownership risk in `sdl_video_probe.map`, backing native GU + `sceCtrl` in production. Physical PSP hardware remains pending device availability. Handed off to M05 Lifecycle and clock.
 
 ## M05 Lifecycle and clock
 

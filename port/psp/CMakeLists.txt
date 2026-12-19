@@ -46,9 +46,15 @@ configure_file(
     "${CMAKE_CURRENT_BINARY_DIR}/generated/shockolate_version.h"
 )
 
+# Discover PSPDEV SDL2 via psp-pkg-config (no desktop SDL2 or SDL3).
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(PSP_SDL2 REQUIRED sdl2>=2.32.10 sdl2<3.0.0)
+set(PSP_SDL2_LINK_LIBS ${PSP_SDL2_LIBRARIES})
+list(REMOVE_ITEM PSP_SDL2_LINK_LIBS SDL2main)
+
 shockolate_psp_register_libraries()
 
-set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m03")
+set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m04")
 
 add_executable(shockolate_psp
     ${SHOCKOLATE_PSP_HARNESS_SOURCES}
@@ -57,6 +63,7 @@ add_executable(shockolate_psp
 target_include_directories(shockolate_psp PRIVATE
     "${CMAKE_CURRENT_BINARY_DIR}/generated"
     ${SHOCKOLATE_PSP_INCLUDE_DIRS}
+    ${PSP_SDL2_INCLUDE_DIRS}
 )
 
 target_compile_definitions(shockolate_psp PRIVATE
@@ -76,6 +83,7 @@ target_link_options(shockolate_psp PRIVATE
 
 target_link_libraries(shockolate_psp PRIVATE
     shockolate_psp_fix
+    ${PSP_SDL2_LINK_LIBS}
     pspdebug
     pspdisplay
     pspge
@@ -84,6 +92,41 @@ target_link_libraries(shockolate_psp PRIVATE
 
 create_pbp_file(
     TARGET shockolate_psp
-    TITLE "Shockolate PSP M03"
+    TITLE "Shockolate PSP M04"
     VERSION "00.78"
+)
+
+# Isolated SDL video probe executable (kept strictly separate from main hello/game target).
+add_executable(sdl_video_probe
+    "${CMAKE_CURRENT_LIST_DIR}/sdl_probe.c"
+)
+
+target_include_directories(sdl_video_probe PRIVATE
+    ${PSP_SDL2_INCLUDE_DIRS}
+)
+
+target_compile_definitions(sdl_video_probe PRIVATE
+    SHOCKOLATE_SDL_VIDEO_PROBE_MAIN=1
+)
+
+shockolate_psp_apply_common_flags(sdl_video_probe)
+target_compile_options(sdl_video_probe PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
+
+target_link_options(sdl_video_probe PRIVATE
+    "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/sdl_video_probe.map"
+)
+
+target_link_libraries(sdl_video_probe PRIVATE
+    ${PSP_SDL2_LINK_LIBS}
+)
+
+create_pbp_file(
+    TARGET sdl_video_probe
+    TITLE "Shockolate SDL Video Probe"
+    VERSION "00.78"
+    OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/vprobe"
 )
