@@ -18,6 +18,14 @@ set(SHOCKOLATE_PSP_INCLUDE_DIRS
     "${SHOCKOLATE_ROOT}/src/Libraries/2D/Source/Gen"
     "${SHOCKOLATE_ROOT}/src/Libraries/2D/Source/RSD"
     "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/DSTRUCT/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/RES/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/UI/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/RND/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/INPUT/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/PALETTE/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/VOX/Source"
     "${SHOCKOLATE_ROOT}/src/GameSrc/Headers"
 )
 
@@ -207,6 +215,21 @@ set(SHOCKOLATE_PSP_3D_SOURCES
     "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/vector.c"
 )
 
+set(SHOCKOLATE_PSP_FR_SOURCES
+    "${SHOCKOLATE_ROOT}/src/GameSrc/cone.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frcamera.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frclip.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frcompil.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frmain.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frobj.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frpipe.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frpts.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frsetup.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frtables.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frterr.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/frutil.c"
+)
+
 set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
@@ -219,6 +242,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/present.c"
     "${CMAKE_CURRENT_LIST_DIR}/canvas.c"
     "${CMAKE_CURRENT_LIST_DIR}/resources.c"
+    "${CMAKE_CURRENT_LIST_DIR}/scene.c"
 )
 
 function(shockolate_psp_apply_common_flags target_name)
@@ -258,6 +282,12 @@ function(shockolate_psp_register_libraries)
         "#include <stdbool.h>\n"
         "#include \"3d.h\"\n"
         "static inline bool use_opengl(void) { return false; }\n"
+        "static inline bool should_opengl_swap(void) { return false; }\n"
+        "static inline void opengl_start_frame(void) {}\n"
+        "static inline void opengl_end_frame(void) {}\n"
+        "static inline void opengl_set_viewport(int x, int y, int width, int height) { (void)x; (void)y; (void)width; (void)height; }\n"
+        "static inline int opengl_draw_tmap(int n, g3s_phandle *vp, grs_bitmap *bm) { (void)n; (void)vp; (void)bm; return 0; }\n"
+        "static inline int opengl_light_tmap(int n, g3s_phandle *vp, grs_bitmap *bm) { (void)n; (void)vp; (void)bm; return 0; }\n"
         "static inline int opengl_bitmap(grs_bitmap *bm, int n, grs_vertex **vpl, grs_tmap_info *ti) { (void)bm; (void)n; (void)vpl; (void)ti; return 0; }\n"
         "static inline int opengl_draw_poly(long c, int n_verts, g3s_phandle *p, char gour_flag) { (void)c; (void)n_verts; (void)p; (void)gour_flag; return 0; }\n"
         "#endif\n"
@@ -267,4 +297,42 @@ function(shockolate_psp_register_libraries)
     target_include_directories(shockolate_psp_3d PUBLIC "${_psp_shims_dir}" ${SHOCKOLATE_PSP_INCLUDE_DIRS})
     target_link_libraries(shockolate_psp_3d PUBLIC shockolate_psp_2d shockolate_psp_fix shockolate_psp_lg m)
     shockolate_psp_apply_common_flags(shockolate_psp_3d)
+
+    file(WRITE "${_psp_shims_dir}/fr_precomp.h"
+        "#ifndef SHOCKOLATE_PSP_FR_PRECOMP_H\n"
+        "#define SHOCKOLATE_PSP_FR_PRECOMP_H\n"
+        "#include <stdbool.h>\n"
+        "#include <stdio.h>\n"
+        "#include \"lg_types.h\"\n"
+        "#include \"lg.h\"\n"
+        "#include \"fix.h\"\n"
+        "#include \"2d.h\"\n"
+        "#include \"3d.h\"\n"
+        "#include \"3dinterp.h\"\n"
+        "#include \"array.h\"\n"
+        "#include \"hash.h\"\n"
+        "#include \"pqueue.h\"\n"
+        "#include \"rect.h\"\n"
+        "#include \"slist.h\"\n"
+        "#include \"edms.h\"\n"
+        "#include \"edms_chk.h\"\n"
+        "#include \"palette.h\"\n"
+        "#include \"rnd.h\"\n"
+        "#include \"res.h\"\n"
+        "#include \"event.h\"\n"
+        "#include \"hotkey.h\"\n"
+        "#include \"region.h\"\n"
+        "#include \"slab.h\"\n"
+        "#include \"vmouse.h\"\n"
+        "#include \"memall.h\"\n"
+        "#include \"tmpalloc.h\"\n"
+        "#include \"error.h\"\n"
+        "#endif\n"
+    )
+
+    add_library(shockolate_psp_fr STATIC ${SHOCKOLATE_PSP_FR_SOURCES})
+    target_include_directories(shockolate_psp_fr PUBLIC "${_psp_shims_dir}" ${SHOCKOLATE_PSP_INCLUDE_DIRS})
+    target_compile_options(shockolate_psp_fr PRIVATE -include "${_psp_shims_dir}/fr_precomp.h")
+    target_link_libraries(shockolate_psp_fr PUBLIC shockolate_psp_3d shockolate_psp_2d shockolate_psp_fix shockolate_psp_lg m)
+    shockolate_psp_apply_common_flags(shockolate_psp_fr)
 endfunction()
