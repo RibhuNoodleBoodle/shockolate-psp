@@ -148,13 +148,13 @@ Connect mode dispatch and single input pump, target use and fire at current aim,
 
 Verified 2026-12-19 — `port/psp/play.c`, `port/psp/main.c`, `src/GameSrc/mainloop.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, and `port/tests/M18.cmake` passed: wired Shockolate `src/GameSrc/mainloop.c` (`mainloop_step`, `SHOCKOLATE_PSP_MAINLOOP` single generation-gated pump, preserving desktop `systemshock` unchanged) with `port/psp/play.c` (`SETUP_LOOP -> GAME_LOOP -> QUIT_LOOP` `transitions=3 setup=2 game=80`), zero OpenGL/SDL wrappers in `shockolate_psp.map`, single-pump duplicate suppression (`pump=79/83 dup_blk=4`), `SDLDraw` native GE frame sink (`draw=82 pres=0x64832873`), separate motion vs. look & input-order invariance (`order=0x69c9e589`), and exact action-count parity (`move=2 cyb=2 jmp=1 lean=2 stance=4 lnt=2 wpn=2 use=2/1 atk=4/1(hp=0) pse=8 trace=0xf7c2301e`, invalid use/attack harmless) matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M18_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M19 Menus and inventory.
 
-## M19 Menus and inventory
+## M19 Menus and inventory (PASSED)
 
 After M18, inspect src/GameSrc/setup.c, invent.c push_inventory_cursors, newmfd.c, src/Libraries/UI/Source/event.c uiPoll. Deliver port/psp/menu.c, port/menu.h.
 
 Enter setup at boot, register focus stack for main menu, inventory, map, MFD and dialogs. Connect pointer events, drag capture and scrolling, map unhandled right tap to reject.
 
-Pass when verified — Open and close every mode, drag item and use keypad, no fire or movement on held transitions. Risk — Invisible focus. Hand off to M20 Mini-games and text.
+Verified 2026-12-19 — `port/menu.h`, `port/psp/menu.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M19.cmake` passed: pure-native GE + `2D_LIB` + `PortPad` + `PortPointer` focus stack (`SETUP`, `GAMEPLAY`, `MAIN_MENU`, `INVENTORY`, `MAP`, `MFD`, `DIALOG`, zero `libUI_LIB.a`/`libSDL2.a`/`libGL.a` in `shockolate_psp.map`), `push_inventory_cursors`/`pop_inventory_cursors` counters (`cur=1/1`), slot drag capture/swap & out-of-bounds cancel (`drag=1/1`), keypad `451` accept (`kp=451(acc=1)`), `L`/`R` scrolling & MAP zoom (`scroll=1/3 zoom=3 scr=1`), right-tap inspect vs. unhandled right-tap-to-reject modal pop (`right=1/rej=1`), invisible focus rejection (`PORT_MENU_ERR_INVISIBLE` `inv_blk=1`), and zero held-transition fire/move leakage (`leak=0/0`, `pres=0xeb687e1b`, `crc=0xc0da2f24`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M19_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M20 Mini-games and text.
 
 ## M20 Mini-games and text
 
