@@ -228,10 +228,10 @@ Build clean PBP staging tree with code and license allowlist, verify digest, tes
 
 Verified 2026-12-19 — `port/package.cmake`, `port/device.md`, `port/psp/main.c`, `port/psp/CMakeLists.txt`, and `port/tests/M28.cmake` passed: clean allowlist PBP staging tree in `.port/package/PSP/GAME/SHOCKOLATE/` (`EBOOT.PBP`, `COPYING.txt`, `LICENSE`, `README.md`, `DATA/README_DATA.txt`), `EBOOT.PBP` `SHA256=888bd3a3ca36114a44444544063b346257e6e5576888029b9d88fa8ad33ebf5d`, zero commercial assets shipped, clean missing-data boot (`DATA_CHECK: MISSING`) and 3 identical cold boots on private `DATA/` in `PPSSPPHeadless v2.0.1` (`CAMP_CHECK: stages=7 bad_slot=-5 late_gate=1 qb=0x0f hw=0x0f restart=OK`, `1,385,388`-byte EBOOT ELF, zero `libUI_LIB.a`/OpenGL/SDL/VRAM in `shockolate_psp.map`, `M28_TEST_EXIT=0`). Physical PSP hardware remains `UNVERIFIED ON PHYSICAL HARDWARE` pending authorized device availability. Handed off to M29 Release record.
 
-## M29 Release record
+## M29 Release record (PASSED)
 
 After M28, inspect port/device.md, port/requirements.md, LICENSE, COPYING.txt. Deliver port/release.md, port/manifest.tsv.
 
 Rebuild from pinned inputs, compare manifest and licenses, document controls, save backup, setup, known limitations and rollback. Link evidence by commit and device.
 
-Pass when verified — Independent rebuild and clean install match reviewed manifest, missing license or test blocks signoff. Risk — Unreproducible distribution. Hand off to retain release evidence and await direction.
+Verified 2026-12-19 — `port/release.md`, `port/manifest.tsv`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M29.cmake` passed: independent clean rebuild of `.port/desktop/systemshock` (`-DFETCHCONTENT_FULLY_DISCONNECTED=ON`) and two independent `.port/psp` Release builds matched `.port/package/PSP/GAME/SHOCKOLATE/EBOOT.PBP` bit-for-bit (`SHA256=d14955ec1178ba50d64334e0cd0c7323c441b5ee2a68bd3e842d066e9c366c6f`, `1,385,388`-byte stripped ELF), all `21` manifest rows verified by size + SHA-256, `COPYING.txt` and `LICENSE` confirmed verbatim GNU GPL v3, zero `libUI_LIB.a`/`libSDL2.a`/`libGL.a`/`libpspvram.a` in `shockolate_psp.map`, zero commercial assets in `.port/package`, and clean-install `PPSSPPHeadless v2.0.1` missing-data (`DATA_CHECK: MISSING`) + private-data (`CAMP_TEST: PASS (0)`) boots passed (`M29_TEST_EXIT=0`). Physical PSP hardware remains `UNVERIFIED ON PHYSICAL HARDWARE` pending authorized device availability. Release evidence retained; awaiting further direction.

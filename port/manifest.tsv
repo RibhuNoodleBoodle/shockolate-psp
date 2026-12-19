@@ -1,0 +1,22 @@
+category	path	size_bytes	sha256	license_or_origin	notes
+license	COPYING.txt	35147	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903	GNU-GPL-3.0	Upstream Shockolate license
+license	LICENSE	35147	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903	GNU-GPL-3.0	Verbatim GPL v3 license copy
+doc	README.md	2681	e1fa41d227f34b06357bc285ff8102e1bae457b5a2753c123d0199e73dd20c8f	GNU-GPL-3.0	Updated PSP resource and usage README
+doc	port/requirements.md	3529	b154955c008b939979e4af2d4f2c1065532042d1b5fba1ce8953dca35f3c133f	GNU-GPL-3.0	M01 pinned host and dependency inventory
+lock	port/sdk.lock	1349	282404ea205336395b05d33a8c283dc32f016349fcd6857173c376785b266edd	GNU-GPL-3.0	M02 pinned pspdev v20261203 and PPSSPP v2.0.1 lock
+build	port/desktop.cmake	903	9664fee14310b5f3d92bb3ab3069384902a2f2d4df772dca9fa1a7112bce1e3e	GNU-GPL-3.0	Offline pinned desktop oracle CMake cache
+build	port/package.cmake	2552	5e8b4cff9ce24f266e842e134d1c9fe47712259c3c542548fa5533d7dfa65a38	GNU-GPL-3.0	Allowlist-only clean PSP package script
+build	port/psp/CMakeLists.txt	4160	b4cd95d44dbc2ecba023599f8ce23d88868397913e81e0fb0472056f6a04839d	GNU-GPL-3.0	PSP Release build configuration (m29)
+build	port/psp/targets.cmake	28070	240a6b74f8bf4edee823a9644738c2a4e612eca2d475711a8a81f59f2a81cfe9	GNU-GPL-3.0	PSP native target library selection (zero GL/UI_LIB)
+source	port/psp/main.c	20690	0f75dcc4b08cc1483edc6679b1c744b2074fdabb386981c0875b5fbeb7e2b75d	GNU-GPL-3.0	PSP native GE harness and verification runner (m29)
+doc	port/device.md	3085	e58c21840082a4b98d3a9aa89cd461b88683bb72401a4168cde74dba205d4bd4	GNU-GPL-3.0	M28 emulator coverage and unverified hardware protocol
+doc	port/release.md	11140	b211a71eb3c14bc853d8dcd7a1cbd1c01f26a02e854618443ac33ebec7beb78d	GNU-GPL-3.0	M29 release record, controls, backup, setup, rollback
+pinned_dep	.port/deps/SDL_mixer/include/SDL_mixer.h	111771	d7284c74e5abe94049b5b483084edd0980faa0050144631931a7359c14f35851	Zlib	Pinned SDL2_mixer 2.8.2 header
+build_artifact	.port/desktop/systemshock	8761136	4a1d242b3da109de219b4a0c95c78f5b10f531838c7fa14f9333a76ec9957050	GNU-GPL-3.0	Clean offline x86_64 host oracle executable
+build_artifact	.port/psp/EBOOT.PBP	1385784	d14955ec1178ba50d64334e0cd0c7323c441b5ee2a68bd3e842d066e9c366c6f	GNU-GPL-3.0	Clean Release PSP EBOOT.PBP (m29)
+package_artifact	.port/package/PSP/GAME/SHOCKOLATE/EBOOT.PBP	1385784	d14955ec1178ba50d64334e0cd0c7323c441b5ee2a68bd3e842d066e9c366c6f	GNU-GPL-3.0	Packaged EBOOT.PBP (bit-for-bit identical)
+package_artifact	.port/package/PSP/GAME/SHOCKOLATE/COPYING.txt	35147	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903	GNU-GPL-3.0	Packaged COPYING.txt
+package_artifact	.port/package/PSP/GAME/SHOCKOLATE/LICENSE	35147	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903	GNU-GPL-3.0	Packaged LICENSE
+package_artifact	.port/package/PSP/GAME/SHOCKOLATE/README.md	2681	e1fa41d227f34b06357bc285ff8102e1bae457b5a2753c123d0199e73dd20c8f	GNU-GPL-3.0	Packaged README.md
+package_artifact	.port/package/PSP/GAME/SHOCKOLATE/DATA/README_DATA.txt	207	73dc8131ce503f500016eb7d5d04720c209be2aba8bbde5ba6723d77ddcd5429	GNU-GPL-3.0	Non-commercial DATA placement note
+package_artifact	.port/package/PACKAGE_SHA256.txt	525	0ff44feef7068c45abe1721c3630a374a4ff8c86ca13c2dcbda4847b4ced3754	GNU-GPL-3.0	Generated package allowlist digest list

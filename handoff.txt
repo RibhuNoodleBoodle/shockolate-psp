@@ -1,13 +1,13 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01–M27 (`6b490ad`..`e3ccac7`) pushed to origin/main.
-Current M28 Package and device PASSED; handing off to M29 Release record.
-M28 files added/updated: port/package.cmake, port/device.md, port/psp/main.c, port/psp/CMakeLists.txt, port/tests/M28.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M28.build.log, .port/package/PACKAGE_SHA256.txt, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
+M01–M28 (`6b490ad`..`a2486b4`) pushed to origin/main; M29 Release record PASSED.
+All milestones M01–M29 PASSED and verified; retain release evidence and await physical PSP device / release direction.
+M29 files added/updated: port/release.md, port/manifest.tsv, port/psp/CMakeLists.txt, port/psp/main.c, port/tests/M29.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M29.build.log, .port/package/PACKAGE_SHA256.txt, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
 Constraint: PSP rendering is 100% native GE (sceGu/sceGe) with zero OpenGL wrapper (no libGL/libSDL2/libpspvram in shockolate_psp).
 GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
-M28 verified: desktop systemshock build (EXIT 0), cmake --build .port/psp (EXIT 0, 1385388-byte EBOOT ELF), M28.cmake (M28_TEST_EXIT=0: clean package SHA256=888bd3a3ca36114a44444544063b346257e6e5576888029b9d88fa8ad33ebf5d, missing-data clean boot + 3 identical cold boots on PPSSPPHeadless v2.0.1, zero commercial assets, zero libUI_LIB.a/OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware remains UNVERIFIED ON PHYSICAL HARDWARE.
-Single next task: execute implementation_prompts/29_release_record.md to inspect port/device.md, port/requirements.md, LICENSE, and COPYING.txt, perform an independent clean rebuild from pinned inputs, compare manifest and licenses in port/manifest.tsv, document controls/save backup/setup/known limitations/rollback and commit evidence in port/release.md, and verify with port/tests/M29.cmake. From root run:
+M29 verified: clean rebuild .port/desktop/systemshock (EXIT 0), clean rebuild .port/psp + independent rebuild match (EBOOT.PBP SHA256=d14955ec1178ba50d64334e0cd0c7323c441b5ee2a68bd3e842d066e9c366c6f, 1385388-byte ELF), M29.cmake (M29_TEST_EXIT=0: 21 manifest entries matched, GPL-3.0 COPYING.txt/LICENSE verified, zero commercial assets, clean-install PPSSPPHeadless v2.0.1 missing-data + private-data CAMP_TEST PASS (0), zero libUI_LIB.a/OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware remains UNVERIFIED ON PHYSICAL HARDWARE.
+Next optional verification on authorized physical PSP-1000/2000/3000 hardware per port/device.md and port/release.md: copy .port/package/PSP/GAME/SHOCKOLATE/ + private DATA/ to Memory Stick, confirm missing-data screen, then execute 3 cold boots + suspend + save/recovery + p95 frame benchmark. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"

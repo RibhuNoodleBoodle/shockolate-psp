@@ -32,7 +32,7 @@
 #include "shockolate_version.h"
 
 #ifndef SHOCKOLATE_PSP_BUILD_ID
-#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m28"
+#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m29"
 #endif
 
 static int port_campaign_run_self_test(const char *read_root, const char *write_root,
@@ -293,13 +293,13 @@ int main(void) {
 
     int abi_rc = shockolate_psp_abi_probe(abi_buf, sizeof(abi_buf));
     int life_test_rc = port_platform_run_self_test(life_buf, sizeof(life_buf));
-    int paths_test_rc = port_paths_run_self_test("m28tmp", paths_buf, sizeof(paths_buf));
+    int paths_test_rc = port_paths_run_self_test("m29tmp", paths_buf, sizeof(paths_buf));
     int pad_test_rc = port_pad_run_self_test(pad_buf, sizeof(pad_buf));
     int ctrl_test_rc = port_psp_controller_run_self_test(ctrl_buf, sizeof(ctrl_buf));
     int ge_test_rc = port_ge_run_self_test(ge_buf, sizeof(ge_buf));
     int pres_test_rc = port_present_run_self_test(pres_buf, sizeof(pres_buf));
     int cnv_test_rc = port_canvas_run_self_test(true, cnv_buf, sizeof(cnv_buf));
-    int res_test_rc = port_res_run_self_test("m28res", res_buf, sizeof(res_buf));
+    int res_test_rc = port_res_run_self_test("m29res", res_buf, sizeof(res_buf));
     int model_test_rc = port_model_run_self_test(model_buf, sizeof(model_buf));
     int scene_test_rc = port_scene_run_self_test(true, scene_buf, sizeof(scene_buf));
     int menu_test_rc = port_menu_run_self_test(".", true, menu_buf, sizeof(menu_buf));
@@ -318,12 +318,12 @@ int main(void) {
     int sto_test_rc = 0;
     int camp_test_rc = 0;
     if (has_game_data) {
-        world_test_rc = port_world_run_self_test(".", "m28w", true, world_buf, sizeof(world_buf));
+        world_test_rc = port_world_run_self_test(".", "m29w", true, world_buf, sizeof(world_buf));
         sim_test_rc = port_sim_run_self_test(".", sim_buf, sizeof(sim_buf));
         actors_test_rc = port_actors_run_self_test(".", actors_buf, sizeof(actors_buf));
         play_test_rc = port_play_run_self_test(".", true, play_buf, sizeof(play_buf));
-        sto_test_rc = port_storage_run_self_test(".", "m28st", sto_buf, sizeof(sto_buf));
-        camp_test_rc = port_campaign_run_self_test(".", "m28c", true, camp_buf, sizeof(camp_buf));
+        sto_test_rc = port_storage_run_self_test(".", "m29st", sto_buf, sizeof(sto_buf));
+        camp_test_rc = port_campaign_run_self_test(".", "m29c", true, camp_buf, sizeof(camp_buf));
     } else {
         snprintf(world_buf, sizeof(world_buf), "WORLD_SKIP: NO_DATA\n");
         snprintf(sim_buf, sizeof(sim_buf), "SIM_SKIP: NO_DATA\n");
