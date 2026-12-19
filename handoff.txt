@@ -1,5 +1,6 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
+Planning checkpoint ecda377664afe7394db8b099e6ca7bfff2dca348 passed git diff --cached --check and was pushed to origin/main. Use git log -1 for the latest status-only commit.
 Current M01 Desktop baseline, pending explicit implementation authorization.
 Planning complete. No port code. Files added: PORTING_OBJECTIVES.md, PORTING_ARCHITECTURE.md, PORTING_RULES.md, MILESTONE_PLAN.md, REFERENCES.md, PROJECT_STATUS.md, handoff.txt, research/{.gitignore,SOURCE_INDEX.tsv,REPOSITORY_AUDIT.md,PSP_PLATFORM_RESEARCH.md,PORTABILITY_MATRIX.md,GRAPHICS_BACKEND_PLAN.md,INPUT_AND_CONTROLS.md,PERFORMANCE_AND_MEMORY_PLAN.md}, implementation_prompts/INDEX.md and its 29 listed files. Local evidence research/{baseline/,host/,configure.log,host.log}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source and game/. Never stage private data. Source tree required separately from planning commits.
