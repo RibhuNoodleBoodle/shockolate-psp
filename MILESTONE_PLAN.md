@@ -196,13 +196,13 @@ Connect theme changes to XMI scheduler, measure ADLMIDI cost and route synthesis
 
 Verified 2026-12-19 — `port/music.h`, `port/psp/music.c`, `port/psp/targets.cmake` (`shockolate_psp_adlmidi`), `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M24.cmake` passed: linked real upstream `ADLMIDI_LIB` (`adl_init`/`adl_setBank`/`adl_generate`/`adl_rt_*`, zero `libSDL2.a`/`libGL.a`/`libUI_LIB.a` in `shockolate_psp.map`) into the M21 `PortAudioSystem` sink with bounded mutex + thread join before shutdown (`join=1` + repeated-shutdown safe), rejected invalid bank `999999` preserving bank `45` (`bank_rej=1`), verified Theme 1 -> Theme 2 XMI transitions & note dispatch within 1 ms (`drift_ms=1 <= 21 ms` block, `sw=1 notes=4/2 samps=9216 crc=0x8fe25f6c` exact x86_64 host/`PPSSPPHeadless v2.0.1` parity, `M24_TEST_EXIT=0`), and measured real CPU risk: desktop `Nuked OPL3` took `28910 us` (`> 21333 us` real-time block budget on PPSSPP MIPS; `1886 us` host) whereas `DOSBox OPL3` took `2184 us` (`170 us` host) cleanly triggering the overload downshift guard (`downshift=1`). Physical PSP hardware remains pending device availability. Handed off to M25 Persistence and preferences.
 
-## M25 Persistence and preferences
+## M25 Persistence and preferences (PASSED)
 
 After M24, inspect src/GameSrc/gamewrap.c save_game, saveload.c save_current_map, src/MacSrc/Prefs.c GetPrefsPathFilename. Deliver port/psp/storage.c, port/storage.h.
 
 Redirect settings and current archive to writable tree. Preserve enhanced player layout and legacy decoder. Write temporary sibling, close, verify, retain known good backup then replace and recover.
 
-Pass when verified — Desktop↔PSP round trip inventory, quest, map and settings, legacy fixture loads, simulated full disk and interruption preserve previous save. Risk — Partial writes. Hand off to M26 Memory and timing.
+Verified 2026-12-19 — `port/storage.h`, `port/psp/storage.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M25.cmake` passed: redirected settings (`prefs.txt`) and save archives (`CURRSAVE.DAT` / `LEGACY32.DAT`) strictly to `PortPaths` writable tree leaving read-only `DATA` untouched (`zero libUI_LIB.a/libSDL2.a/libGL.a` in `shockolate_psp.map`), Desktop↔PSP byte-for-byte round-trip across inventory, questbits/questvars, map geometry CRC, and preferences via enhanced `PlayerLayout_M64` (`prefs=75/90 m64=64 inv=24/2 qv=9 qb=0x5a map=0xec3a1cc5 crc=0x3aeb6377`), legacy `PlayerLayout_M32` fixture + live `DATA/CURRSAVE.DAT` decode (`leg32=32 real_save=M32(lvl=3)`), simulated full-disk (`fd=-3`) and mid-write interruption (`ir=-4`) preserving previous save, and corrupted target recovery from `.bak` (`bak=1`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M25_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M26 Memory and timing.
 
 ## M26 Memory and timing
 
