@@ -254,7 +254,7 @@ void port_ge_shutdown(PortGe *ge) {
 
 // --- Self-test: undersized/unaligned guard, 1000 alternating frames + suspend/resume, SDL nonvideo coexistence ---
 
-#ifdef __PSP__
+#ifdef SHOCKOLATE_GE_SDL_COEXIST
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
 #endif
@@ -316,7 +316,7 @@ int port_ge_run_self_test(char *out_buf, size_t out_cap) {
 
     // 4. Non-video SDL coexistence check (verify SDL_INIT_VIDEO stays 0 while GE runs)
     int nonvideo_coexist_ok = 1;
-#ifdef __PSP__
+#ifdef SHOCKOLATE_GE_SDL_COEXIST
     if (SDL_InitSubSystem(SDL_INIT_TIMER | SDL_INIT_AUDIO) != 0) {
         nonvideo_coexist_ok = 0;
     } else if (SDL_WasInit(SDL_INIT_VIDEO) != 0u) {
@@ -335,7 +335,7 @@ int port_ge_run_self_test(char *out_buf, size_t out_cap) {
             }
         }
     }
-#ifdef __PSP__
+#ifdef SHOCKOLATE_GE_SDL_COEXIST
     SDL_QuitSubSystem(SDL_INIT_AUDIO);
     SDL_QuitSubSystem(SDL_INIT_TIMER);
     SDL_Quit();

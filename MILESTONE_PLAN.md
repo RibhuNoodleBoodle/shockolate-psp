@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–10 passed; M11–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–11 passed; M12–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -84,13 +84,13 @@ Define borrowed frame and palette generations, implement pitched staging and CLU
 
 Verified 2026-12-19 — `port/frame.h`, `port/psp/present.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M10.cmake` passed: borrowed `PortIndexedFrame` + `PortPalette256` with `GU_PSM_T8` + `GU_PSM_8888` CLUT staging (`sceGuClutLoad`/`sceGuTexImage`/`sceGuTexFlush`/`sceGuDrawArray`) and `GU_PSM_5551` CPU16 fallback, shared `320x200 -> 480x272` viewport (`dst=(22,0,435x272)`), padded checkerboard (`pitch=384`, `idx=0x1e05a651`), palette-only fade (`0x98729b1f -> 0xa9fc94cc`), cutscene index 255 toggle (`0x6ad96b03`), invalid pitch rejection (`-2`), CPU16 fallback (`0x04099d88`), and `640x480` 2-strip rendering verified with byte-for-byte host/`PPSSPPHeadless v2.0.1` parity. Physical PSP hardware remains pending device availability. Handed off to M11 Canvas and fonts.
 
-## M11 Canvas and fonts
+## M11 Canvas and fonts (PASSED)
 
 After M10, inspect src/GameSrc/screen.c:152, src/Libraries/2D/Source/ctxmac.h gr_set_font, src/GameSrc/gamestrn.c get_string. Deliver port/psp/canvas.c, port/psp/canvas.h.
 
 Link minimal flat8 and font paths with indexed storage. Bind rowbytes and palette lifetimes, render synthetic glyphs, clipped text and cursor to frame transport.
 
-Pass when verified — Indexed CRC matches desktop including clipped strings, missing glyph fallback bounded and legible. Risk — Canvas pitch and localization. Hand off to M12 Bitmap resources.
+Verified 2026-12-19 — `port/psp/canvas.h`, `port/psp/canvas.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, `port/psp/ge.c` (`SHOCKOLATE_GE_SDL_COEXIST` guard), and `port/tests/M11.cmake` passed: linked Shockolate `2D_LIB` + `GR_LIB` (`shockolate_psp_2d`, `shockolate_psp_gr`) natively with zero `libGL`/`libSDL2`/`libpspvram` in `shockolate_psp.map` (`456,784`-byte ELF), bound `gScreenAddress`/`gScreenRowbytes`/`SetSDLPalette` to `PortCanvas` + `PortPalette256`, verified pitched `320x200` (`pitch=384`) sentinel preservation (`pad=1`), clipped synthetic `grs_font` (`gr_set_font` + `gr_set_cliprect` + `gr_string`), bounded missing-glyph fallback (`?`), cursor, and `port_present_frame` GE output (`idx=0xb1603d15`, `pres_crc=0x1305da88`) matching desktop `lib2D_LIB.a` byte-for-byte in `PPSSPPHeadless v2.0.1`. Physical PSP hardware remains pending device availability. Handed off to M12 Bitmap resources.
 
 ## M12 Bitmap resources
 
