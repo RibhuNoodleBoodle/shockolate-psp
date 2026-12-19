@@ -1,12 +1,16 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-Planning checkpoint ecda377664afe7394db8b099e6ca7bfff2dca348 passed git diff --cached --check and was pushed to origin/main. Use git log -1 for the latest status-only commit.
-Current M01 Desktop baseline, pending explicit implementation authorization.
-Planning complete. No port code. Files added: PORTING_OBJECTIVES.md, PORTING_ARCHITECTURE.md, PORTING_RULES.md, MILESTONE_PLAN.md, REFERENCES.md, PROJECT_STATUS.md, handoff.txt, research/{.gitignore,SOURCE_INDEX.tsv,REPOSITORY_AUDIT.md,PSP_PLATFORM_RESEARCH.md,PORTABILITY_MATRIX.md,GRAPHICS_BACKEND_PLAN.md,INPUT_AND_CONTROLS.md,PERFORMANCE_AND_MEMORY_PLAN.md}, implementation_prompts/INDEX.md and its 29 listed files. Local evidence research/{baseline/,host/,configure.log,host.log}.
-Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source and game/. Never stage private data. Source tree required separately from planning commits.
-Navigate CMakeLists.txt:24–184 and src/Libraries/SND/Source/lgsndx.h:31. src/MacSrc/Shock.c main enters src/GameSrc/mainloop.c. Desktop oracle precedes PSP integration.
-GNU 15.2, CMake ≥3.28, SDL2 2.32.10. Offline defaults failed at libfluidsynth target, sound-off compile still needs SDL_mixer.h. No game tests run. Missing PSP compiler and unverified target SDL services remain later gates.
-Single next task after authorization: execute implementation_prompts/01_desktop_baseline.md to pin root-local SDL2_mixer 2.8.2 requirements and create port/desktop.cmake for a reproducible desktop link. From root after PORTING_RULES.md shell setup and M01 file creation run
-cmake -S . -B .port/desktop -C port/desktop.cmake -DFETCHCONTENT_FULLY_DISCONNECTED=ON
-cmake --build .port/desktop --target systemshock -j4
-cmake -P port/tests/M01.cmake
+Planning checkpoint c86f0f0 passed git diff --cached --check and was pushed to origin/main.
+Current M01 Desktop baseline PASSED; handing off to M02 SDK smoke.
+M01 files added: port/desktop.cmake, port/requirements.md, port/tests/M01.cmake. Local evidence: .port/logs/M01.{configure,build,startup,test}.log, .port/desktop/systemshock, .port/deps/SDL_mixer (release-2.8.2 b208916), .port/sdk (pspdev v20261203).
+Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
+GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned root-local SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin.
+M01 verified: offline configure and build (EXIT 0), M01.cmake (EXIT 0: second offline link, missing-dep actionable error, ENABLE_SOUND=OFF missing SDL_mixer.h at lgsndx.h:31), headless startup to SETUP_LOOP (`Showing main menu, starting game loop`). Note: ppsspp not found in PATH yet (needed for M02 runtime test).
+Single next task: execute implementation_prompts/02_sdk_smoke.md to create port/psp/CMakeLists.txt, port/psp/main.c, port/sdk.lock, and port/tests/M02.cmake using .port/sdk. From root run:
+mkdir -p .port/tmp .port/home .port/cache .port/logs
+export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
+export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
+export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
+psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release
+cmake --build .port/psp -j4
+cmake -P port/tests/M02.cmake

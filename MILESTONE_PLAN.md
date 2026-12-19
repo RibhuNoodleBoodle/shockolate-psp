@@ -1,16 +1,16 @@
 # Ordered gates
 
-All pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01 passed; M02–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
-## M01 Desktop baseline
+## M01 Desktop baseline (PASSED)
 
 After planning review, inspect CMakeLists.txt:24–184, src/Libraries/SND/Source/lgsndx.h:31. Deliver port/desktop.cmake, port/requirements.md.
 
 Inventory SDL and mixer headers and imported targets. Pin a compatible local mixer and transitive requirements, set paths in a CMake initial cache, enable sound and disable optional synth and GL. Record the source digest and build system versions.
 
-Pass when verified — systemshock links offline twice, missing dependency gives actionable error, capture startup to setup with private data or record separate runtime block. Risk — Missing mixer despite sound off. Hand off to M02 SDK smoke.
+Verified 2026-12-19 — `port/desktop.cmake`, `port/requirements.md`, and `port/tests/M01.cmake` passed: `systemshock` linked offline twice via pinned `.port/deps/SDL_mixer` (`2.8.2`, `b208916`), missing dependency reports actionable `SDL2_mixer` error, `ENABLE_SOUND=OFF` reproduces `SDL_mixer.h` failure at `lgsndx.h:31`, and headless startup with private `game/app/SSHOCK/DATA` reached `SETUP_LOOP` (`Showing main menu, starting game loop`). Handed off to M02 SDK smoke.
 
 ## M02 SDK smoke
 

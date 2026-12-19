@@ -1,9 +1,10 @@
 # Shockolate PSP • 2026-12-19
 
-Research complete. Implementation awaits explicit authorization. Viability uncertain pending prototype. All M01–29 gates remain pending. Start with implementation_prompts/01_desktop_baseline.md.
+M01 Desktop baseline passed. M02–29 gates remain pending. Next task: `implementation_prompts/02_sdk_smoke.md`.
 
-Source baseline main dc3529780c4b14370695c4258f852b12d1424cab verified on origin. README.md and LICENSE modified. Source, build support, master prompt and game/ are local untracked inputs. The planning checkpoint excludes these, local logs and generated build trees. Cloning just the checkpoint will lack game source. Use research/SOURCE_INDEX.tsv to identify the audited tree.
+Source baseline main dc3529780c4b14370695c4258f852b12d1424cab verified on origin, with planning checkpoint c86f0f0 on `main`. README.md and LICENSE modified. Source, build support, master prompt, `game/`, and `.port/` (including staged `pspdev` v20261203 at `.port/sdk` and `SDL_mixer` 2.8.2 at `.port/deps/SDL_mixer`) are local untracked inputs.
 
-Default disconnected configuration failed on missing libfluidsynth target. Installed SDL2 2.32.10 configured but compilation failed on SDL_mixer.h. No runtime, CTest, PSPDEV build, PPSSPP or hardware test completed. psp-gcc absent from PATH. Actual SDL2 target drivers and memory headroom remain open. See research/REPOSITORY_AUDIT.md for reproduction and REFERENCES.md for external evidence.
-
-Validation matched 802 input hashes, all 29 prompt titles, index entries, required workflow markers and checked explicit src paths. Planning only. Remote main verified via read-only SSH preflight. Planning checkpoint ecda377664afe7394db8b099e6ca7bfff2dca348 passed git diff --cached --check and was pushed to origin/main. Use git log -1 for the latest status-only commit.
+M01 verified:
+- `cmake -S . -B .port/desktop -C port/desktop.cmake -DFETCHCONTENT_FULLY_DISCONNECTED=ON` and `cmake --build .port/desktop --target systemshock -j4` succeeded offline (`BUILD_EXIT=0`).
+- `cmake -P port/tests/M01.cmake` passed (`TEST_EXIT=0`), confirming offline relink, actionable missing-dependency failure, `ENABLE_SOUND=OFF` failure at `src/Libraries/SND/Source/lgsndx.h:31`, and headless startup to `SETUP_LOOP` (`Showing main menu, starting game loop`) in `.port/logs/M01.startup.log` using `game/app/SSHOCK/DATA`.
+- PSPDEV v20261203 (`psp-gcc` 15.2.0) is installed locally at `.port/sdk`. Target PPSSPP / hardware checks begin in M02 (`ppsspp` not yet installed on host; check availability during M02).
