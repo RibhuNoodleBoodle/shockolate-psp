@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–02 passed; M03–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–03 passed; M04–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -20,13 +20,13 @@ Verify local SDK identity and cross tools. Build a separate C hello target with 
 
 Verified 2026-12-19 — `port/sdk.lock`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M02.cmake` passed: `psp-gcc` 15.2.0 (`pspdev` `v20261203`) built ELF32 MIPS `shockolate_psp` and `EBOOT.PBP` with zero `psp-fixup-imports` warnings and zero host linker paths in `shockolate_psp.map`; missing-toolchain configure fails before host fallback; confined `PPSSPPHeadless` (`v2.0.1`) printed `BUILD_ID: shockolate-psp-0.7.8-m02` and exited `0` across 3/3 runs. Hardware PSP verification remains pending device access. Handed off to M03 Target structure and ABI.
 
-## M03 Target structure and ABI
+## M03 Target structure and ABI (PASSED)
 
 After M02, inspect src/Libraries/CMakeLists.txt, CMakeLists.txt:12–49,185–208. Deliver port/psp/abi.cpp, port/psp/targets.cmake.
 
 Split PSP source manifest from desktop, wire C and C++ link probe with generated version header. Assert signed char, integer widths, alignment, byte order and fixed arithmetic, emit ELF map.
 
-Pass when verified — Probe matches host fixed-width vectors, intentionally wrong width fails, hello still boots. Risk — Packed loads and C++ runtime size. Hand off to M04 SDL2 compatibility.
+Verified 2026-12-19 — `port/psp/targets.cmake`, `port/psp/abi.cpp`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M03.cmake` passed: split PSP targets (`shockolate_psp_lg`, `shockolate_psp_fix`) built with `-fno-exceptions -fno-rtti` (ELF size 179,368 bytes, clean map), PSP `EBOOT.PBP` output in `PPSSPPHeadless` (`v2.0.1`) matched host `abi.cpp` + `FIX` vectors byte-for-byte (signed char, widths, alignment, little-endian, odd-offset packed reads, `fix_mul`/`fix_div`/`fix_mul_div`/`fix_sqrt`/`fix_sin`/`fix_cos`), and `-DSHOCKOLATE_ABI_TEST_WRONG_WIDTH` failed `static_assert` compilation. Hardware PSP verification remains pending device access. Handed off to M04 SDL2 compatibility.
 
 ## M04 SDL2 compatibility
 

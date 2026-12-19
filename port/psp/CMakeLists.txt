@@ -11,7 +11,7 @@ if(NOT EXISTS "${CMAKE_TOOLCHAIN_FILE}")
     message(FATAL_ERROR "CMAKE_TOOLCHAIN_FILE does not exist (${CMAKE_TOOLCHAIN_FILE}); refusing host fallback.")
 endif()
 
-project(shockolate_psp VERSION 0.7.8 LANGUAGES C)
+project(shockolate_psp VERSION 0.7.8 LANGUAGES C CXX)
 
 if(NOT PLATFORM_PSP OR NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "mips")
     message(FATAL_ERROR "Target is not PSP MIPS toolchain (PLATFORM_PSP=${PLATFORM_PSP}, proc=${CMAKE_SYSTEM_PROCESSOR}); refusing host fallback.")
@@ -19,23 +19,55 @@ endif()
 
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m02")
+include("${CMAKE_CURRENT_LIST_DIR}/targets.cmake")
+
+# Generate version header from repository template (matches CMakeLists.txt:185-202).
+set(PROJECT_REVERSION_STRING "")
+find_package(Git)
+if(GIT_FOUND)
+    execute_process(COMMAND ${GIT_EXECUTABLE} describe --dirty
+        WORKING_DIRECTORY "${SHOCKOLATE_ROOT}"
+        OUTPUT_VARIABLE git_describe_out
+        ERROR_VARIABLE git_describe_error
+        RESULT_VARIABLE git_describe_result
+    )
+    string(REGEX MATCH "[a-z|0-9|.]*-[0-9]*-g([a-z|0-9]*)([-|a-z]*)" git_commit "${git_describe_out}")
+    set(git_commit ${CMAKE_MATCH_1})
+    set(git_dirty ${CMAKE_MATCH_2})
+    set(PROJECT_REVERSION_STRING "-g${git_commit}${git_dirty}")
+endif()
+
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+configure_file(
+    "${SHOCKOLATE_ROOT}/src/GameSrc/Headers/shockolate_version.h.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/generated/shockolate_version.h"
+)
+
+shockolate_psp_register_libraries()
+
+set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m03")
 
 add_executable(shockolate_psp
-    main.c
+    ${SHOCKOLATE_PSP_HARNESS_SOURCES}
+)
+
+target_include_directories(shockolate_psp PRIVATE
+    "${CMAKE_CURRENT_BINARY_DIR}/generated"
+    ${SHOCKOLATE_PSP_INCLUDE_DIRS}
 )
 
 target_compile_definitions(shockolate_psp PRIVATE
     SHOCKOLATE_PSP_BUILD_ID="${SHOCKOLATE_PSP_BUILD_ID}"
 )
 
+shockolate_psp_apply_common_flags(shockolate_psp)
 target_compile_options(shockolate_psp PRIVATE
     -Wall
     -Wextra
     -Werror
-    -fsigned-char
-    -fno-strict-aliasing
 )
 
 target_link_options(shockolate_psp PRIVATE
@@ -43,6 +75,7 @@ target_link_options(shockolate_psp PRIVATE
 )
 
 target_link_libraries(shockolate_psp PRIVATE
+    shockolate_psp_fix
     pspdebug
     pspdisplay
     pspge
@@ -51,6 +84,6 @@ target_link_libraries(shockolate_psp PRIVATE
 
 create_pbp_file(
     TARGET shockolate_psp
-    TITLE "Shockolate PSP M02"
+    TITLE "Shockolate PSP M03"
     VERSION "00.78"
 )
