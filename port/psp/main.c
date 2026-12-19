@@ -17,10 +17,11 @@
 #include "port/psp/ge.h"
 #include "port/psp/scene.h"
 #include "port/resources.h"
+#include "port/world.h"
 #include "shockolate_version.h"
 
 #ifndef SHOCKOLATE_PSP_BUILD_ID
-#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m14"
+#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m15"
 #endif
 
 extern int shockolate_psp_abi_probe(char *out_buf, size_t out_cap);
@@ -57,17 +58,19 @@ int main(void) {
     char res_buf[512];
     char model_buf[512];
     char scene_buf[512];
+    char world_buf[768];
     int abi_rc = shockolate_psp_abi_probe(abi_buf, sizeof(abi_buf));
     int life_test_rc = port_platform_run_self_test(life_buf, sizeof(life_buf));
-    int paths_test_rc = port_paths_run_self_test("m14tmp", paths_buf, sizeof(paths_buf));
+    int paths_test_rc = port_paths_run_self_test("m15tmp", paths_buf, sizeof(paths_buf));
     int pad_test_rc = port_pad_run_self_test(pad_buf, sizeof(pad_buf));
     int ctrl_test_rc = port_psp_controller_run_self_test(ctrl_buf, sizeof(ctrl_buf));
     int ge_test_rc = port_ge_run_self_test(ge_buf, sizeof(ge_buf));
     int pres_test_rc = port_present_run_self_test(pres_buf, sizeof(pres_buf));
     int cnv_test_rc = port_canvas_run_self_test(true, cnv_buf, sizeof(cnv_buf));
-    int res_test_rc = port_res_run_self_test("m14res", res_buf, sizeof(res_buf));
+    int res_test_rc = port_res_run_self_test("m15res", res_buf, sizeof(res_buf));
     int model_test_rc = port_model_run_self_test(model_buf, sizeof(model_buf));
     int scene_test_rc = port_scene_run_self_test(true, scene_buf, sizeof(scene_buf));
+    int world_test_rc = port_world_run_self_test(".", "m15w", true, world_buf, sizeof(world_buf));
 
     HelloDisplayState disp_state = {false};
     PortStageOps stages[1] = {
@@ -83,8 +86,8 @@ int main(void) {
     if (plat_rc == 0) {
         pspDebugScreenPrintf("Shockolate PSP (%s)\n", SHOCKOLATE_VERSION);
         pspDebugScreenPrintf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
-        pspDebugScreenPrintf("%sSCENE_TEST: %s (%d)\n", scene_buf, scene_test_rc == 0 ? "PASS" : "FAIL",
-                             scene_test_rc);
+        pspDebugScreenPrintf("%sWORLD_TEST: %s (%d)\n", world_buf, world_test_rc == 0 ? "PASS" : "FAIL",
+                             world_test_rc);
     }
 
     printf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
@@ -100,6 +103,7 @@ int main(void) {
     printf("%sRES_TEST: %s (%d)\n", res_buf, res_test_rc == 0 ? "PASS" : "FAIL", res_test_rc);
     printf("%sMODEL_TEST: %s (%d)\n", model_buf, model_test_rc == 0 ? "PASS" : "FAIL", model_test_rc);
     printf("%sSCENE_TEST: %s (%d)\n", scene_buf, scene_test_rc == 0 ? "PASS" : "FAIL", scene_test_rc);
+    printf("%sWORLD_TEST: %s (%d)\n", world_buf, world_test_rc == 0 ? "PASS" : "FAIL", world_test_rc);
 
     for (int i = 0; i < 6 && plat_rc == 0 && !port_platform_should_exit(&plat); i++) {
         port_platform_poll_callbacks(&plat);
@@ -115,7 +119,8 @@ int main(void) {
     sceKernelExitGame();
     return (abi_rc == 0 && life_test_rc == 0 && paths_test_rc == 0 && pad_test_rc == 0 &&
             ctrl_test_rc == 0 && ge_test_rc == 0 && pres_test_rc == 0 && cnv_test_rc == 0 &&
-            res_test_rc == 0 && model_test_rc == 0 && scene_test_rc == 0 && plat_rc == 0)
+            res_test_rc == 0 && model_test_rc == 0 && scene_test_rc == 0 && world_test_rc == 0 &&
+            plat_rc == 0)
                ? 0
                : 1;
 }

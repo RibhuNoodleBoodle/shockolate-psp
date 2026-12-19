@@ -1,13 +1,13 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01–M13 (`6b490ad`..`8b1006c`) pushed to origin/main.
-Current M14 World frame PASSED; handing off to M15 World loading.
-M14 files added/updated: port/psp/scene.h, port/psp/scene.c, port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M14.cmake. Local evidence: .port/logs/M14.build.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
+M01–M14 (`6b490ad`..`b90dd17`) pushed to origin/main.
+Current M15 World loading PASSED; handing off to M16 Simulation clock and events.
+M15 files added/updated: port/world.h, port/psp/world.c, port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M15.cmake. Local evidence: .port/logs/M15.{build,test}.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
 Constraint: PSP rendering is 100% native GE (sceGu/sceGe) with zero OpenGL wrapper (no libGL/libSDL2/libpspvram in shockolate_psp).
 GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
-M14 verified: desktop systemshock incremental build (EXIT 0), psp-cmake + cmake --build .port/psp (EXIT 0, 606744-byte EBOOT ELF), M14.cmake (EXIT 0: host/PPSSPPHeadless byte-for-byte parity for software fr_rend traversal samp=740, static room 0xba7b091e, yaw 0x5faee5fa, HUD 0x2c1ad8a1, overlap inset 0x9b00576f, static/vhold SFX, camera alloc failure guards, GE pres 0x69ff78a6, zero OpenGL/SDL/VRAM in map). Physical PSP hardware test pending device availability.
-Single next task: execute implementation_prompts/15_world_loading.md to trace load_current_map/archiveformat/decode_player/obj_init, create port/world.h and port/psp/world.c, update port/psp/targets.cmake, port/psp/CMakeLists.txt, port/psp/main.c, and create port/tests/M15.cmake. From root run:
+M15 verified: desktop systemshock incremental build (EXIT 0), cmake --build .port/psp (EXIT 0, 626984-byte EBOOT ELF), M15.cmake (EXIT 0: host/PPSSPPHeadless byte-for-byte parity on private ARCHIVE.DAT Level 1 open=1184/obj=721/ref=842/room=0x97ca2baa, Level 2 open=1090/obj=594/map=0xcbe5debe/room=0x0351ba41, Level 1 reload parity, CURRSAVE.DAT player decode, corrupt map/LZW rejection, zero OpenGL/SDL/VRAM in map). Physical PSP hardware test pending device availability.
+Single next task: execute implementation_prompts/16_simulation_clock_and_events.md to trace game_loop/gamesys_run/compare_tstamps/comparator_check, create port/simulation.h and port/psp/simulation.c, update port/psp/targets.cmake, port/psp/CMakeLists.txt, port/psp/main.c, and create port/tests/M16.cmake. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
@@ -15,4 +15,4 @@ export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
 cmake --build .port/desktop --target systemshock -j4
 psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release
 cmake --build .port/psp -j4
-cmake -P port/tests/M15.cmake
+cmake -P port/tests/M16.cmake

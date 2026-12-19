@@ -216,6 +216,7 @@ set(SHOCKOLATE_PSP_3D_SOURCES
 )
 
 set(SHOCKOLATE_PSP_FR_SOURCES
+    "${SHOCKOLATE_ROOT}/src/GameSrc/archiveformat.c"
     "${SHOCKOLATE_ROOT}/src/GameSrc/cone.c"
     "${SHOCKOLATE_ROOT}/src/GameSrc/frcamera.c"
     "${SHOCKOLATE_ROOT}/src/GameSrc/frclip.c"
@@ -243,6 +244,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/canvas.c"
     "${CMAKE_CURRENT_LIST_DIR}/resources.c"
     "${CMAKE_CURRENT_LIST_DIR}/scene.c"
+    "${CMAKE_CURRENT_LIST_DIR}/world.c"
 )
 
 function(shockolate_psp_apply_common_flags target_name)
