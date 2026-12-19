@@ -261,6 +261,10 @@ set(SHOCKOLATE_PSP_ACTORS_C_SOURCES
     "${SHOCKOLATE_ROOT}/src/GameSrc/tfutil.c"
 )
 
+set(SHOCKOLATE_PSP_PLAY_SOURCES
+    "${SHOCKOLATE_ROOT}/src/GameSrc/mainloop.c"
+)
+
 set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
@@ -276,6 +280,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/scene.c"
     "${CMAKE_CURRENT_LIST_DIR}/simulation.c"
     "${CMAKE_CURRENT_LIST_DIR}/actors.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/play.c"
     "${CMAKE_CURRENT_LIST_DIR}/world.c"
 )
 
@@ -463,4 +468,16 @@ function(shockolate_psp_register_libraries)
     target_compile_options(shockolate_psp_actors_c PRIVATE -include "${_psp_shims_dir}/actors_precomp.h")
     target_link_libraries(shockolate_psp_actors_c PUBLIC shockolate_psp_3d shockolate_psp_fix shockolate_psp_lg m)
     shockolate_psp_apply_common_flags(shockolate_psp_actors_c)
+
+    add_library(shockolate_psp_play STATIC ${SHOCKOLATE_PSP_PLAY_SOURCES})
+    target_include_directories(shockolate_psp_play PUBLIC
+        "${_psp_shims_dir}"
+        "${SHOCKOLATE_ROOT}/src/MacSrc"
+        ${SHOCKOLATE_PSP_INCLUDE_DIRS}
+        ${PSP_SDL2_INCLUDE_DIRS}
+    )
+    target_compile_definitions(shockolate_psp_play PRIVATE SHOCKOLATE_PSP_MAINLOOP=1)
+    target_compile_options(shockolate_psp_play PRIVATE -include "${_psp_shims_dir}/fr_precomp.h")
+    target_link_libraries(shockolate_psp_play PUBLIC shockolate_psp_lg m)
+    shockolate_psp_apply_common_flags(shockolate_psp_play)
 endfunction()

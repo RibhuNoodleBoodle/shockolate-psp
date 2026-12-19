@@ -1,13 +1,13 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01–M16 (`6b490ad`..`39bc9b5`) pushed to origin/main.
-Current M17 AI and collision PASSED; handing off to M18 Gameplay integration.
-M17 files added/updated: port/actors.h, port/psp/actors.cpp, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/psp/main.c, port/psp/scene.c, port/psp/simulation.c, port/tests/M17.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M17.build.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
+M01–M17 (`6b490ad`..`623c25b`) pushed to origin/main.
+Current M18 Gameplay integration PASSED; handing off to M19 Menus and inventory.
+M18 files added/updated: port/psp/play.c, port/psp/main.c, src/GameSrc/mainloop.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M18.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M18.build.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
 Constraint: PSP rendering is 100% native GE (sceGu/sceGe) with zero OpenGL wrapper (no libGL/libSDL2/libpspvram in shockolate_psp).
 GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
-M17 verified: desktop systemshock build (EXIT 0), cmake --build .port/psp (EXIT 0, 713248-byte EBOOT ELF), M17.cmake (M17_TEST_EXIT=0: host/PPSSPPHeadless v2.0.1 byte-for-byte parity linking EDMS + FIXPP + pathfind.c + tfdirect.c + tfutil.c across ARCHIVE.DAT Level 1 & locked-door BFS blocking blk=0/open=3, 56-tick waypoint convergence dist=0x00001763 crc=0xd31202d2, closed door collision door=102 stop_x=0x0006f8a6, EDMS_beam_weapon hit/block h1=20 dmg=25 h2=0 dmg=0 hp=75, CPU spike clamp 0x07d40b1d, and zero OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware test pending device availability.
-Single next task: execute implementation_prompts/18_gameplay_integration.md to trace input.c input_chk/fire_player_weapon, movekeys.c process_motion_keys, mouselook.c mouse_look_physics, mainloop.c mainloop, create port/psp/play.c, update port/psp/main.c and src/GameSrc/mainloop.c, update port/psp/targets.cmake/CMakeLists.txt, and create port/tests/M18.cmake. From root run:
+M18 verified: desktop systemshock build (EXIT 0), cmake --build .port/psp (EXIT 0, 734040-byte EBOOT ELF), M18.cmake (M18_TEST_EXIT=0: host/PPSSPPHeadless v2.0.1 byte-for-byte parity linking Shockolate mainloop.c with SHOCKOLATE_PSP_MAINLOOP single pump, SDLDraw native GE sink draw=82 pres=0x64832873, ARCHIVE.DAT L1 fixture transitions=3/setup=2/game=80/dup_blk=4, move=2/cyb=2/jmp=1/lean=2/stance=4/lnt=2/wpn=2/use=2\/1/atk=4\/1(hp=0)/pse=8, order=0x69c9e589, trace=0xf7c2301e, and zero OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware test pending device availability.
+Single next task: execute implementation_prompts/19_menus_and_inventory.md to trace setup.c, invent.c push_inventory_cursors, newmfd.c, UI/Source/event.c uiPoll, create port/menu.h and port/psp/menu.c, update port/psp/targets.cmake/CMakeLists.txt/main.c, and create port/tests/M19.cmake. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
@@ -15,4 +15,4 @@ export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
 cmake --build .port/desktop --target systemshock -j4
 psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release
 cmake --build .port/psp -j4
-cmake -P port/tests/M18.cmake
+cmake -P port/tests/M19.cmake

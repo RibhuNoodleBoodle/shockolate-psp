@@ -140,13 +140,13 @@ Link EDMS and FIXPP, expose C bridge only where needed. Run normal game_loop ord
 
 Verified 2026-12-19 — `port/actors.h`, `port/psp/actors.cpp`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, `port/psp/scene.c`, `port/psp/simulation.c`, and `port/tests/M17.cmake` passed: linked upstream `FIXPP` (`fixpp.cpp`), `EDMS` (`interfac.cc`, `collide.cc`, `intrsect.cc`, `globals.cc`, `phy_tool.cc`, `soliton.cc`, `MODELS/*` with PSP MIPS `Fixpoint(int)`/`int32_t` shims), and `GameSrc` (`pathfind.c`, `tfdirect.c`, `tfutil.c`) cleanly with zero OpenGL/SDL/VRAM in `shockolate_psp.map`, verified Citadel Level 1 (`ARCHIVE.DAT`) + locked-door BFS pathfinding (`blk=0 open=3`), 56-tick `EDMS_ai_control_robot` waypoint convergence (`x=0x00066e1f y=0x00048000 dist=0x00001763 crc=0xd31202d2`), closed door collision blocking (`door=102 stop_x=0x0006f8a6`), `EDMS_beam_weapon` open-line hit (`h1=20 x=0x00050000 dmg=25`) vs solid-wall block (`h2=0 dmg=0 hp=75`), and bounded sub-step CPU spike stability (`spike=0x07d40b1d`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M17_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M18 Gameplay integration.
 
-## M18 Gameplay integration
+## M18 Gameplay integration (PASSED)
 
 After M17, inspect src/GameSrc/input.c input_chk and fire_player_weapon, movekeys.c process_motion_keys, mouselook.c mouse_look_physics, mainloop.c mainloop. Deliver port/psp/play.c, port/psp/main.c, src/GameSrc/mainloop.c.
 
 Connect mode dispatch and single input pump, target use and fire at current aim, feed motion and look separately. Route SDLDraw through frame sink. Launch controlled gameplay fixture and return to shell.
 
-Pass when verified — Movement, cyber look, jump, lean, stance, lantern, weapons, use, held attack and pause trace match action counts, invalid target harmless. Risk — Input order changes. Hand off to M19 Menus and inventory.
+Verified 2026-12-19 — `port/psp/play.c`, `port/psp/main.c`, `src/GameSrc/mainloop.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, and `port/tests/M18.cmake` passed: wired Shockolate `src/GameSrc/mainloop.c` (`mainloop_step`, `SHOCKOLATE_PSP_MAINLOOP` single generation-gated pump, preserving desktop `systemshock` unchanged) with `port/psp/play.c` (`SETUP_LOOP -> GAME_LOOP -> QUIT_LOOP` `transitions=3 setup=2 game=80`), zero OpenGL/SDL wrappers in `shockolate_psp.map`, single-pump duplicate suppression (`pump=79/83 dup_blk=4`), `SDLDraw` native GE frame sink (`draw=82 pres=0x64832873`), separate motion vs. look & input-order invariance (`order=0x69c9e589`), and exact action-count parity (`move=2 cyb=2 jmp=1 lean=2 stance=4 lnt=2 wpn=2 use=2/1 atk=4/1(hp=0) pse=8 trace=0xf7c2301e`, invalid use/attack harmless) matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M18_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M19 Menus and inventory.
 
 ## M19 Menus and inventory
 
