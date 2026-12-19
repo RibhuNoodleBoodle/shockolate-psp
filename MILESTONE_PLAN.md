@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–06 passed; M07–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–07 passed; M08–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -52,13 +52,13 @@ Define read and write roots. Resolve res/data case once, bound component lengths
 
 Verified 2026-12-19 — `port/paths.h`, `port/psp/paths.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M06.cmake` passed: bounded read/write roots (`PORT_PATH_MAX=256`, `PORT_COMPONENT_MAX=64`), once-per-init `res/data` case resolution (`DaTa`), traversal/absolute/oversized rejections (`-3`, `-2`), duplicate-case detection (`-5`), read-only save path rejection (`-6`) preserving original `curr.dat` (`ORIGINAL_SAVE_V1`), and `port_file_{open,read,seek,tell,close}` on mixed-case synthetic file (`slice=M06_TEST`, `tail=6789`), matching host and `PPSSPPHeadless v2.0.1` byte-for-byte. Physical PSP hardware remains pending device availability. Handed off to M07 Control classifier.
 
-## M07 Control classifier
+## M07 Control classifier (PASSED)
 
 After M06, inspect src/GameSrc/movekeys.c parse_motion_key, src/MacSrc/Prefs.c:551–575. Deliver port/pad.h, port/pad.c.
 
 Define timestamped samples, ownership and action edges. Implement complete input plan conflict table, neutral gates, radial scaling and configurable timers. Serialize traces for host replay.
 
-Pass when verified — All gameplay mappings and boundary cases give identical action sequences at three dispatch rates, overflow cancels safely. Risk — Duplicate actions. Hand off to M08 Pad and pointer transport.
+Verified 2026-12-19 — `port/pad.h`, `port/pad.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M07.cmake` passed: 12 ms debounce with onset preservation, 200 ms tap/hold deadline advancement before equality release, Circle+D-pad chord/stance/lean/suppression table, opposing D-pad and L+R neutral gates, Start>Select, radial nub deadzone hysteresis (`0.18`/`0.14`) with 400 ms `>0.8` boost, context-switch neutral gate/hold release, duplicate timestamp ignore, and queue overflow safe cancel produce identical serialized traces (`132:JUMP,500:WEAP_NEXT,811:LOOK,1100:STANCE_UP,1500:LEANL_DN,1562:LEANL_UP,2212:MENU`) across 15/30/60 Hz and match host/`PPSSPPHeadless v2.0.1` byte-for-byte. Physical PSP hardware remains pending device availability. Handed off to M08 Pad and pointer transport.
 
 ## M08 Pad and pointer transport
 

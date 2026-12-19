@@ -1,13 +1,13 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01 (`6b490ad`), M02 (`0e28d41`), M03 (`3089b30`), M04 (`e5f26e1`), and M05 (`d66acbb`) pushed to origin/main.
-Current M06 Resource paths PASSED; handing off to M07 Control classifier.
-M06 files added/updated: port/paths.h, port/psp/paths.c, port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M06.cmake. Local evidence: .port/logs/M06.{desktop,configure,build,ppsspp,test}.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
+M01 (`6b490ad`), M02 (`0e28d41`), M03 (`3089b30`), M04 (`e5f26e1`), M05 (`d66acbb`), and M06 (`2355241`) pushed to origin/main.
+Current M07 Control classifier PASSED; handing off to M08 Pad and pointer transport.
+M07 files added/updated: port/pad.h, port/pad.c, port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M07.cmake. Local evidence: .port/logs/M07.{desktop,configure,build,ppsspp,test}.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
 Constraint: PSP rendering is 100% native GE (sceGu/sceGe) with no OpenGL wrapper.
 GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PSPDEV SDL2 2.32.10, PPSSPP v2.0.1 at .port/ppsspp/app.
-M06 verified: desktop systemshock incremental build (EXIT 0), psp-cmake + cmake --build .port/psp (EXIT 0), M06.cmake (EXIT 0: host/PPSSPPHeadless parity for mixed-case open/seek/read/close, missing/traversal/bounds/duplicate-case/read-only save rejections preserving original save). Physical PSP hardware test pending device availability.
-Single next task: execute implementation_prompts/07_control_classifier.md to create port/pad.h, port/pad.c, update port/psp/targets.cmake, port/psp/CMakeLists.txt, port/psp/main.c, and create port/tests/M07.cmake. From root run:
+M07 verified: desktop systemshock incremental build (EXIT 0), psp-cmake + cmake --build .port/psp (EXIT 0), M07.cmake (EXIT 0: host/PPSSPPHeadless parity for identical 15/30/60 Hz serialized trace, debounce/tap/hold/chord boundaries, radial deadzone hysteresis + boost, mode-switch cancel, duplicate timestamp ignore, overflow safe cancel). Physical PSP hardware test pending device availability.
+Single next task: execute implementation_prompts/08_pad_and_pointer_transport.md to create port/pointer.h, port/pointer.c, port/psp/controller.c, update port/psp/targets.cmake, port/psp/CMakeLists.txt, port/psp/main.c, and create port/tests/M08.cmake. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
@@ -15,4 +15,4 @@ export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
 cmake --build .port/desktop --target systemshock -j4
 psp-cmake -S port/psp -B .port/psp -DCMAKE_BUILD_TYPE=Release
 cmake --build .port/psp -j4
-cmake -P port/tests/M07.cmake
+cmake -P port/tests/M08.cmake
