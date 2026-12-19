@@ -3,11 +3,13 @@
 #include <pspkernel.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <string.h>
 
+#include "port/platform.h"
 #include "shockolate_version.h"
 
 #ifndef SHOCKOLATE_PSP_BUILD_ID
-#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m04"
+#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m05"
 #endif
 
 extern int shockolate_psp_abi_probe(char *out_buf, size_t out_cap);
@@ -16,64 +18,67 @@ extern int shockolate_psp_sdl_probe_nonvideo(char *out_buf, size_t out_cap);
 PSP_MODULE_INFO("shockolate_psp_smoke", 0, 1, 0);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
 
-static volatile int g_exit_requested = 0;
+typedef struct HelloDisplayState {
+    bool screen_ready;
+} HelloDisplayState;
 
-static int exit_callback(int arg1, int arg2, void *common) {
-    (void)arg1;
-    (void)arg2;
-    (void)common;
-    g_exit_requested = 1;
-    sceKernelExitGame();
+static int hello_display_init(void *ctx) {
+    HelloDisplayState *st = (HelloDisplayState *)ctx;
+    pspDebugScreenInit();
+    st->screen_ready = true;
     return 0;
 }
 
-static int callback_thread(SceSize args, void *argp) {
-    (void)args;
-    (void)argp;
-    int cbid = sceKernelCreateCallback("Exit Callback", exit_callback, NULL);
-    if (cbid >= 0) {
-        sceKernelRegisterExitCallback(cbid);
-    }
-    sceKernelSleepThreadCB();
-    return 0;
-}
-
-static int setup_callbacks(void) {
-    int thid = sceKernelCreateThread("update_thread", callback_thread, 0x11, 0xFA0, 0, NULL);
-    if (thid < 0) {
-        return thid;
-    }
-    int rc = sceKernelStartThread(thid, 0, NULL);
-    if (rc < 0) {
-        return rc;
-    }
-    return thid;
+static void hello_display_shutdown(void *ctx) {
+    HelloDisplayState *st = (HelloDisplayState *)ctx;
+    st->screen_ready = false;
 }
 
 int main(void) {
-    int cb_rc = setup_callbacks();
     char abi_buf[512];
     char sdl_buf[1024];
+    char life_buf[512];
     int abi_rc = shockolate_psp_abi_probe(abi_buf, sizeof(abi_buf));
     int sdl_rc = shockolate_psp_sdl_probe_nonvideo(sdl_buf, sizeof(sdl_buf));
+    int life_test_rc = port_platform_run_self_test(life_buf, sizeof(life_buf));
 
-    pspDebugScreenInit();
-    pspDebugScreenPrintf("Shockolate PSP (%s)\n", SHOCKOLATE_VERSION);
-    pspDebugScreenPrintf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
-    pspDebugScreenPrintf("CALLBACK_THID: %d\n", cb_rc);
-    pspDebugScreenPrintf("%sABI_PROBE: %s (%d)\n", abi_buf, abi_rc == 0 ? "PASS" : "FAIL", abi_rc);
-    pspDebugScreenPrintf("%sSDL_NONVIDEO_PROBE: %s (%d)\n", sdl_buf, sdl_rc == 0 ? "PASS" : "FAIL", sdl_rc);
+    HelloDisplayState disp_state = {false};
+    PortStageOps stages[1] = {
+        {"hello_display", hello_display_init, NULL, NULL, hello_display_shutdown, &disp_state},
+    };
+    PortPlatform plat;
+    memset(&plat, 0, sizeof(plat));
+    PortPlatformConfig cfg = {
+        stages, 1, port_platform_default_clock_ms, NULL, PORT_DEFAULT_MAX_DELTA_MS, true,
+    };
+    int plat_rc = port_platform_start(&plat, &cfg);
+
+    if (plat_rc == 0) {
+        pspDebugScreenPrintf("Shockolate PSP (%s)\n", SHOCKOLATE_VERSION);
+        pspDebugScreenPrintf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
+        pspDebugScreenPrintf("CB_THID: %d\n", plat.exit_cb_thid);
+        pspDebugScreenPrintf("%sABI_PROBE: %s (%d)\n", abi_buf, abi_rc == 0 ? "PASS" : "FAIL", abi_rc);
+        pspDebugScreenPrintf("%sSDL_NONVIDEO_PROBE: %s (%d)\n", sdl_buf, sdl_rc == 0 ? "PASS" : "FAIL", sdl_rc);
+        pspDebugScreenPrintf("%sLIFECYCLE_TEST: %s (%d)\n", life_buf, life_test_rc == 0 ? "PASS" : "FAIL", life_test_rc);
+    }
 
     printf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
-    printf("CALLBACK_THID: %d\n", cb_rc);
+    printf("CB_THID: %d\n", plat.exit_cb_thid);
     printf("%sABI_PROBE: %s (%d)\n", abi_buf, abi_rc == 0 ? "PASS" : "FAIL", abi_rc);
     printf("%sSDL_NONVIDEO_PROBE: %s (%d)\n", sdl_buf, sdl_rc == 0 ? "PASS" : "FAIL", sdl_rc);
-    fflush(stdout);
+    printf("%sLIFECYCLE_TEST: %s (%d)\n", life_buf, life_test_rc == 0 ? "PASS" : "FAIL", life_test_rc);
 
-    for (int i = 0; i < 6 && !g_exit_requested; i++) {
+    for (int i = 0; i < 6 && plat_rc == 0 && !port_platform_should_exit(&plat); i++) {
+        port_platform_poll_callbacks(&plat);
         sceDisplayWaitVblankStart();
     }
 
+    uint64_t live_ms = port_platform_now_ms(&plat);
+    uint32_t live_ticks = port_platform_tick_count(&plat);
+    printf("LIVE_CLOCK: ms=%llu ticks=%u\n", (unsigned long long)live_ms, (unsigned)live_ticks);
+    fflush(stdout);
+
+    port_platform_stop(&plat);
     sceKernelExitGame();
-    return (abi_rc == 0 && sdl_rc == 0) ? 0 : 1;
+    return (abi_rc == 0 && sdl_rc == 0 && life_test_rc == 0 && plat_rc == 0) ? 0 : 1;
 }

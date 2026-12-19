@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–04 passed; M05–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–05 passed; M06–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -36,13 +36,13 @@ Build isolated SDL2 probe using platform research table. Separate video from non
 
 Verified 2026-12-19 — `port/psp/sdl_probe.c`, `port/services.md`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M04.cmake` passed: PSPDEV SDL2 `2.32.10` (zero SDL3 linkage in maps) measured in `PPSSPPHeadless` `v2.0.1`; non-video `EBOOT.PBP` passed timer, joystick (`PSP builtin joypad`), audio (`psp` 48kHz 2ch), 8-bit indexed surface/palette, thread/mutex, invalid-driver failure unwind (`was_init=0x0`), and clean return to `pspDebugScreen` hello; isolated `vprobe/EBOOT.PBP` passed (`drv=PSP`, `480x272`, renderer `PSP`) and confirmed `sceGuInit`/`sceGuClearDepth` GU ownership risk in `sdl_video_probe.map`, backing native GU + `sceCtrl` in production. Physical PSP hardware remains pending device availability. Handed off to M05 Lifecycle and clock.
 
-## M05 Lifecycle and clock
+## M05 Lifecycle and clock (PASSED)
 
 After M04, inspect src/MacSrc/Shock.c:145, src/GameSrc/mainloop.c:125, src/GameSrc/tickcount.c TickCount. Deliver port/platform.h, port/psp/lifecycle.c, port/psp/main.c.
 
 Define start, now_ms, suspend, resume and stop with one owner. Queue callback flags, convert elapsed ticks using wide intermediates and drain in reverse order. Keep hello runnable.
 
-Pass when verified — Controlled clock matches 100/357 conversion including wrap test, failed start and suspend produce no stale delta or double cleanup. Risk — Long stalls corrupt simulation. Hand off to M06 Resource paths.
+Verified 2026-12-19 — `port/platform.h`, `port/psp/lifecycle.c`, `port/psp/main.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, and `port/tests/M05.cmake` passed: single-owner lifecycle/clock converts elapsed ms via 64-bit `(ms * 100ULL) / 357ULL` across 32-bit wrap boundaries (`42,949,673` ms and `0xFFFFFFFF` ms), unwinds failed `start` in reverse (`I0I1I2S1S0`), ignores duplicate suspend/resume/stop, absorbs 60s sleep and clamps 5s stalls (`absorbed=64900`), and matches host fixture byte-for-byte in `PPSSPPHeadless` `v2.0.1` alongside live `sceKernelGetSystemTimeWide` ticks (`LIVE_CLOCK: ms=100 ticks=28`). Physical PSP hardware remains pending device availability. Handed off to M06 Resource paths.
 
 ## M06 Resource paths
 

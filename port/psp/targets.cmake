@@ -5,6 +5,7 @@
 get_filename_component(SHOCKOLATE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 
 set(SHOCKOLATE_PSP_INCLUDE_DIRS
+    "${SHOCKOLATE_ROOT}"
     "${SHOCKOLATE_ROOT}/src/Libraries/H"
     "${SHOCKOLATE_ROOT}/src/Libraries/LG/Source"
     "${SHOCKOLATE_ROOT}/src/Libraries/LG/Source/LOG/src"
@@ -32,6 +33,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/sdl_probe.c"
+    "${CMAKE_CURRENT_LIST_DIR}/lifecycle.c"
 )
 
 function(shockolate_psp_apply_common_flags target_name)
