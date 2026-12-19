@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–09 passed; M10–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–10 passed; M11–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -76,13 +76,13 @@ Reserve VRAM offsets and aligned list, implement begin, finish, fence and swap. 
 
 Verified 2026-12-19 — `port/psp/ge.h`, `port/psp/ge.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M09.cmake` passed: native `sceGu`/`sceGe` double-buffered `GU_PSM_8888` (`1,392,640` bytes VRAM < 2 MB eDRAM) + 64-byte aligned 256 KB display list, zero GL headers/calls in `ge.c`, undersized (`-3`) and unaligned (`-2`) guard rejections, 1010 alternating frames with 4 `GU_SPRITES` corner markers + mid-run `port_ge_suspend`/`port_ge_resume` (`resumes=1`, `max_list=212`), and non-video SDL coexistence (`sdl_coexist=1`) verified in `PPSSPPHeadless v2.0.1` and host. Physical PSP hardware remains pending device availability. Handed off to M10 Indexed frame transport.
 
-## M10 Indexed frame transport
+## M10 Indexed frame transport (PASSED)
 
 After M09, inspect src/MacSrc/ShockBitmap.c SetupOffscreenBitmaps, src/MacSrc/Shock.c SetSDLPalette. Deliver port/frame.h, port/psp/present.c.
 
 Define borrowed frame and palette generations, implement pitched staging and CLUT strips per graphics plan. Share exact viewport with pointer. Test CPU conversion fallback when T8 fails.
 
-Pass when verified — Padded checkerboard, palette-only fade and index 255 fixtures match reference, invalid pitch rejected. Risk — Clipped edges or stale palette. Hand off to M11 Canvas and fonts.
+Verified 2026-12-19 — `port/frame.h`, `port/psp/present.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M10.cmake` passed: borrowed `PortIndexedFrame` + `PortPalette256` with `GU_PSM_T8` + `GU_PSM_8888` CLUT staging (`sceGuClutLoad`/`sceGuTexImage`/`sceGuTexFlush`/`sceGuDrawArray`) and `GU_PSM_5551` CPU16 fallback, shared `320x200 -> 480x272` viewport (`dst=(22,0,435x272)`), padded checkerboard (`pitch=384`, `idx=0x1e05a651`), palette-only fade (`0x98729b1f -> 0xa9fc94cc`), cutscene index 255 toggle (`0x6ad96b03`), invalid pitch rejection (`-2`), CPU16 fallback (`0x04099d88`), and `640x480` 2-strip rendering verified with byte-for-byte host/`PPSSPPHeadless v2.0.1` parity. Physical PSP hardware remains pending device availability. Handed off to M11 Canvas and fonts.
 
 ## M11 Canvas and fonts
 
