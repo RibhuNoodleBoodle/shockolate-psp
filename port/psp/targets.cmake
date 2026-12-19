@@ -34,6 +34,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/sdl_probe.c"
     "${CMAKE_CURRENT_LIST_DIR}/lifecycle.c"
+    "${CMAKE_CURRENT_LIST_DIR}/paths.c"
 )
 
 function(shockolate_psp_apply_common_flags target_name)

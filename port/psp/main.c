@@ -5,11 +5,12 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "port/paths.h"
 #include "port/platform.h"
 #include "shockolate_version.h"
 
 #ifndef SHOCKOLATE_PSP_BUILD_ID
-#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m05"
+#define SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m06"
 #endif
 
 extern int shockolate_psp_abi_probe(char *out_buf, size_t out_cap);
@@ -38,9 +39,11 @@ int main(void) {
     char abi_buf[512];
     char sdl_buf[1024];
     char life_buf[512];
+    char paths_buf[512];
     int abi_rc = shockolate_psp_abi_probe(abi_buf, sizeof(abi_buf));
     int sdl_rc = shockolate_psp_sdl_probe_nonvideo(sdl_buf, sizeof(sdl_buf));
     int life_test_rc = port_platform_run_self_test(life_buf, sizeof(life_buf));
+    int paths_test_rc = port_paths_run_self_test("m06tmp", paths_buf, sizeof(paths_buf));
 
     HelloDisplayState disp_state = {false};
     PortStageOps stages[1] = {
@@ -56,10 +59,7 @@ int main(void) {
     if (plat_rc == 0) {
         pspDebugScreenPrintf("Shockolate PSP (%s)\n", SHOCKOLATE_VERSION);
         pspDebugScreenPrintf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
-        pspDebugScreenPrintf("CB_THID: %d\n", plat.exit_cb_thid);
-        pspDebugScreenPrintf("%sABI_PROBE: %s (%d)\n", abi_buf, abi_rc == 0 ? "PASS" : "FAIL", abi_rc);
-        pspDebugScreenPrintf("%sSDL_NONVIDEO_PROBE: %s (%d)\n", sdl_buf, sdl_rc == 0 ? "PASS" : "FAIL", sdl_rc);
-        pspDebugScreenPrintf("%sLIFECYCLE_TEST: %s (%d)\n", life_buf, life_test_rc == 0 ? "PASS" : "FAIL", life_test_rc);
+        pspDebugScreenPrintf("%sPATHS_TEST: %s (%d)\n", paths_buf, paths_test_rc == 0 ? "PASS" : "FAIL", paths_test_rc);
     }
 
     printf("BUILD_ID: %s\n", SHOCKOLATE_PSP_BUILD_ID);
@@ -67,6 +67,7 @@ int main(void) {
     printf("%sABI_PROBE: %s (%d)\n", abi_buf, abi_rc == 0 ? "PASS" : "FAIL", abi_rc);
     printf("%sSDL_NONVIDEO_PROBE: %s (%d)\n", sdl_buf, sdl_rc == 0 ? "PASS" : "FAIL", sdl_rc);
     printf("%sLIFECYCLE_TEST: %s (%d)\n", life_buf, life_test_rc == 0 ? "PASS" : "FAIL", life_test_rc);
+    printf("%sPATHS_TEST: %s (%d)\n", paths_buf, paths_test_rc == 0 ? "PASS" : "FAIL", paths_test_rc);
 
     for (int i = 0; i < 6 && plat_rc == 0 && !port_platform_should_exit(&plat); i++) {
         port_platform_poll_callbacks(&plat);
@@ -80,5 +81,5 @@ int main(void) {
 
     port_platform_stop(&plat);
     sceKernelExitGame();
-    return (abi_rc == 0 && sdl_rc == 0 && life_test_rc == 0 && plat_rc == 0) ? 0 : 1;
+    return (abi_rc == 0 && sdl_rc == 0 && life_test_rc == 0 && paths_test_rc == 0 && plat_rc == 0) ? 0 : 1;
 }
