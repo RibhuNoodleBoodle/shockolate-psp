@@ -307,6 +307,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/stream.c"
     "${CMAKE_CURRENT_LIST_DIR}/music.c"
     "${CMAKE_CURRENT_LIST_DIR}/storage.c"
+    "${CMAKE_CURRENT_LIST_DIR}/metrics.c"
     "${CMAKE_CURRENT_LIST_DIR}/world.c"
 )
 

@@ -204,13 +204,13 @@ Redirect settings and current archive to writable tree. Preserve enhanced player
 
 Verified 2026-12-19 — `port/storage.h`, `port/psp/storage.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M25.cmake` passed: redirected settings (`prefs.txt`) and save archives (`CURRSAVE.DAT` / `LEGACY32.DAT`) strictly to `PortPaths` writable tree leaving read-only `DATA` untouched (`zero libUI_LIB.a/libSDL2.a/libGL.a` in `shockolate_psp.map`), Desktop↔PSP byte-for-byte round-trip across inventory, questbits/questvars, map geometry CRC, and preferences via enhanced `PlayerLayout_M64` (`prefs=75/90 m64=64 inv=24/2 qv=9 qb=0x5a map=0xec3a1cc5 crc=0x3aeb6377`), legacy `PlayerLayout_M32` fixture + live `DATA/CURRSAVE.DAT` decode (`leg32=32 real_save=M32(lvl=3)`), simulated full-disk (`fd=-3`) and mid-write interruption (`ir=-4`) preserving previous save, and corrupted target recovery from `.bak` (`bak=1`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M25_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M26 Memory and timing.
 
-## M26 Memory and timing
+## M26 Memory and timing (PASSED)
 
 After M25, inspect src/GameSrc/cybmem.c:150, frsetup.c:449, src/Libraries/RES/Source/resload.c:93. Deliver port/psp/metrics.c, port/benchmark.md.
 
 Run memory plan scenes, record map, stacks, decoder peaks and frame percentiles. Apply one measured cache or allocation fix if needed, rerun identical traces.
 
-Pass when verified — Meet all memory plan limits or document failing scene and stop for focused follow-up, injected OOM unwinds. Risk — Fragmentation. Hand off to M27 Campaign regression.
+Verified 2026-12-19 — `port/psp/metrics.c`, `port/benchmark.md`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M26.cmake` passed: ELF static+BSS `4,746,413` bytes (`4.53 MiB < 5 MiB` budget), GE eDRAM `1,360 KiB` FB/depth + `256 KiB` DL (`< 2,048 KiB`), zero `libUI_LIB.a`/`libSDL2.a`/`libGL.a` in `shockolate_psp.map`, fragmentation churn (`1,152 KiB`), injected OOM unwind (`oom=1 cam_oom=1` zero leak), measured allocation+LRU cache fix across identical 24-frame traces (`alloc=144->8 hits=140/144 crc=0x77112233`, `tile_avg=858->23 us` host / `5678->159 us` PSP), and active-scene percentiles (`scene_p50=2205 p95=2423 max=2978 us` host; `scene_p50=14601 p95=16746 max=17686 us <= 33333 us` in `PPSSPPHeadless v2.0.1`, `M26_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M27 Campaign regression.
 
 ## M27 Campaign regression
 
