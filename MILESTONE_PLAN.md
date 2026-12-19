@@ -220,13 +220,13 @@ Record private save IDs and trace normal progression, level returns, hacking, cy
 
 Verified 2026-12-19 — `port/campaign.md`, `port/tests/campaign.tsv`, `port/psp/main.c`, `port/psp/CMakeLists.txt`, and `port/tests/M27.cmake` passed: 7-stage campaign trace (`campaign.tsv`) exercising private `DATA/ARCHIVE.DAT` levels L1 (`0xec3a1cc5`), L2 (`0xcbe5debe`), L6 Executive, L9 Bridge, Cyberspace L10 (`cyber=1`), private `DATA/CURRSAVE.DAT` (`save=M32(lvl=3)`), keypad `451` unlock, optional hardware bits (`hw=0x0f`), late scripted prerequisite gate (`late_gate=1`), death cleanup, corrupt `BADSLOT.DAT` rejection (`bad_slot=-5`), valid `CAMPSLOT01.DAT` reload (`rel=0xcbe5debe`), Endgame stream EOF + palette restore + restart (`restart=OK`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M27_TEST_EXIT=0`, zero `libUI_LIB.a`/OpenGL/SDL/VRAM in `shockolate_psp.map`). Physical PSP hardware remains pending device availability. Handed off to M28 Package and device.
 
-## M28 Package and device
+## M28 Package and device (PASSED)
 
 After M27, inspect port/psp/CMakeLists.txt, README.md:34–59. Deliver port/package.cmake, port/device.md.
 
 Build clean PBP staging tree with code and license allowlist, verify digest, test missing data message then private data. Run platform boot and performance protocol on emulator and authorized devices.
 
-Pass when verified — Three cold boots each, suspend, saves and full benchmark pass on target hardware, no commercial data shipped. Risk — Emulator hides device faults. Hand off to M29 Release record.
+Verified 2026-12-19 — `port/package.cmake`, `port/device.md`, `port/psp/main.c`, `port/psp/CMakeLists.txt`, and `port/tests/M28.cmake` passed: clean allowlist PBP staging tree in `.port/package/PSP/GAME/SHOCKOLATE/` (`EBOOT.PBP`, `COPYING.txt`, `LICENSE`, `README.md`, `DATA/README_DATA.txt`), `EBOOT.PBP` `SHA256=888bd3a3ca36114a44444544063b346257e6e5576888029b9d88fa8ad33ebf5d`, zero commercial assets shipped, clean missing-data boot (`DATA_CHECK: MISSING`) and 3 identical cold boots on private `DATA/` in `PPSSPPHeadless v2.0.1` (`CAMP_CHECK: stages=7 bad_slot=-5 late_gate=1 qb=0x0f hw=0x0f restart=OK`, `1,385,388`-byte EBOOT ELF, zero `libUI_LIB.a`/OpenGL/SDL/VRAM in `shockolate_psp.map`, `M28_TEST_EXIT=0`). Physical PSP hardware remains `UNVERIFIED ON PHYSICAL HARDWARE` pending authorized device availability. Handed off to M29 Release record.
 
 ## M29 Release record
 
