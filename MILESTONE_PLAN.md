@@ -180,13 +180,13 @@ Time dense world and HUD separately, capture state transitions and upload bytes.
 
 Verified 2026-12-19 — `port/psp/ge_metrics.c`, `port/renderer-decision.md`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M22.cmake` passed: separate dense world (`fr_render`) vs HUD (`2D_LIB`/`PortCanvas`) vs GE present (`GU_PSM_T8` `131072` B + `1024` B CLUT vs `CPU16` `262144` B fallback, `strips=1`, `st_hud=5`, `st_pres=3`, `crc=0x16e46d57`) profiling, incomplete-trace rejection (`rej=3`), and draw-bound blocking (`db_blk=1`): host (`world_us=2436 hud_us=10 t8_us=10624 cpu16_us=6949 total_us=13070 b30=1 b60=1`) and `PPSSPPHeadless v2.0.1` (`world_us=16535 hud_us=94 t8_us=64164 cpu16_us=46578 total_us=80793 b30=0 b60=0`, matching `GM_PROFILE` byte-for-byte, `M22_TEST_EXIT=0`). Working `T8_CLUT` and `CPU16_FALLBACK` paths retained; dependent performance signoff flagged blocked (`route=BATCH_EXPERIMENT`) with isolated ordered batch experiment specified in `port/renderer-decision.md`. Physical PSP hardware remains pending device availability. Handed off to M23 Speech and cutscenes.
 
-## M23 Speech and cutscenes
+## M23 Speech and cutscenes (PASSED)
 
 After M22, inspect src/GameSrc/cutsloop.c cutscene_audiostream, audiolog.c, src/MacSrc/SDLSound.c. Deliver port/psp/stream.c, port/stream.h.
 
 Stream bounded speech items and movie chunks into same sink. Drive palette frames against sample clock and handle skip, pause, EOF and cleanup.
 
-Pass when verified — Intro and log complete with ≤1 frame drift, truncated input or skip releases buffers and restores palette. Risk — A/V drift. Hand off to M24 Music sequencing.
+Verified 2026-12-19 — `port/stream.h`, `port/psp/stream.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M23.cmake` passed: bounded U8-mono-to-48kHz-stereo streaming into the M21 `PortAudioSystem` sink (zero `libSDL2.a`/`libGL.a`/`libUI_LIB.a` in `shockolate_psp.map`), Intro cutscene driving 10 palette+video frames against audio sample clock with `0`-frame A/V drift + pause freeze + EOF buffer cleanup & palette restore (`frames=10 drift=0 pause=1 pal=4/3 pres=0x3aef8b3b`), truncated input cleanup (`trunc=1`), mid-cutscene skip buffer release & palette restore (`skip=1`), and audiolog speech EOF (`alog_ms=384 bufs=0 crc=0xc698a556`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M23_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M24 Music sequencing.
 
 ## M24 Music sequencing
 
