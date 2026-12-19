@@ -17,6 +17,7 @@ set(SHOCKOLATE_PSP_INCLUDE_DIRS
     "${SHOCKOLATE_ROOT}/src/Libraries/2D/Source/Flat8"
     "${SHOCKOLATE_ROOT}/src/Libraries/2D/Source/Gen"
     "${SHOCKOLATE_ROOT}/src/Libraries/2D/Source/RSD"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source"
     "${SHOCKOLATE_ROOT}/src/GameSrc/Headers"
 )
 
@@ -188,6 +189,24 @@ set(SHOCKOLATE_PSP_2D_SOURCES
     "${SHOCKOLATE_ROOT}/src/Libraries/2D/Source/string/strwrap.c"
 )
 
+set(SHOCKOLATE_PSP_3D_SOURCES
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/alloc.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/Bitmap.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/clip.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/detail.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/fov.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/GlobalV.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/instance.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/interp.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/light.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/matrix.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/points.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/polygon.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/slew.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/tmap.c"
+    "${SHOCKOLATE_ROOT}/src/Libraries/3D/Source/vector.c"
+)
+
 set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
@@ -230,4 +249,22 @@ function(shockolate_psp_register_libraries)
     target_include_directories(shockolate_psp_2d PUBLIC ${SHOCKOLATE_PSP_INCLUDE_DIRS})
     target_link_libraries(shockolate_psp_2d PUBLIC shockolate_psp_gr shockolate_psp_lg shockolate_psp_fix)
     shockolate_psp_apply_common_flags(shockolate_psp_2d)
+
+    set(_psp_shims_dir "${CMAKE_CURRENT_BINARY_DIR}/psp_shims")
+    file(MAKE_DIRECTORY "${_psp_shims_dir}")
+    file(WRITE "${_psp_shims_dir}/OpenGL.h"
+        "#ifndef SHOCKOLATE_PSP_NO_OPENGL_H\n"
+        "#define SHOCKOLATE_PSP_NO_OPENGL_H\n"
+        "#include <stdbool.h>\n"
+        "#include \"3d.h\"\n"
+        "static inline bool use_opengl(void) { return false; }\n"
+        "static inline int opengl_bitmap(grs_bitmap *bm, int n, grs_vertex **vpl, grs_tmap_info *ti) { (void)bm; (void)n; (void)vpl; (void)ti; return 0; }\n"
+        "static inline int opengl_draw_poly(long c, int n_verts, g3s_phandle *p, char gour_flag) { (void)c; (void)n_verts; (void)p; (void)gour_flag; return 0; }\n"
+        "#endif\n"
+    )
+
+    add_library(shockolate_psp_3d STATIC ${SHOCKOLATE_PSP_3D_SOURCES})
+    target_include_directories(shockolate_psp_3d PUBLIC "${_psp_shims_dir}" ${SHOCKOLATE_PSP_INCLUDE_DIRS})
+    target_link_libraries(shockolate_psp_3d PUBLIC shockolate_psp_2d shockolate_psp_fix shockolate_psp_lg m)
+    shockolate_psp_apply_common_flags(shockolate_psp_3d)
 endfunction()

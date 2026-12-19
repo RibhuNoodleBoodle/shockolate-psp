@@ -1,6 +1,6 @@
 # Ordered gates
 
-M01–12 passed; M13–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+M01–13 passed; M14–29 pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
 
 First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
 
@@ -100,13 +100,13 @@ Connect paths to RES read subset. Validate lengths, instrument locks and scratch
 
 Verified 2026-12-19 — `port/resources.h`, `port/psp/resources.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M12.cmake` passed: connected `PortPaths` mixed-case archive open/read to bounded `LG Res File v2` reader (`port_res_archive_*`), alignment-safe `FrameDesc` + bounds-checked `port_res_rsd8_unpack_safe` (tested on odd-offset `+1` input, zero unaligned `uint32_t*` derefs), bounded cache with lock pinning (`evict=1`, `skips=3`, forced eviction returns `PORT_RES_ERR_CACHE_FULL` without freeing pinned entries), truncated stream rejection (`-4`), level release preserving pinned data, and exact raw (`0x5c1e1a51`) + RSD8 (`0x472b6ab7`) CRC/anchor parity between host and `PPSSPPHeadless v2.0.1`. Physical PSP hardware remains pending device availability. Handed off to M13 Object interpreter safety.
 
-## M13 Object interpreter safety
+## M13 Object interpreter safety (PASSED)
 
 After M12, inspect src/Libraries/3D/Source/interp.c g3_interpret_object, clip.c, matrix.c. Deliver port/model_read.h, src/Libraries/3D/Source/interp.c.
 
 Trace bytecode bounds and opcode argument widths. Introduce checked alignment-safe reads where needed, separate runtime handles from serialized offsets. Run same model through CPU transform and clip.
 
-Pass when verified — Host and target match polygon order and landmarks for aligned and odd-address fixtures, bad opcode rejected. Risk — Pointer casts corrupt model state. Hand off to M14 World frame.
+Verified 2026-12-19 — `port/model_read.h`, `src/Libraries/3D/Source/interp.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M13.cmake` passed: linked Shockolate `3D_LIB` (`shockolate_psp_3d`) natively with zero OpenGL/SDL wrappers in `shockolate_psp.map`, replaced unaligned pointer casts and `N_RES_POINTS * 4` 64-bit `resbuf` memset in `interp.c` with alignment-safe bounds-checked `model_read_*` / `g3_interpret_object_checked` + separated runtime `parm_handle_tab`, verified synthetic 3D model bytecode across aligned, `+1`, and `+3` odd byte addresses (`polys=2`, `order=0x4000dc0f`, `crc=0x9bd440c7`, 4 landmarks matched) and rejected invalid opcodes (`0xff`, NULL slot `0x13`) and OOB jumps cleanly, matching desktop `lib3D_LIB.a` + `lib2D_LIB.a` byte-for-byte in `PPSSPPHeadless v2.0.1`. Physical PSP hardware remains pending device availability. Handed off to M14 World frame.
 
 ## M14 World frame
 
