@@ -124,13 +124,13 @@ Open private archive through RES adapter. Decode one map with objects using exis
 
 Verified 2026-12-19 — `port/world.h`, `port/psp/world.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M15.cmake` passed: linked `src/GameSrc/archiveformat.c` natively alongside bounds-checked 14-bit LZW expansion (`port_world_lzw_expand_safe`) and alignment-safe `ResDecode`, opened private `ARCHIVE.DAT` through `PortPaths` + `PortResArchive`, decoded and validated Citadel Level 1 (`ver=11/27`, `open=1184`, `obj=721`, `ref=842`, `map=0xec3a1cc5`, `objs=0x6710c05d`, bound `fr_rend` room `0x97ca2baa`), cycled to Level 2 (`open=1090`, `obj=594`, `ref=752`, `map=0xcbe5debe`, room `0x0351ba41`), reloaded Level 1 identically (`room=0x97ca2baa`, `map=0xec3a1cc5`), decoded `CURRSAVE.DAT` player (`pl=(0,32,lvl=3)`), rejected corrupt archive (`-7`) and corrupt LZW (`-5`) cleanly without leaks, confirmed zero OpenGL/SDL/VRAM in `shockolate_psp.map`, and matched desktop x86_64 byte-for-byte in `PPSSPPHeadless v2.0.1`. Physical PSP hardware remains pending device availability. Handed off to M16 Simulation clock and events.
 
-## M16 Simulation clock and events
+## M16 Simulation clock and events (PASSED)
 
 After M15, inspect src/GameSrc/gameloop.c game_loop, gamesys.c gamesys_run, schedule.c compare_tstamps, trigger.c comparator_check. Deliver port/psp/simulation.c, port/simulation.h.
 
 Connect fixed trace clock to update_state and existing event dispatch in loaded world. Preserve pause gates and quest data, record deterministic event IDs and times.
 
-Pass when verified — Timed switch and door sequence matches desktop, paused ticks and wrap do not duplicate events. Risk — Event ordering. Hand off to M17 AI and collision.
+Verified 2026-12-19 — `port/simulation.h`, `port/psp/simulation.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M16.cmake` passed: linked upstream `src/GameSrc/gametime.c` (`update_state`, `suspend_game_time`, `resume_game_time`, `update_level_gametime`) and `src/Libraries/DSTRUCT/Source/pqueue.c` (`shockolate_psp_sim`, zero OpenGL/SDL/VRAM in `shockolate_psp.map`), connected fixed trace clock and loaded Citadel Level 1 (`ARCHIVE.DAT`) world state to `run_schedules()` (`TRAP_SCHED_EVENT` -> `DOOR_SCHED_EVENT`), enforced `game_paused`/`time_passes` pause gates (`pause_skip=13`, `ERR_NOEFFECT`), `comparator_check` questbit/questvar gating (`qv=4`), effect countdowns (`fr_solidfr_time`, `fr_sfx_time`), timed switch & door sequence (`door=3 trap=6 qv=4 ev=2 e0=(4,ts=0x0048,gt=1180,f=3) e1=(3,ts=0x0055,gt=1380,f=0) crc=0x95909f0e`), and 16-bit `TICKS2TSTAMP` wrap (`0xFFF0 -> 0x0010`, `pre=(0xfff8@0xfffa) post=(0x0006@0x0008) crc=0xbff20662`) with zero duplicates or leaks, matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M16_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M17 AI and collision.
 
 ## M17 AI and collision
 

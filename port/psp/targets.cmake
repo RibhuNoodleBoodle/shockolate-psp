@@ -231,6 +231,11 @@ set(SHOCKOLATE_PSP_FR_SOURCES
     "${SHOCKOLATE_ROOT}/src/GameSrc/frutil.c"
 )
 
+set(SHOCKOLATE_PSP_SIM_SOURCES
+    "${SHOCKOLATE_ROOT}/src/Libraries/DSTRUCT/Source/pqueue.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/gametime.c"
+)
+
 set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
@@ -244,6 +249,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/canvas.c"
     "${CMAKE_CURRENT_LIST_DIR}/resources.c"
     "${CMAKE_CURRENT_LIST_DIR}/scene.c"
+    "${CMAKE_CURRENT_LIST_DIR}/simulation.c"
     "${CMAKE_CURRENT_LIST_DIR}/world.c"
 )
 
@@ -337,4 +343,10 @@ function(shockolate_psp_register_libraries)
     target_compile_options(shockolate_psp_fr PRIVATE -include "${_psp_shims_dir}/fr_precomp.h")
     target_link_libraries(shockolate_psp_fr PUBLIC shockolate_psp_3d shockolate_psp_2d shockolate_psp_fix shockolate_psp_lg m)
     shockolate_psp_apply_common_flags(shockolate_psp_fr)
+
+    add_library(shockolate_psp_sim STATIC ${SHOCKOLATE_PSP_SIM_SOURCES})
+    target_include_directories(shockolate_psp_sim PUBLIC "${_psp_shims_dir}" ${SHOCKOLATE_PSP_INCLUDE_DIRS})
+    target_compile_options(shockolate_psp_sim PRIVATE -include "${_psp_shims_dir}/fr_precomp.h")
+    target_link_libraries(shockolate_psp_sim PUBLIC shockolate_psp_lg m)
+    shockolate_psp_apply_common_flags(shockolate_psp_sim)
 endfunction()
