@@ -54,7 +54,7 @@ list(REMOVE_ITEM PSP_SDL2_LINK_LIBS SDL2main)
 
 shockolate_psp_register_libraries()
 
-set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m16")
+set(SHOCKOLATE_PSP_BUILD_ID "shockolate-psp-0.7.8-m17")
 
 add_executable(shockolate_psp
     ${SHOCKOLATE_PSP_HARNESS_SOURCES}
@@ -62,6 +62,7 @@ add_executable(shockolate_psp
 
 target_include_directories(shockolate_psp PRIVATE
     "${CMAKE_CURRENT_BINARY_DIR}/generated"
+    "${CMAKE_CURRENT_BINARY_DIR}/psp_shims"
     ${SHOCKOLATE_PSP_INCLUDE_DIRS}
     ${PSP_SDL2_INCLUDE_DIRS}
 )
@@ -82,6 +83,9 @@ target_link_options(shockolate_psp PRIVATE
 )
 
 target_link_libraries(shockolate_psp PRIVATE
+    shockolate_psp_edms
+    shockolate_psp_actors_c
+    shockolate_psp_fixpp
     shockolate_psp_sim
     shockolate_psp_fr
     shockolate_psp_3d
@@ -98,7 +102,7 @@ target_link_libraries(shockolate_psp PRIVATE
 
 create_pbp_file(
     TARGET shockolate_psp
-    TITLE "Shockolate PSP M16"
+    TITLE "Shockolate PSP M17"
     VERSION "00.78"
 )
 

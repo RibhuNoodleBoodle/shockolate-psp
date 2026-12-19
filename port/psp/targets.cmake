@@ -25,6 +25,7 @@ set(SHOCKOLATE_PSP_INCLUDE_DIRS
     "${SHOCKOLATE_ROOT}/src/Libraries/INPUT/Source"
     "${SHOCKOLATE_ROOT}/src/Libraries/PALETTE/Source"
     "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS"
     "${SHOCKOLATE_ROOT}/src/Libraries/VOX/Source"
     "${SHOCKOLATE_ROOT}/src/GameSrc/Headers"
 )
@@ -236,6 +237,30 @@ set(SHOCKOLATE_PSP_SIM_SOURCES
     "${SHOCKOLATE_ROOT}/src/GameSrc/gametime.c"
 )
 
+set(SHOCKOLATE_PSP_FIXPP_SOURCES
+    "${SHOCKOLATE_ROOT}/src/Libraries/FIXPP/Source/fixpp.cpp"
+)
+
+set(SHOCKOLATE_PSP_EDMS_SOURCES
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/interfac.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/collide.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/intrsect.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/globals.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/phy_tool.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/soliton.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/pelface.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/ftl.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/pelvis.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/d_frame.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/ftlface.cc"
+    "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/d_f_2.cc"
+)
+
+set(SHOCKOLATE_PSP_ACTORS_C_SOURCES
+    "${SHOCKOLATE_ROOT}/src/GameSrc/pathfind.c"
+    "${SHOCKOLATE_ROOT}/src/GameSrc/tfutil.c"
+)
+
 set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/main.c"
     "${CMAKE_CURRENT_LIST_DIR}/abi.cpp"
@@ -250,6 +275,7 @@ set(SHOCKOLATE_PSP_HARNESS_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/resources.c"
     "${CMAKE_CURRENT_LIST_DIR}/scene.c"
     "${CMAKE_CURRENT_LIST_DIR}/simulation.c"
+    "${CMAKE_CURRENT_LIST_DIR}/actors.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/world.c"
 )
 
@@ -349,4 +375,92 @@ function(shockolate_psp_register_libraries)
     target_compile_options(shockolate_psp_sim PRIVATE -include "${_psp_shims_dir}/fr_precomp.h")
     target_link_libraries(shockolate_psp_sim PUBLIC shockolate_psp_lg m)
     shockolate_psp_apply_common_flags(shockolate_psp_sim)
+
+    file(READ "${SHOCKOLATE_ROOT}/src/Libraries/FIXPP/Source/fixpp.h" _raw_fixpp_h)
+    string(REPLACE
+        "    Fixpoint(int32_t i);\n\n    Fixpoint(uint32_t i);"
+        "    Fixpoint(int32_t i);\n\n    Fixpoint(uint32_t i);\n\n#if defined(__psp__) || defined(__mips__)\n    Fixpoint(int i);\n\n    Fixpoint(unsigned int i);\n#endif"
+        _patched_fixpp_h "${_raw_fixpp_h}")
+    string(REPLACE
+        "inline Fixpoint::Fixpoint(uint32_t i) {\n    CLICK(constructor_uint);\n    val = i << SHIFTUP;\n}"
+        "inline Fixpoint::Fixpoint(uint32_t i) {\n    CLICK(constructor_uint);\n    val = i << SHIFTUP;\n}\n\n#if defined(__psp__) || defined(__mips__)\ninline Fixpoint::Fixpoint(int i) {\n    CLICK(constructor_int);\n    val = ((int32_t)i) << SHIFTUP;\n}\n\ninline Fixpoint::Fixpoint(unsigned int i) {\n    CLICK(constructor_uint);\n    val = ((uint32_t)i) << SHIFTUP;\n}\n#endif"
+        _patched_fixpp_h "${_patched_fixpp_h}")
+    string(REPLACE
+        "inline Fixpoint operator/(double d, Fixpoint const &fp) { return Fixpoint(d) / fp; }"
+        "inline Fixpoint operator/(double d, Fixpoint const &fp) { return Fixpoint(d) / fp; }\n\n#if defined(__psp__) || defined(__mips__)\ninline Fixpoint operator*(int i, Fixpoint const &fp) { return Fixpoint(i) * fp; }\ninline Fixpoint operator*(unsigned int i, Fixpoint const &fp) { return Fixpoint(i) * fp; }\ninline Fixpoint operator-(int i, Fixpoint const &fp) { return Fixpoint(i) - fp; }\ninline Fixpoint operator-(unsigned int i, Fixpoint const &fp) { return Fixpoint(i) - fp; }\ninline Fixpoint operator+(int i, Fixpoint const &fp) { return Fixpoint(i) + fp; }\ninline Fixpoint operator+(unsigned int i, Fixpoint const &fp) { return Fixpoint(i) + fp; }\ninline Fixpoint operator/(int i, Fixpoint const &fp) { return Fixpoint(i) / fp; }\ninline Fixpoint operator/(unsigned int i, Fixpoint const &fp) { return Fixpoint(i) / fp; }\n#endif"
+        _patched_fixpp_h "${_patched_fixpp_h}")
+    file(WRITE "${_psp_shims_dir}/fixpp.h" "${_patched_fixpp_h}")
+
+    add_library(shockolate_psp_fixpp STATIC ${SHOCKOLATE_PSP_FIXPP_SOURCES})
+    target_include_directories(shockolate_psp_fixpp PUBLIC "${_psp_shims_dir}" ${SHOCKOLATE_PSP_INCLUDE_DIRS})
+    target_compile_options(shockolate_psp_fixpp PRIVATE -include "${_psp_shims_dir}/fixpp.h")
+    target_link_libraries(shockolate_psp_fixpp PUBLIC shockolate_psp_fix shockolate_psp_lg m)
+    shockolate_psp_apply_common_flags(shockolate_psp_fixpp)
+
+    file(READ "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/externs.h" _raw_edms_externs_h)
+    string(REPLACE
+        "int are_you_there(int32_t object);"
+        "int32_t are_you_there(int32_t object);"
+        _patched_edms_externs_h "${_raw_edms_externs_h}")
+    string(REPLACE
+        "int32_t sanity_check();"
+        "int sanity_check();"
+        _patched_edms_externs_h "${_patched_edms_externs_h}")
+    file(WRITE "${_psp_shims_dir}/externs.h" "${_patched_edms_externs_h}")
+    configure_file(
+        "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/edms_int.h"
+        "${_psp_shims_dir}/edms_int.h"
+        COPYONLY
+    )
+
+    file(READ "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/d_f_face.cc" _raw_edms_df_face)
+    string(REPLACE
+        "void render_localize(Q & X, Q & Y, Q & Z, int);"
+        "void render_localize(Q & X, Q & Y, Q & Z, int32_t);"
+        _patched_edms_df_face "${_raw_edms_df_face}")
+    file(WRITE "${_psp_shims_dir}/d_f_face_psp.cc" "${_patched_edms_df_face}")
+
+    file(READ "${SHOCKOLATE_ROOT}/src/Libraries/EDMS/Source/MODELS/robot.cc" _raw_edms_robot)
+    string(REPLACE
+        "extern void shall_we_dance(int object, Q &result0, Q &result1, Q &result2);"
+        "extern void shall_we_dance(int32_t object, Q &result0, Q &result1, Q &result2);"
+        _patched_edms_robot "${_raw_edms_robot}")
+    file(WRITE "${_psp_shims_dir}/robot_psp.cc" "${_patched_edms_robot}")
+
+    add_library(shockolate_psp_edms STATIC
+        ${SHOCKOLATE_PSP_EDMS_SOURCES}
+        "${_psp_shims_dir}/d_f_face_psp.cc"
+        "${_psp_shims_dir}/robot_psp.cc"
+    )
+    target_include_directories(shockolate_psp_edms PUBLIC "${_psp_shims_dir}" ${SHOCKOLATE_PSP_INCLUDE_DIRS})
+    target_compile_options(shockolate_psp_edms PRIVATE -include "${_psp_shims_dir}/edms_int.h" -fpermissive)
+    target_link_libraries(shockolate_psp_edms PUBLIC shockolate_psp_fixpp shockolate_psp_fix shockolate_psp_lg m)
+    shockolate_psp_apply_common_flags(shockolate_psp_edms)
+
+    file(WRITE "${_psp_shims_dir}/actors_precomp.h"
+        "#ifndef SHOCKOLATE_PSP_ACTORS_PRECOMP_H\n"
+        "#define SHOCKOLATE_PSP_ACTORS_PRECOMP_H\n"
+        "#include \"fr_precomp.h\"\n"
+        "#include \"lzw.h\"\n"
+        "#endif\n"
+    )
+    file(READ "${SHOCKOLATE_ROOT}/src/GameSrc/tfdirect.c" _raw_tfdirect_c)
+    string(REPLACE
+        "TerrainHit tf_direct(fix fix_x, fix fix_y, fix fix_z, fix rad, int ph, TFType tf_type);"
+        "TerrainHit tf_direct(fix fix_x, fix fix_y, fix fix_z, fix rad, int32_t ph, TFType tf_type);"
+        _patched_tfdirect_c "${_raw_tfdirect_c}")
+    string(REPLACE
+        "int ss_edms_bcd_flags;\nint ss_edms_bcd_param;"
+        "int32_t ss_edms_bcd_flags;\nint32_t ss_edms_bcd_param;"
+        _patched_tfdirect_c "${_patched_tfdirect_c}")
+    file(WRITE "${_psp_shims_dir}/tfdirect_psp.c" "${_patched_tfdirect_c}")
+
+    add_library(shockolate_psp_actors_c STATIC
+        ${SHOCKOLATE_PSP_ACTORS_C_SOURCES}
+        "${_psp_shims_dir}/tfdirect_psp.c"
+    )
+    target_include_directories(shockolate_psp_actors_c PUBLIC "${_psp_shims_dir}" ${SHOCKOLATE_PSP_INCLUDE_DIRS})
+    target_compile_options(shockolate_psp_actors_c PRIVATE -include "${_psp_shims_dir}/actors_precomp.h")
+    target_link_libraries(shockolate_psp_actors_c PUBLIC shockolate_psp_3d shockolate_psp_fix shockolate_psp_lg m)
+    shockolate_psp_apply_common_flags(shockolate_psp_actors_c)
 endfunction()

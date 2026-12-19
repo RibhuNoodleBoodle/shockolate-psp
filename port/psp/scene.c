@@ -132,15 +132,22 @@ int facelet_obj(ObjID cobjid) {
     return 0;
 }
 
-fix tf_loc_pt[3];
-uchar tf_solve_aligned_face(fix pt[3], fix walls[4][2], int flags, fix *norm) {
+#if defined(__GNUC__)
+#define PORT_SCENE_WEAK __attribute__((weak))
+#else
+#define PORT_SCENE_WEAK
+#endif
+
+PORT_SCENE_WEAK fix tf_loc_pt[3];
+PORT_SCENE_WEAK uchar tf_solve_aligned_face(fix pt[3], fix walls[4][2], int flags, fix *norm) {
     (void)pt;
     (void)walls;
     (void)flags;
     (void)norm;
     return 0;
 }
-uchar tf_solve_remetriced_face(fix pt[3], fix walls[4][2], int flags, fix *norm, fix (*metric)[2]) {
+PORT_SCENE_WEAK uchar tf_solve_remetriced_face(fix pt[3], fix walls[4][2], int flags, fix *norm,
+                                               fix (*metric)[2]) {
     (void)pt;
     (void)walls;
     (void)flags;

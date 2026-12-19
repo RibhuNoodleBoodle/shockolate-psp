@@ -132,13 +132,13 @@ Connect fixed trace clock to update_state and existing event dispatch in loaded 
 
 Verified 2026-12-19 — `port/simulation.h`, `port/psp/simulation.c`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M16.cmake` passed: linked upstream `src/GameSrc/gametime.c` (`update_state`, `suspend_game_time`, `resume_game_time`, `update_level_gametime`) and `src/Libraries/DSTRUCT/Source/pqueue.c` (`shockolate_psp_sim`, zero OpenGL/SDL/VRAM in `shockolate_psp.map`), connected fixed trace clock and loaded Citadel Level 1 (`ARCHIVE.DAT`) world state to `run_schedules()` (`TRAP_SCHED_EVENT` -> `DOOR_SCHED_EVENT`), enforced `game_paused`/`time_passes` pause gates (`pause_skip=13`, `ERR_NOEFFECT`), `comparator_check` questbit/questvar gating (`qv=4`), effect countdowns (`fr_solidfr_time`, `fr_sfx_time`), timed switch & door sequence (`door=3 trap=6 qv=4 ev=2 e0=(4,ts=0x0048,gt=1180,f=3) e1=(3,ts=0x0055,gt=1380,f=0) crc=0x95909f0e`), and 16-bit `TICKS2TSTAMP` wrap (`0xFFF0 -> 0x0010`, `pre=(0xfff8@0xfffa) post=(0x0006@0x0008) crc=0xbff20662`) with zero duplicates or leaks, matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M16_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M17 AI and collision.
 
-## M17 AI and collision
+## M17 AI and collision (PASSED)
 
 After M16, inspect src/GameSrc/newai.c ai_run, pathfind.c request_pathfind, physics.c cit_collision_callback, src/Libraries/EDMS. Deliver port/psp/actors.cpp, port/actors.h.
 
 Link EDMS and FIXPP, expose C bridge only where needed. Run normal game_loop order with seeded AI, movement and collision callbacks. Record state hashes per tick.
 
-Pass when verified — Enemy reaches same waypoint, blocked route stays blocked, door collision and projectile damage agree within documented fixed units. Risk — CPU spikes and arithmetic drift. Hand off to M18 Gameplay integration.
+Verified 2026-12-19 — `port/actors.h`, `port/psp/actors.cpp`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, `port/psp/scene.c`, `port/psp/simulation.c`, and `port/tests/M17.cmake` passed: linked upstream `FIXPP` (`fixpp.cpp`), `EDMS` (`interfac.cc`, `collide.cc`, `intrsect.cc`, `globals.cc`, `phy_tool.cc`, `soliton.cc`, `MODELS/*` with PSP MIPS `Fixpoint(int)`/`int32_t` shims), and `GameSrc` (`pathfind.c`, `tfdirect.c`, `tfutil.c`) cleanly with zero OpenGL/SDL/VRAM in `shockolate_psp.map`, verified Citadel Level 1 (`ARCHIVE.DAT`) + locked-door BFS pathfinding (`blk=0 open=3`), 56-tick `EDMS_ai_control_robot` waypoint convergence (`x=0x00066e1f y=0x00048000 dist=0x00001763 crc=0xd31202d2`), closed door collision blocking (`door=102 stop_x=0x0006f8a6`), `EDMS_beam_weapon` open-line hit (`h1=20 x=0x00050000 dmg=25`) vs solid-wall block (`h2=0 dmg=0 hp=75`), and bounded sub-step CPU spike stability (`spike=0x07d40b1d`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M17_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M18 Gameplay integration.
 
 ## M18 Gameplay integration
 

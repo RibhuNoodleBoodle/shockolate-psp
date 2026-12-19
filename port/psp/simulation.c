@@ -69,8 +69,15 @@ static uint8_t s_door_autoclose_tst = (uint8_t)(PORT_SIM_AUTOCLOSE_TICKS >> 4);
 static uint8_t s_trap_triggers_door = 1;
 static int32_t s_active_trap_comparator = 0;
 
-// M17 AI/collision bridge stubs required by src/GameSrc/gametime.c:update_level_gametime().
-void EDMS_control_Dirac_frame(physics_handle ph, fix forward, fix pitch, fix yaw, fix roll) {
+// M17 AI/collision bridge weak stubs for M16 standalone linking before EDMS is attached.
+#if defined(__GNUC__)
+#define PORT_SIM_WEAK __attribute__((weak))
+#else
+#define PORT_SIM_WEAK
+#endif
+
+PORT_SIM_WEAK void EDMS_control_Dirac_frame(physics_handle ph, fix forward, fix pitch, fix yaw,
+                                            fix roll) {
     (void)ph;
     (void)forward;
     (void)pitch;
@@ -78,8 +85,8 @@ void EDMS_control_Dirac_frame(physics_handle ph, fix forward, fix pitch, fix yaw
     (void)roll;
 }
 
-void EDMS_control_pelvis(physics_handle ph, fix forward, fix turn, fix sidestep, fix lean,
-                         fix jump, int32_t crouch) {
+PORT_SIM_WEAK void EDMS_control_pelvis(physics_handle ph, fix forward, fix turn, fix sidestep,
+                                       fix lean, fix jump, int32_t crouch) {
     (void)ph;
     (void)forward;
     (void)turn;
@@ -89,7 +96,7 @@ void EDMS_control_pelvis(physics_handle ph, fix forward, fix turn, fix sidestep,
     (void)crouch;
 }
 
-void EDMS_soliton_vector(fix timestep) { (void)timestep; }
+PORT_SIM_WEAK void EDMS_soliton_vector(fix timestep) { (void)timestep; }
 
 static uint32_t sim_crc32(const uint8_t *data, size_t len) {
     uint32_t crc = 0xFFFFFFFFu;
