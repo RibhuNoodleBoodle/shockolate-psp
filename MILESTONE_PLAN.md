@@ -212,13 +212,13 @@ Run memory plan scenes, record map, stacks, decoder peaks and frame percentiles.
 
 Verified 2026-12-19 — `port/psp/metrics.c`, `port/benchmark.md`, `port/psp/targets.cmake`, `port/psp/CMakeLists.txt`, `port/psp/main.c`, and `port/tests/M26.cmake` passed: ELF static+BSS `4,746,413` bytes (`4.53 MiB < 5 MiB` budget), GE eDRAM `1,360 KiB` FB/depth + `256 KiB` DL (`< 2,048 KiB`), zero `libUI_LIB.a`/`libSDL2.a`/`libGL.a` in `shockolate_psp.map`, fragmentation churn (`1,152 KiB`), injected OOM unwind (`oom=1 cam_oom=1` zero leak), measured allocation+LRU cache fix across identical 24-frame traces (`alloc=144->8 hits=140/144 crc=0x77112233`, `tile_avg=858->23 us` host / `5678->159 us` PSP), and active-scene percentiles (`scene_p50=2205 p95=2423 max=2978 us` host; `scene_p50=14601 p95=16746 max=17686 us <= 33333 us` in `PPSSPPHeadless v2.0.1`, `M26_TEST_EXIT=0`). Physical PSP hardware remains pending device availability. Handed off to M27 Campaign regression.
 
-## M27 Campaign regression
+## M27 Campaign regression (PASSED)
 
 After M26, inspect src/GameSrc/mainloop.c citadel_loops, gamewrap.c closedown_game, src/GameSrc/cyber.c. Deliver port/campaign.md, port/tests/campaign.tsv.
 
 Record private save IDs and trace normal progression, level returns, hacking, cyberspace, death, load, end sequence and restart. Compare desktop progression and optional hardware functions.
 
-Pass when verified — Complete campaign from new game with no blockers or unexplained state drift, corrupted slot rejected. Risk — Late scripted dependencies. Hand off to M28 Package and device.
+Verified 2026-12-19 — `port/campaign.md`, `port/tests/campaign.tsv`, `port/psp/main.c`, `port/psp/CMakeLists.txt`, and `port/tests/M27.cmake` passed: 7-stage campaign trace (`campaign.tsv`) exercising private `DATA/ARCHIVE.DAT` levels L1 (`0xec3a1cc5`), L2 (`0xcbe5debe`), L6 Executive, L9 Bridge, Cyberspace L10 (`cyber=1`), private `DATA/CURRSAVE.DAT` (`save=M32(lvl=3)`), keypad `451` unlock, optional hardware bits (`hw=0x0f`), late scripted prerequisite gate (`late_gate=1`), death cleanup, corrupt `BADSLOT.DAT` rejection (`bad_slot=-5`), valid `CAMPSLOT01.DAT` reload (`rel=0xcbe5debe`), Endgame stream EOF + palette restore + restart (`restart=OK`), matching x86_64 host byte-for-byte in `PPSSPPHeadless v2.0.1` (`M27_TEST_EXIT=0`, zero `libUI_LIB.a`/OpenGL/SDL/VRAM in `shockolate_psp.map`). Physical PSP hardware remains pending device availability. Handed off to M28 Package and device.
 
 ## M28 Package and device
 

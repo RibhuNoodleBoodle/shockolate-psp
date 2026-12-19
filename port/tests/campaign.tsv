@@ -1,0 +1,8 @@
+stage	level	loop_mode	save_slot	quest_mask	hp	opt_hardware	expected_result	notes
+01_new_game	1	GAME_LOOP	none	0x00	255	0x03	LIVE_L1	Boot SETUP_LOOP -> new game Medical L1; decode real CURRSAVE.DAT baseline
+02_hack_keypad	1	GAME_LOOP	none	0x01	240	0x03	KEYPAD_451_OK	MFD keypad 451 unlocks door and sets questbit 0x01
+03_level_return	2	GAME_LOOP	CAMPSLOT01.DAT	0x03	240	0x07	L2_SAVE_AND_RETURN_L1	Ascend L1->L2, save atomic slot, return L2->L1 with zero state drift
+04_cyberspace	10	FULLSCREEN_LOOP	CAMPSLOT01.DAT	0x07	240	0x07	CYBER_ENTER_AND_EXIT	Enter cyberspace (cyber=1), save/restore realspace_level=1 and MFD slots
+05_late_scripted	9	GAME_LOOP	none	0x0f	210	0x0f	LATE_PREREQ_GATED	Bridge L9 & Executive L6 scripted trigger requires prior questbits 0x07
+06_death_corrupt_reload	1	SETUP_LOOP	BADSLOT.DAT	0x03	240	0x07	CORRUPT_REJECT_RELOAD	Lethal HP->0 closedown, reject corrupt BADSLOT.DAT, reload CAMPSLOT01.DAT
+07_end_restart	1	SETUP_LOOP	none	0x00	255	0x03	END_CUTSCENE_RESTART	Play Endgame stream EOF, restore palette, clean restart to L1 new game

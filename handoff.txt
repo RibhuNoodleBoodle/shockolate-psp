@@ -1,15 +1,15 @@
 Shockolate PSP • preserve game behavior, use native GE and PSP input.
 main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01–M25 (`6b490ad`..`8775bed`) pushed to origin/main.
-Current M26 Memory and timing PASSED; handing off to M27 Campaign regression.
-M26 files added/updated: port/psp/metrics.c, port/benchmark.md, port/psp/main.c, port/psp/targets.cmake, port/psp/CMakeLists.txt, port/tests/M26.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M26.build.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
+M01–M26 (`6b490ad`..`c937dd8`) pushed to origin/main.
+Current M27 Campaign regression PASSED; handing off to M28 Package and device.
+M27 files added/updated: port/campaign.md, port/tests/campaign.tsv, port/psp/main.c, port/psp/CMakeLists.txt, port/tests/M27.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M27.build.log, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
 Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
 Constraint: PSP rendering is 100% native GE (sceGu/sceGe) with zero OpenGL wrapper (no libGL/libSDL2/libpspvram in shockolate_psp).
 GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
-M26 verified: desktop systemshock build (EXIT 0), cmake --build .port/psp (EXIT 0, 1381228-byte EBOOT ELF, 4746413-byte ELF+BSS < 5 MiB), M26.cmake (M26_TEST_EXIT=0: MET_FIX: alloc=144->8 hits=140/144 crc=0x77112233 parity, vram=1360KiB peak_res=32KiB frag_churn=1152KiB oom=1 cam_oom=1, host scene p50=2205/p95=2423/max=2978 us tile=858->23 us, PPSSPPHeadless v2.0.1 scene p50=14601/p95=16746/max=17686 us tile=5678->159 us, zero libUI_LIB.a/OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware test pending device availability.
-Single next task: execute implementation_prompts/27_campaign_regression.md to inspect src/GameSrc/mainloop.c (citadel_loops), gamewrap.c (closedown_game), and src/GameSrc/cyber.c, trace normal campaign progression, level returns, hacking, cyberspace, death, load, end sequence, and restart vs corrupted slot rejection in port/campaign.md, port/tests/campaign.tsv, and port/tests/M27.cmake. From root run:
+M27 verified: desktop systemshock build (EXIT 0), cmake --build .port/psp (EXIT 0, 1384332-byte EBOOT ELF), M27.cmake (M27_TEST_EXIT=0: host/PPSSPPHeadless v2.0.1 byte-for-byte parity on CAMP_RUN: save=M32(lvl=3) l1=0xec3a1cc5 l2=0xcbe5debe cyb=L10 late=L6+L9 rel=0xcbe5debe and CAMP_CHECK: stages=7 bad_slot=-5 late_gate=1 qb=0x0f hw=0x0f restart=OK, zero libUI_LIB.a/OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware test pending device availability.
+Single next task: execute implementation_prompts/28_package_and_device.md to inspect port/psp/CMakeLists.txt and README.md:34-59, implement clean allowlist PBP staging in port/package.cmake, digest + missing-data vs private-data tests across 3 cold PPSSPP boots + suspend/saves/benchmark, document emulator + hardware protocol/status in port/device.md, and create port/tests/M28.cmake. From root run:
 mkdir -p .port/tmp .port/home .port/cache .port/logs
 export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
 export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
-cmake -P port/tests/M27.cmake
+cmake -P port/tests/M28.cmake
