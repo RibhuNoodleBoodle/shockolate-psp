@@ -1,0 +1,803 @@
+path	bytes	sha256	lines with matching tokens
+.github/workflows/main-build.yml	3264	155c7d4e276be212c58375b738f5be02f73958567a1e0e9ceb61476798feb82e	-
+CMakeLists.txt	14112	147f6f896c5450b7f25fe82be5bea64c7c2365724ca8012f75baa31adb07a2f7	SDL@83,88,89,90 SDL2@27,29,74,76,82,92,94 SDL2MIXER_INSTALL@117 SDL2MIXER_MIDI_FLUIDSYNTH@115 SDL2MIXER_MOD@113 SDL2MIXER_MP3@114 SDL2MIXER_OPUS@112 SDL2MIXER_WAVPACK@116 SDL2_FOUND@75,77 SDL2_INCLUDE_DIRS@76,93,165 SDL2_LIBRARIES@76,94,381,401,415,429,477 SDL2_MIXER@100 SDL2_MIXER_INCLUDE_DIRS@120,166 SDL2_MIXER_LIBRARIES@121,382,478 SDL2_SOURCE_DIR@93 SDL2_mixer@31,33,100,106,119,121 SDL2_mixer_SOURCE_DIR@120 SDL2main@94 SDLSound@242 SDL_INSTALL@90 SDL_MIXER_VERSION@104,108 SDL_SHARED@88 SDL_TEST@89 SDL_VERSION@80,84 SDL_mixer@107,117 WIN32@55,70,140,144,171,181,494
+COMPILING.md	4734	dbb81bb4202cf63b2275e4d6f85ce395f536215d79512c650f3b9134fc74ebc3	SDL2@76 SDL2_mixer@77
+COPYING.txt	35147	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903	free@10,16,22,24,27,45,64,66,138,487,501,627,637,657
+LICENSE	35147	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903	free@10,16,22,24,27,45,64,66,138,487,501,627,637,657
+README.md	2681	e1fa41d227f34b06357bc285ff8102e1bae457b5a2753c123d0199e73dd20c8f	SDL2@9
+ShockMac.sit	10404172	c047e41fb6382f96258908aeb38beddd68b295b736e404ce8a55a11654bc258e	-
+build.zig	22371	e5dccd3f42785bc8f3bb6a41e88e5d61f23e5766154892cca776557517aec58f	SDL2@7,111,114,122 SDL2_mixer@7,49,123 SDLSound@469 USE_ALSA@141 USE_FLUIDSYNTH@84 USE_OPENGL@82 USE_SDL_MIXER@83
+cmake/toolchains/i686-gcc.cmake	480	224d4b3e733c78d53bf25b9253104f88095ff1f54c60ccd6f65bca1773e088be	-
+cmake/toolchains/i686-w64-mingw32.cmake	972	07cbb38932e02a32d25af973aac642754ca55559a2be7753e26ac13060dc3794	-
+cmake/toolchains/x86-64-gcc.cmake	441	91e01d61a653ec7241e9cf4194e5309f12e14d81608edc8db8d1943c7c1443a6	-
+cmake/toolchains/x86-64-w64-mingw32.cmake	959	7892ac99e3df9620c9aa6489b54b998f293e63150419331b02116e974264c246	-
+externals/sanitizers/.gitignore	56	0ecc0e025e47a2c0d21866a6759177523f973b4232c747a283b9b1f2b572e037	-
+externals/sanitizers/CMakeLists.txt	1518	89b282c19b3897ff666f7847d5e679ae928ca7e76ffd0d23f7c58c9464048b61	free@3
+externals/sanitizers/LICENSE	1154	4b67e7ae8c91e68e1a929eb1cbaa4c773c6d19aa91aaa12c390cf9560d1c9799	free@7
+externals/sanitizers/README.md	3474	f3b85a594e1601ae65bb09393c56fbc8a98e3f3f49234e56f86bd78803c3544e	mkdir@13
+externals/sanitizers/cmake/FindASan.cmake	2144	bd30b1c3cb0682b8a2b0b599f6c51fbf99ef4908b00eba8826f0d484c623b01b	free@7
+externals/sanitizers/cmake/FindMSan.cmake	2292	55e40f0994b47f8e779622af2007c69252d9456be99f4aa4fba7dd49c23d5580	free@7
+externals/sanitizers/cmake/FindSanitizers.cmake	3361	fc2e8b49d8281ef0452c66c17ab2d44c557a1d4751cda4506f0b5c84ded1d23f	free@7
+externals/sanitizers/cmake/FindTSan.cmake	2555	ceace234abd5a463ad1b8134ad06c4c8004895b2e8fc9edb67e64620ea97ca47	free@7
+externals/sanitizers/cmake/FindUBSan.cmake	1696	4720ec96ea42a2a9c07d887c1fc5562ed3e8c222f5778a18b78c46678b23f156	free@7
+externals/sanitizers/cmake/asan-wrapper	2011	4e543936e6374e24b80a0f92135c07c2e2101c0d110e51bddaf0e70ae8ec391e	free@9
+externals/sanitizers/cmake/sanitize-helpers.cmake	7352	05bc2d11c396ce5c555851e1af519b7128eb21527d9c6328f671a49dcba00480	free@7
+externals/sanitizers/sanitizers/.gitignore	56	0ecc0e025e47a2c0d21866a6759177523f973b4232c747a283b9b1f2b572e037	-
+externals/sanitizers/sanitizers/CMakeLists.txt	1518	89b282c19b3897ff666f7847d5e679ae928ca7e76ffd0d23f7c58c9464048b61	free@3
+externals/sanitizers/sanitizers/LICENSE	1154	4b67e7ae8c91e68e1a929eb1cbaa4c773c6d19aa91aaa12c390cf9560d1c9799	free@7
+externals/sanitizers/sanitizers/README.md	3474	f3b85a594e1601ae65bb09393c56fbc8a98e3f3f49234e56f86bd78803c3544e	mkdir@13
+externals/sanitizers/sanitizers/cmake/FindASan.cmake	2144	bd30b1c3cb0682b8a2b0b599f6c51fbf99ef4908b00eba8826f0d484c623b01b	free@7
+externals/sanitizers/sanitizers/cmake/FindMSan.cmake	2292	55e40f0994b47f8e779622af2007c69252d9456be99f4aa4fba7dd49c23d5580	free@7
+externals/sanitizers/sanitizers/cmake/FindSanitizers.cmake	3361	fc2e8b49d8281ef0452c66c17ab2d44c557a1d4751cda4506f0b5c84ded1d23f	free@7
+externals/sanitizers/sanitizers/cmake/FindTSan.cmake	2555	ceace234abd5a463ad1b8134ad06c4c8004895b2e8fc9edb67e64620ea97ca47	free@7
+externals/sanitizers/sanitizers/cmake/FindUBSan.cmake	1696	4720ec96ea42a2a9c07d887c1fc5562ed3e8c222f5778a18b78c46678b23f156	free@7
+externals/sanitizers/sanitizers/cmake/asan-wrapper	2011	4e543936e6374e24b80a0f92135c07c2e2101c0d110e51bddaf0e70ae8ec391e	free@9
+externals/sanitizers/sanitizers/cmake/sanitize-helpers.cmake	7352	05bc2d11c396ce5c555851e1af519b7128eb21527d9c6328f671a49dcba00480	free@7
+externals/sanitizers/sanitizers/tests/CMakeLists.txt	1690	fb983bab7040be002847db59c2493abfd249f67ad06e3a9270fbceb9fabda11c	free@3
+externals/sanitizers/sanitizers/tests/asan_test.cpp	1491	8b351c7c8668b4a2438286df426f0ad322cade6d1c6199a74668ccbd1c5204a4	free@3
+externals/sanitizers/tests/CMakeLists.txt	1690	fb983bab7040be002847db59c2493abfd249f67ad06e3a9270fbceb9fabda11c	free@3
+externals/sanitizers/tests/asan_test.cpp	1491	8b351c7c8668b4a2438286df426f0ad322cade6d1c6199a74668ccbd1c5204a4	free@3
+shaders/color.frag	157	c3650442b53425038ed18bc1e262cf3e1563fac157498bd228c22c4e27ba2ebb	-
+shaders/main.vert	315	2b1450181bfbb5d109bf698ba2be8c0bbb0d774e57aea20dd97ad7c607a5d6a7	-
+shaders/star.frag	253	8f73e8e137cc0d73dba4c35bf1aa83a014df177299e3a289c415e47233423c29	-
+shaders/texture.frag	1133	ae4b6f9437a40e0e4f1092ee81a470f7a755fb7b5ffed8406f760dcf00becb65	-
+src/GameSrc/FrUtils.c	4896	e29eb5ed02a4446ef96b5ada7d0aab9c6a3b55d689850285bc0cdff5c8f3321b	#if 1@44 free@5,50,75
+src/GameSrc/Headers/FrUtils.h	1281	e69676164ce56b96f8818ea63a9fd1cfada8e0b7356e8bbed225f2534bc6f739	free@5
+src/GameSrc/Headers/ai.h	3182	2bdf92898783ab22d0c4c79e53a07f0fd7a4acf5ad9bac7230440ecd76d960f6	#ifndef __AI_H@19 free@5
+src/GameSrc/Headers/aiflags.h	944	18f30cdfc6d17711f3a498eec2634cd6ae2801af815dbb2a12ddef278660e373	free@5
+src/GameSrc/Headers/airupt.h	775	ad154c0b04850a5899b64770f20f107850d9e4a910f4d9cdab389f0c066d8d74	#ifndef AIRUPT_H@20 free@5
+src/GameSrc/Headers/amap.h	3564	911f8b0bfa5b75b13846d8449bbf218640009f181d34e15b5b5bcb338e474862	#ifndef __AMAP_H@19 free@5
+src/GameSrc/Headers/amaploop.h	1262	f51536d1967a943fd650b0637464572e8b1433a586fcbecb99d8996c9f50cc58	free@5
+src/GameSrc/Headers/ammomfd.h	827	098c1fb8eb6dba850638d6ae8bf4b441061b3ad517f42ad5a0ee3520de22da21	#ifndef AMMOMFD_H@20 free@5
+src/GameSrc/Headers/anim.h	3015	60f0ee9e2f4037dffeeb810ea047c21f2e77257f3ed9d7602fbfdcc78ebd52de	#ifndef ANIM_H@1
+src/GameSrc/Headers/archiveformat.h	786	08dbc46b6c40678d47feebd6b36ec985febf507a6e87e54607a317487640bad2	#if !defined(ARCHIVEFORMAT_H)@1
+src/GameSrc/Headers/audiolog.h	1105	22e9f0cbc239d18cd9c8dad53ddd69b1a525ea95d04bc744cc92de4ca17e7010	free@5
+src/GameSrc/Headers/automap.h	2662	26a9dd4db00095e6aee870a012b4cc575fb87cf8e603e0b513cd0921f7f36c56	#ifndef __AUTOMAP_H@19 free@5
+src/GameSrc/Headers/bark.h	1673	a609c7128a682cdc7c3114f8630f2400092ffdd524fcb32d9b19ba07eb64c081	#ifndef BARK_H@38 free@5
+src/GameSrc/Headers/biohelp.h	894	e9295e61a277a21341b795ca64c060f5530e3317f766277e93234b9323740d35	#ifndef BIOHELP_H@20 free@5
+src/GameSrc/Headers/biotrax.h	1153	90976d223a1c5d822cba567c7b247cf8c7dfceb532af60173f30cb3b60d44925	#ifndef __BIOTRAX_H@19 free@5
+src/GameSrc/Headers/canvchek.h	947	6d0d898025983941b9a5b7d58d50e197887a91445676568e5a1a38c46f62a040	#ifndef __CANVCHEK_H@19 free@5
+src/GameSrc/Headers/cardmfd.h	758	00e566547981ef649cb435c9c716d2b5c045b4f1088e2e9896fcff2bcd1b9a6c	#ifndef CARDMFD_H@20 free@5
+src/GameSrc/Headers/cit2d.h	1637	de9d001fd2c8ff7c6ade7532e4d0bf2b28aab66106d8c09c87a0223ca7496b29	#ifdef BROKEN_SAFE_CLIPRECT@36 #ifndef __CIT2D_H@19 free@5
+src/GameSrc/Headers/citalog.h	5593	694cafc901236962d333c9447d9d9af54100b21dfc104d6f31b00800b7f6d3c0	#ifndef __CITALOG_H@21 free@5
+src/GameSrc/Headers/citbark.h	5142	b2b9f35daba6d25446a1707db152199566ca52db63afe5bbee8fbdd0499a7fbc	#ifndef __CITBARK_H@21 free@5
+src/GameSrc/Headers/citmat.h	889	051a6e1991cdac1eca94d56c1aa5130333e6fa3b2e5a0ba55896327700e75fe6	#ifndef __CITMAT_H@21 free@5
+src/GameSrc/Headers/citres.h	1789	4b19325b8f39943abb2a35c90f4f598b2f2eb40bf06ae5640768dc5db1ab9a3c	#ifndef __CITRES_H@19 free@5 malloc@43,48
+src/GameSrc/Headers/colors.h	1347	3ab2576a8499b4812dff69c32cbcca0eef79687d08f344d1cbe3f753e9bdcd3e	#ifndef __COLORS_H@19 free@5
+src/GameSrc/Headers/combat.h	2475	0a397c66ce6f2646af256ec18165cc68906f0d5d581caedb626c0f06f79f6ad5	#ifndef __COMBAT_H@19 free@5
+src/GameSrc/Headers/cone.h	2085	d22ad9f5cd6007ee62c3cc3d837fff0c51a52370e463a634323d52aa815ca19c	#ifndef __CONE_H@19 free@5
+src/GameSrc/Headers/criterr.h	1510	391b6548bfc4e8d894cf0b3b139fc555bc06034640819d712dc91ae7d4ff66c9	#ifndef __CRITERR_H@19 free@5
+src/GameSrc/Headers/cutsloop.h	537	84281ca561198e5675c74bbd7e116ba54ba958a3e5fcda2d4f16a9ba76e89caa	#ifndef __CUTSLOOP_H@2
+src/GameSrc/Headers/cyber.h	2245	c7d3a707377596088c4f299d5c1474c6dbaeef560d308d5c2dd3ac4c25640acd	free@5
+src/GameSrc/Headers/cybermfd.h	799	5ef83613fb1dff09b5028cfdc35c874e8586b5752d02441a45de57755d1addd1	#ifndef CYBERMFD_H@20 free@5
+src/GameSrc/Headers/cybmem.h	1809	a039489bb299d8575523e036ac8da9d2cdf1c0724cfd95a7cce08993000e1252	#ifdef __CYBMEM_SRC@56 #ifndef __CYBMEM_H@19 free@5
+src/GameSrc/Headers/cybrloop.h	1263	3952d2dca70e7366a52659f2f5f5516beb0f3c775877bd7c61f05beec4e29548	#ifndef __CYBRLOOP_H@19 free@5
+src/GameSrc/Headers/cybrnd.h	1721	e7e1b36a4b661314fd13ce2c8dd54642aec00adc2b0effca54a97c0e3306b787	#ifdef __CYBRND_SRC@49 #ifndef __CYBRND_H@19 free@5
+src/GameSrc/Headers/cybstrng.h	59919	48b0ad420ccb23ea4a0b57d813fdd64a15d32b6a92495635f45c27382d4728bb	#ifndef __CYBSTRNG_H@21 free@5
+src/GameSrc/Headers/damage.h	4950	00d242745e8bfc656dfb1cd1999e7f290c0f37624e2f9cdac580cc18e1937cf2	#ifndef __DAMAGE_H@27 free@5
+src/GameSrc/Headers/diffq.h	895	7bf28084a82d0bcc5210038835bec57f4e5d9e2a80b0f8a0b7786bb78ba717aa	free@5
+src/GameSrc/Headers/digifx.h	898	d4d663d8da06d44970c849e544d9dac8f575df1160197d809bb506663b9fc8d8	#ifndef DIGIFX_H@20 free@5
+src/GameSrc/Headers/dirac.h	1350	1a75a8941676fb9373ffb09c4f9650d35f31f28faf697c771f5153c668112b8a	free@5
+src/GameSrc/Headers/doorparm.h	1096	28be9260e2d8b2d30e0a3ce7084fd8287f8420943b29d126406e0db87d7e7d2d	free@5 open@19
+src/GameSrc/Headers/drugs.h	2394	6b6e9a18af2892cd67ece0ded4506b58c2a431a0ccc9543e87b4f90fdd842a7e	#ifndef __DRUGS_H@19 free@5
+src/GameSrc/Headers/dynmem.h	1176	a8d68ab924907d5ec73445432e88e91206ea72292d95e08cbdc1a0ed8ed3c474	free@5
+src/GameSrc/Headers/effect.h	6913	84efcc2e02887d0bf6071f10447623fed22a1acde965759c2018fef6ac18562d	#ifndef __EFFECT_H@19 free@5
+src/GameSrc/Headers/email.h	1314	1a75aea9f323237eb62def47bf720bf9d7722fced5e9bc0bc3764897d7a43fdc	#ifndef EMAIL_H@20 free@5
+src/GameSrc/Headers/emailbit.h	1195	b3518126173b03222d5c6d49a70c02e60c54d24b7b519d69f735f23e30cf28a6	#ifndef __EMAILBIT_H@19 free@5
+src/GameSrc/Headers/faceobj.h	739	f09feb405a0bbb8c6472f4483ab0c5e5c4f7912d47f778d3ddff95d868e6cc0f	#ifndef FACEOBJ_H_@20 free@5
+src/GameSrc/Headers/faketime.h	1044	99d7c04f58eeff05d86ee8567ac678f734bba213955c658becd36e9118ef069d	#ifndef __FAKETIME_H@19 free@5
+src/GameSrc/Headers/fatigue.h	931	bbed67d5b557b936d1b3cfeb27a87b65d377394ed2a05f7d6ccede546fa1c192	#ifndef __FATIGUE_H@19 free@5
+src/GameSrc/Headers/fauxrint.h	2409	200c2bb0bbda7fb230e00bdceb14c9ea8ef02b74609eed9af3305eddb8caf6a4	#ifndef __FAUXRINT_H@19 free@5,48
+src/GameSrc/Headers/fixtrmfd.h	847	5707e6c54e0bcf63c7f79f85562e707f86cfd44b47d56bb327d645bb5d77d2a4	#ifndef FIXTRMFD_H@20 free@5
+src/GameSrc/Headers/fr3d.h	1541	446f21b80234b34111aeae0cd1b03d48752064aa26b932786a5614dae60324bf	free@5
+src/GameSrc/Headers/framer8.h	914	41b1529cf35b58ef55f18f0df35725ac5f79e4987d06fd8ebda055a5076552c6	#ifndef __FRAMER8_H@19 free@5
+src/GameSrc/Headers/frcamera.h	3927	db6643979c18a974e2ce745bcb53e7788ff20c89017b7f14f86ce348c91217d1	#ifndef __FRCAMERA_H@51 free@5
+src/GameSrc/Headers/frcursors.h	986	7d319b018efd56e0227c194ea1fceb0f33e13d9357e375dd492ed54aca176011	#ifndef CURSORS_H@20 free@5
+src/GameSrc/Headers/fredge.h	1518	dec374ac76cddde673e1756f371c790beccc216b0d1ce0aae00a69a25dfa7f69	#ifndef __FRTERR_SRC@48 free@5
+src/GameSrc/Headers/frflags.h	4996	42ba6445eda8ccbca7ad4f077b2940e652567ec1c9a750af78a1db9ec2d838b6	#ifndef FR_DBG_STATIC_FLG@131 #ifndef __GAMEREND_SRC@65 free@5
+src/GameSrc/Headers/frintern.h	3607	c76a53799188976f93170495874653362949880edb01e871048a2b24224b4b6d	#ifdef __3D_H@77,109,115 #ifdef __FRTYPES_H@53 #ifdef __MAP_H@124 #ifndef __FRINTERN_H@39 #ifndef __FRTERR_SRC@113 free@5
+src/GameSrc/Headers/froslew.h	1707	03cdc8b38bd26ec67b8a9e160a7e602dbdd2a420292d73e9201b45dc84327a3f	#ifndef __FROSLEW_H@39 #ifndef __RENDTEST__@43 free@5
+src/GameSrc/Headers/frparams.h	4282	111c0973006f891f68dba8cb76496bb3f358127b744fc916e613ee1f7aae4f18	#ifdef C_WERE_SUPER_COOL@58 free@5
+src/GameSrc/Headers/frprotox.h	4240	c34a73a5ca8264c246e3db5c8f2722eca265b66dae90da8c46dd788a39558629	#ifdef __2D_H@117,127 #ifndef __FRPROTOX_H@19 #ifndef __FRTYPESX_H@54 free@5
+src/GameSrc/Headers/frquad.h	1595	c4f7d16ffe3fda7f550ce16adb7b19d72a1831eee1300e2939339fb644776190	free@5,59
+src/GameSrc/Headers/frscreen.h	736	d6a0f6b052bd56ea3ba1ad753e7259a543a6bf3f6009ab98bbc5d17182f13c33	#ifndef SCREEN_H@20 free@5
+src/GameSrc/Headers/frshipm.h	1512	2095e7a250e0637784c140ebb2c9a8e990b59159763b824d9434ac6a1964ff48	#ifndef __FRSHIPM_H@19 free@5
+src/GameSrc/Headers/frspans.h	1710	863e49ec5cfaedd7686c0c193dda79192f2726e3d8767faf94afc80db944dd83	#ifdef CLIPPER_CRACK_CHECK@50 free@5
+src/GameSrc/Headers/frsubclp.h	2906	ab0fcd299ffd465af700b3041725e10b4929c253f0d90b52b90f2e85a8fb5991	#ifndef __FRCLIP_SRC@45 free@5
+src/GameSrc/Headers/frtables.h	8072	ac7d835eeae48ac0c3e0bf4469443b4a70867546b696794447f09f46ac7e644f	free@5
+src/GameSrc/Headers/frtypes.h	1521	2e4f34d30d17a488e5bc3701f777f8c24b95e022f7c276c6507d9688f75729aa	#ifndef __FRTYPES_H@19 free@5
+src/GameSrc/Headers/frtypesx.h	882	4ab20f38643121ae0bcce4f638e030c7db286e1422470fb1276f3ae397513b26	#ifndef __FRPROTOX_H@25 #ifndef __FRTYPESX_H@19 free@5
+src/GameSrc/Headers/frworld.h	1033	d6acadda1d39b538d0ba53fc4e99ec5792ea9ae5e7ad293348b80222add4de26	free@5
+src/GameSrc/Headers/fullamap.h	752	8218d81481e05d1b0dcbdb673e461b0f4ff6aa34ffd0d42bf79092944de466c3	#ifndef FULLAMAP_H@20 free@5
+src/GameSrc/Headers/fullscrn.h	2074	67e8e9acebc9287037318b1a66eacca550ab1418183570bb458fd24da2fe62e7	#ifndef __FULLSCRN_H@19 free@5
+src/GameSrc/Headers/game_screen.h	2339	5fcb83930a20d43585a146fe0936f45f79479f520f53ce98fc34ee59770b7c7a	#ifndef __GAMESCREEN_H@19 free@5
+src/GameSrc/Headers/gameloop.h	1979	cfc058cf65216657a44011292b3fda924436d40b72b308520002a58851d67e13	#ifndef __GAMELOOP_H@19 free@5
+src/GameSrc/Headers/gameobj.h	1423	c4a7dfab0bfc8e1cfee64f0f6e042a522557595850da106672bf4051e63a02d1	#ifndef __FAUXOBJD_H@19 free@5
+src/GameSrc/Headers/gamepal.h	875	f69dfd0fc1381ea6a0edfa7a940755b18b2972e4cd17fcd2d374a7d4150ae7d3	#ifndef __GAMEPAL_H@21 free@5
+src/GameSrc/Headers/gamerend.h	2080	70b5152dfa6a8c69ac236814a4c4f6f3834acd8d8fdb3785009577410afbb37f	#ifdef __GAMEREND_SRC@75 #ifndef __GAMEREND_H@19 free@5
+src/GameSrc/Headers/gamescr.h	10117	cd98f31911c8ecb7488e3ebf9db4cbd177d847bc53e2a26191ef96daa36616ab	#ifndef __GAMESCR_H@21 free@5
+src/GameSrc/Headers/gamesort.h	766	233ca91309867fd4fba0cd9188566283b295dc1af06d854f5317079f2c499df5	free@5
+src/GameSrc/Headers/gamestrn.h	1959	bdc87ec18526f98a6ad2ae73eb7339d27bd0bf19cf06b00b0c658435204380a0	#ifndef __GAMESTRN_H@19 free@5
+src/GameSrc/Headers/gamesys.h	3869	855e7774af57eee86bdb1d954c77d5e0fff2a0c1ac38cfc96ae74223498bfa8d	#ifndef __GAMESYS_H@19 free@5
+src/GameSrc/Headers/gametime.h	1740	97f3d9cd75389ab340100e7be7f206bd54384186364ba70572bc2031b0d471a0	#ifndef __GAMETIME_H@19 free@5
+src/GameSrc/Headers/gamewrap.h	2011	d02375083c098954a5e12e9aeb7cb80ef1ac7cacdb2de37fabed743b843b1887	#ifndef __GAMEWRAP_H@19 free@5
+src/GameSrc/Headers/gearmfd.h	796	a1854162b410ef60fabd23df1037d77ec7aa617143f78eb1db4dd8f939af2ee4	#ifndef GEARMFD_H@20 free@5
+src/GameSrc/Headers/gettmaps.h	1229	9bd3ad3feac70eee3930559eba903f47155ad77386ab2af0a58412f5fad852c4	free@5
+src/GameSrc/Headers/gr2ss.h	6452	b248fa7892889ade3503faf40e7ab41b65c712e2d7a0c017f75e97f2ba993bbe	#ifdef SVGA_SUPPORT@21 free@5 mouse_unconstrain@65
+src/GameSrc/Headers/grenades.h	2718	7e375d0744db514d9c872f672aceda6c63ea2f0145a52df00876f361c56f65d3	#ifndef __GRENADES_H@19 free@5
+src/GameSrc/Headers/hand.h	1421	2b6f7266bd1aa8a6efae02e83a889a70ec095390c1dfcc2af5d07537a365af62	#ifndef __HAND_H@19 free@5 mouse_x@36,49 mouse_y@33,49
+src/GameSrc/Headers/handart.h	1363	0faf2a993f86ed9f4577b0d4af74630355c92049bf44d74d8b844401954a8832	#ifndef __HANDART_H@21 free@5
+src/GameSrc/Headers/hkeyfunc.h	6656	778a7980e3f31f60338fe4eca8c4252be20da7e54fb61eb096a77975a3a32f90	#ifndef __HKEYFUNC_H@19 free@5
+src/GameSrc/Headers/hud.h	3315	ba8d29e2ca6363be5cb895aa969ae329e542667c9e4e236ca1569fad2a24f053	#ifndef __HUD_H@19 free@5
+src/GameSrc/Headers/hudobj.h	2790	8ddfa313b86b94b503c13a926aeebbfd64940f45bfd9683df2d8023629cace61	#ifndef __HUDOBJ_H@19 free@5
+src/GameSrc/Headers/ice.h	1932	e59cf6b8c3fdf85da6b2c9ca597a175a8d9c0c12800bd1d96d996c3e15f01143	free@5
+src/GameSrc/Headers/init.h	992	b734e514ff9c0490ca603867462e556608912f8c1888089c5bb39a149c3d1595	#ifndef __INIT_H@19 free@5
+src/GameSrc/Headers/input.h	2106	fa8e53ffccf4be28d8f4c017e65b534dbfc6772635f23f8bd9ecf37a79881593	#ifndef __INPUT_H@19 free@5 kb_chain@46
+src/GameSrc/Headers/invdims.h	1716	b85c94f4b8ce7ececc43edc2838c23b9264aeac8bc6aa342f3e17e2cb4e49d74	#ifndef __INVDIMS_H@19 free@5
+src/GameSrc/Headers/invent.h	2871	e99fe90ddea8144bea1d1bda7b80a2e4452ff68200cb8b1a0a96df80931f50fd	#ifndef __INVENT_H@19 free@5
+src/GameSrc/Headers/invpages.h	1382	926c50aa261590aae7c6337926e8db8c4075c812062b1ff19b1b29632a1cc99d	#ifndef __INVPAGES_H@19 free@5
+src/GameSrc/Headers/leanmetr.h	1541	9513627c926130ef18f6edb894e46bf752d9fb79f222e301a3770041153edd34	#ifndef LEANMETR_H@20 free@5
+src/GameSrc/Headers/loops.h	803	354b88a43890f9e726931c852fd22bcc75991a6a4716f6a58f7c15bd9537e661	#ifndef __LOOPS_H@19 free@5
+src/GameSrc/Headers/lvldata.h	2020	7ef3cdee3b1c57e9e28d44fb7c59e60991c192859066713ee385608e627774f1	#ifndef __LVLDATA_H@19 free@5
+src/GameSrc/Headers/mainloop.h	2945	e4110aeb5450e20ce704abe4a8804c708927a2eaea586954d9f584d15b98e0a8	#ifdef GADGET@72 #ifndef __MAINLOOP_H@19 free@5
+src/GameSrc/Headers/map.h	16171	cd0cf35441ad74d1e2e5aadba1a09d5e48ec0dfecba536f1ecc5af916bd7ce35	#ifdef MAP_ACCESS_COUNT@334 #ifdef OLD_MAP@149 #ifdef SAFE_FIX@397 #ifndef MAP_RESHIFTING@364 #ifndef MAP_RESIZING@352 #ifndef __MAP_H@19 free@5,106,107,108 rename@134
+src/GameSrc/Headers/mapflags.h	12552	6963807b9d9410c3969533e09f84351a583a9c988903e56e238c7a71ccca52c8	#ifdef OLD_MAP@84 #ifndef __MAPFLAGS_H@19 free@5
+src/GameSrc/Headers/mapnorm.h	3747	27741eea526399e7cc82175e7a8f4852c322a10fa5b0127baca353bbec4a3ee2	free@5
+src/GameSrc/Headers/mfdart.h	4328	b60e789ea88d94ce20050ea35600b7321d7ba57b6cfebfeba76d5a0d756b2a09	#ifndef __MFDART_H@21 free@5
+src/GameSrc/Headers/mfddims.h	1403	14a50d443776343a29402ab08bdf49f9733f179b07501345d1fbcd5c3e8b4d02	#ifndef __MFDDIMS_H@19 free@5
+src/GameSrc/Headers/mfdext.h	3938	d99ac2c7964d4ebb1ec63a3914fa157f629d72f2a48c73619f2087ebb1418528	#ifndef __MFDEXT_H@19 free@5
+src/GameSrc/Headers/mfdfunc.h	1304	9cbf89a3aeda7aa752e20963381dec8e885a36ccc4b31482e50c48653f8327ec	#ifndef MFDFUNC_H@20 free@5
+src/GameSrc/Headers/mfdgadg.h	2893	f68efcfdeaf73c91724c4c79befa8bafc9ac4add88575c774ef20f2471859e40	#ifndef __MFDGADG_H@19 free@5
+src/GameSrc/Headers/mfdgames.h	1055	36627c1e059fac92c1cfd3bdb66f9e744472258e619607c3523ef2c8b3ebf1a0	free@5
+src/GameSrc/Headers/mfdgump.h	931	52121765fe2deffbf7f9c561f9cb6a0e7fc7cef1b7e5858380035422390849d5	#ifndef MFDGUMP_H@20 free@5
+src/GameSrc/Headers/mfdint.h	6178	c4547234924b0f97928f72432ac75ef6fb2241c04af2cafb7e03e8aa0ab158b7	#ifndef __MFDINT_H@19 free@5
+src/GameSrc/Headers/mfdpanel.h	5532	849dce7a567d2e585c1a4bef23e8b54375a30756398420d056bb7ad946777b15	#ifdef GRIDP_AUTO_SOLVE@153 #ifndef MFDPANEL_H@19 free@5
+src/GameSrc/Headers/minimax.h	1128	383808d526bf31dc17b9ce796d7284f4d3b0408a56cc21f1da3c7d04e1830de8	free@5
+src/GameSrc/Headers/miscqvar.h	1595	134d2f1790135ffae08cb16fb5cb972ae1d9a5245ed6be018c272e1a90c0bade	free@5
+src/GameSrc/Headers/mlimbs.h	5069	bec11493dc4dc1a131448a2620fedd509a6b4326b03bad82696ff2b2ee1a292d	#ifndef __MLIMBS_H@19 free@5
+src/GameSrc/Headers/models.h	993	d6bd4abeb0edc7f1262f3adae41a978e43f75c4d2a8a0bbc8bf0b805120e7fcb	free@5
+src/GameSrc/Headers/modtext.h	773	dbbcaa1ea6ffea494e850477f2e08d0e514a4b13525b3993c7522fbaa7ca3abc	#ifndef MODTEXT_H@19 free@5
+src/GameSrc/Headers/mouselook.h	215	5f33a03db4d3d39dfee20b30f1d720e3672cae9c6d6fca3a0726a1df06c95791	mouse_look_off@8 mouse_look_physics@6 mouse_look_stop@5 mouse_look_toggle@7 mouse_look_unpause@10
+src/GameSrc/Headers/movekeys.h	2121	4e4222c122b9c544a907dea9f71d1e7f1480242b465c8cf207a5e2bfb091b570	free@5
+src/GameSrc/Headers/musicai.h	4750	6248659907f915df557bb34075f255c0ec83399444e7fd0d0675f8aed09312a3	#ifndef __MUSICAI_H@19 free@5
+src/GameSrc/Headers/newmfd.h	1324	0760c65952164e53453059560d8ee1e3c223c23a42ce08e80d3a95e2ddea112a	#ifndef __NEWMFD_H@19 free@5
+src/GameSrc/Headers/obj3d.h	6901	932b8b535f058e0157b7a170a3695124f34a552c8a7fdc51e252424cdfd0ab23	#ifndef __OBJ3D_H@21 free@5
+src/GameSrc/Headers/objapp.h	10735	ab0597c6cdc31fc4081912edfb76b22121a5a19320c1129e71c7820838d52cb6	#elif (SIZEOF_AN_OBJLOC == 1)@248 #elif (SIZEOF_AN_OBJLOC == 2)@246 #elif (SIZEOF_AN_OBJREFSTATEBIN == 1)@218 #elif (SIZEOF_AN_OBJREFSTATEBIN == 2)@216 #elif (SIZEOF_AN_OBJREFSTATEINFO == 1)@233 #elif (SIZEOF_AN_OBJREFSTATEINFO == 2)@231 #if (SIZEOF_AN_OBJLOC == 4)@244 #if (SIZEOF_AN_OBJREFSTATEBIN == 4)@214 #if (SIZEOF_AN_OBJREFSTATEINFO == 4)@229 #ifdef HASH_OBJECTS@183 #ifdef SAFE_FIX@157 #ifndef NO_OBJ_REF_STATE_INFO@228 #ifndef __OBJAPP_H@19 free@5
+src/GameSrc/Headers/objart.h	795	c9dd02519edac691691c44300c63a5aa78b4f610ac8fa5c04eeac0e2cbdec1ab	#ifndef __OBJART_H@21 free@5
+src/GameSrc/Headers/objart2.h	22073	a07f4117fa2e3f39e41f087b4a3f6883a2809ce3e14436392737628439ea5559	#ifndef __OBJART2_H@21 free@5
+src/GameSrc/Headers/objart3.h	16449	460973bce12ce2a15d2ca8fa5d5d7da09480902bfc528bdcb299175cb6066c48	#ifndef __OBJART3_H@21 free@5
+src/GameSrc/Headers/objbit.h	3976	eacecba705af228820ba5232a35ae8f7e882099977ec5eebafd93dbb1d9550fe	#ifndef __OBJBIT_H@19 free@5 open@111
+src/GameSrc/Headers/objclass.h	3442	ed18b884917d720e4d1a9c541a9cee821ad1d2818eec386fbeb523f983f75cce	#ifdef SLOW@72 #ifndef __OBJCLASS_H@19 asm@32 free@5
+src/GameSrc/Headers/objcrit.h	8349	fe2b056aa369628b5fabc32e07182f59d24cb7ce3b1e9ff25283fadb097c0e8b	#ifdef EMPTY_STRUCTS@172 #ifdef __OBJSIM_SRC@235,251 #ifndef __OBJCRIT_H@19 free@5
+src/GameSrc/Headers/objects.h	12124	ddfb1b055a4f9b973fd57290e58567b40a70f3e76b583e43aeccd726c916a5b9	#ifdef HASH_OBJECTS@243 #ifdef USE_FUNCTION_FOR_HASH_GET@272 #ifndef OBJAPP_H@63 #ifndef __OBJECTS_H@20 free@5,80,98,109,110,111,113,116,128,129,141
+src/GameSrc/Headers/objgame.h	12224	7b2399ee29c3c5da01b18c2b5c46894b4820165e6062ae26e1d18821a66775b4	#ifdef __OBJSIM_SRC@329,399 #ifndef __OBJGAME_H@19 free@5
+src/GameSrc/Headers/objload.h	2175	b5514eda5756602ec673bf978fd21c77351bf98ddf93af3611250082e83be1ae	#ifdef __OBJSIM_SRC@60 #ifndef __OBJLOAD_H@19 free@5
+src/GameSrc/Headers/objmode.h	2943	0e2df0056f65f2cad0e1b9943333d4a9acdecb34259ee4fb692905a0bf198d5a	#ifdef __OBJMODE_SRC@107 #ifndef __OBJMODE_H@19 free@5
+src/GameSrc/Headers/objprop.h	3238	65bc089246b9df41fc085fe2a3c02bad427bd8c9716a8db68871460e50906fd5	#ifdef __OBJSIM_SRC@93,115 #ifndef __OBJPROP_H@19 free@5
+src/GameSrc/Headers/objsim.h	5367	0df02cc7c5206d7fe407143791231a2b2a755edba50b22f9e7e9eee0ff223c3a	#ifdef __OBJSIM_SRC@36,132 #ifndef __OBJSIM_H@19 free@5
+src/GameSrc/Headers/objstuff.h	7676	e4b8f40d4211fba510b3aaa63f62f07873fed1d2ff8dcbfe970470f72b5a88af	#ifdef __OBJSIM_SRC@191,235 #ifndef __OBJSTUFF_H@19 free@5
+src/GameSrc/Headers/objuse.h	2560	fe02b3bbed22577296a4d2ae5ab1e1a308df12c0a75211b3bd80bba8419c1786	#ifndef __OBJUSE_H@19 USE_MODE@51 USE_USE_MODE@39 free@5
+src/GameSrc/Headers/objver.h	2628	17485308e6e54a6293790b47d974133eccd702196157be34ae51fe9fdbc46ffe	#ifndef __OBJVER_H@19 free@5
+src/GameSrc/Headers/objwarez.h	5745	787789947b13e31360c2e2a685869ec626aebd53fae7f0ffdf4e78bf29c511ef	#ifdef __OBJSIM_SRC@172,198 #ifndef __OBJWAREZ_H@19 free@5
+src/GameSrc/Headers/objwpn.h	10605	acd49539747713f70589bff7b682cc6177719d6d905c24f0ca50abf9d989a3e6	#ifdef EMPTY_STRUCTS@139,145,185,191,197,203,209,215,221,238,244 #ifdef STRANGE_EFFICIOMATRON_WAY@317 #ifdef __OBJSIM_SRC@337,387 #ifndef __OBJWPN_H@19 free@5
+src/GameSrc/Headers/olhext.h	1223	797fd8a6bab746f5b7cd03866cf1b29049dffc1e2efd3bad70f363d828a9acdc	#ifndef __OLHEXT_H@19 free@5
+src/GameSrc/Headers/olhint.h	1171	a5a021ed3b23a27e4d890b22080f76b3d3156e1b2a2af8bf412f53f8cbd1566b	#ifndef __OLHINT_H@19 free@5
+src/GameSrc/Headers/olhscan.h	886	c158efddf6ef26a90a3a6e4a7d975f3381e2e8900fa6077c09881d8ba1cdcf71	#ifndef OLHSCAN_H@20 free@5
+src/GameSrc/Headers/otrip.h	25354	ede090d1d77f83000d19cc211753780bc6fb76618de43ec353b8087c60a63afe	free@5
+src/GameSrc/Headers/palfx.h	1091	a44b3a5a79c0df3872caa7d6069c3c278fe13966a0e557df3105f52a46552d68	#ifndef __PALFX_H@19 free@5
+src/GameSrc/Headers/pathfind.h	1765	4cc21b8f0a6c6c4ad5af4ba3a69fe9c1fed74d21fa7b547e38c4e7c3f59c308a	#ifdef __PATHFIND_SRC@46 free@5
+src/GameSrc/Headers/physics.h	5258	5f5816b87a561aba5b50a53bcf8f4e2bdddc185feb1e81b08d7354dc0cc5fe22	#ifndef __PHYSICS_H@19 free@5
+src/GameSrc/Headers/physunit.h	1540	9707eb7a088403ca8b9974f5336438487f19a79c55393b3c80dfebdbfb545457	#ifdef BROKEN_NEW_WAY@41 #ifdef BROKEN_OLD_WAY@48 #ifndef __PHYSUNIT_H@19 free@5
+src/GameSrc/Headers/player.h	10588	14d16960f13c1b0e5ea8c6a533c859637f452130da587143998b08aa464b83af	#ifndef __PLAYER_H@19 free@5
+src/GameSrc/Headers/playerlayout.h	10381	6efa09e430773e15f2ab53632183399037aa869de8657159475e4eeb706cf270	-
+src/GameSrc/Headers/plotware.h	847	04b63aae77e9be072b06dd4084fea9874c39f27803abee681425a9871752de7e	#ifndef PLOTWARE_H@20 free@5
+src/GameSrc/Headers/popups.h	1762	93bca66ea3437a5ffc5ad2f5984f2b898cbf8914e8e82ccacd1b6ecbcc5edfd6	#ifndef __POPUPS_H@19 free@5
+src/GameSrc/Headers/precompiled.h	767	61ca77b78e727e4f48c309d5a9176a5587ce2561d1cf0e37c6054be2e729e173	#ifdef __cplusplus@1,50
+src/GameSrc/Headers/rcolors.h	1215	8ce93a48b7cf12c20cd60281eae8215c1fa2d6566356527cb73821a5b8451f44	free@5
+src/GameSrc/Headers/refstuf.h	2220	2cdbfb388a1fde3cbd4d7da47c486e84bfe7918f58ef288082538fad365389f5	#ifdef __OBJSIM_SRC@49 free@5
+src/GameSrc/Headers/render.h	2231	49de689a8e07e220d2c84db7598c1342152b3da3c002b47c82707d9204d7caf7	#ifndef __RENDER_H@19 free@5
+src/GameSrc/Headers/rendfx.h	1406	618bc7a6e2d438e35a183696602e97f74b2620b468e473b96c1446fa69d38f42	free@5
+src/GameSrc/Headers/rendtool.h	1627	f88de7aa6ee60dbdf77110ba4d7648d6b549b042c01af04ab0437f01abc715b2	#ifndef __RENDTOOL_H@19 free@5
+src/GameSrc/Headers/safeedms.h	1175	e2ef37c40e6039a86a350e727d96926190ac2626dfc84b2c98494305f55160f8	free@5
+src/GameSrc/Headers/saveload.h	1291	e0883826ead9d86d64a342a0cb4fd7714953a93caf5ed966787fb189fc2cfd37	#ifndef __SAVELOAD_H@19 free@5
+src/GameSrc/Headers/schedtyp.h	1169	fa1937bd61ae0926ee5299dd0f570ca30c69d73e2ffe3de27fed3a4f1f3fb4d4	#ifndef __SCHEDTYPE_H@19 free@5
+src/GameSrc/Headers/schedule.h	3542	8ebfdfd27861fbec9104e73be131131216bf84f392faaf2327ba9cc17f7faf6f	#ifndef __SCHEDULE_H@19 free@5 realloc@94
+src/GameSrc/Headers/setploop.h	1635	8fdf9756783968fcd3fcfd79a39944e5e22c71c5eedfafaf08a09c8b30a3af4c	#ifndef __SETPLOOP_H@19 free@5
+src/GameSrc/Headers/setup.h	2263	04912dc75d6ce6d398348e3beb7e51c0ee9168ee935ba7d04706ff1e687c9f03	#ifndef __SETUP_H@19 free@5
+src/GameSrc/Headers/sfxlist.h	7628	4c203b6e62f47480eed01259b2f01c79b799abba088968e58036aa5788c41ecc	#ifdef DEMO@22 #ifndef __SFXLIST_H@19 free@5
+src/GameSrc/Headers/shockolate_version.h.in	989	5e22163517c297622b11f19c452459595ea81826b04db43def3f098d837cb298	#ifndef SHOCKOLATE_SRC_GAMESRC_HEADERS_SHOCOLATE_VERSION_H_@22 free@5
+src/GameSrc/Headers/shodan.h	2202	660d0391207d29b049071229eceaaab27f022e6455f5b725d77d4b5c16000688	#ifdef CREATURE_SHODOMETER@24 free@5
+src/GameSrc/Headers/sideart.h	795	a380eae8207f583a4367633dfc37cf47e094adc8cd2eca6d44de8d3ea648ecad	#ifndef __SIDEART_H@21 free@5
+src/GameSrc/Headers/sideicon.h	2342	e8a635470b3bb431476200f866bb788dd184fca247bff1e0ca90f294d0449976	#ifndef __SIDEICON_H@19 free@5
+src/GameSrc/Headers/sndcall.h	735	3d89bf6460adc71702c9f4b3abfece467ae98cb4d458779561aec2ff7bfd71c7	#ifndef SNDCALL_H@20 free@5
+src/GameSrc/Headers/softdef.h	1545	46ff50aaa77bc43553f1a29be9cb7b27a5f0f969bd1e157a858e4a82d4c12ab7	free@5
+src/GameSrc/Headers/splash.h	911	d062170bc0192afa85b4152d41946465babc265350cd7b0de991f0108c16b8cc	#ifndef __SPLASH_H@21 free@5
+src/GameSrc/Headers/splshpal.h	748	2f1c07df46d245c336866ee59cfe791664ac42263572a016764a51a63a86a7b5	free@5
+src/GameSrc/Headers/star.h	2405	8634828ac9a64a519e062931c59e873da61ad1057cc59e145756e85fc704723f	#ifndef __STAR_H@33 free@5,54
+src/GameSrc/Headers/statics.h	2713	19f7d5010d685fc5fdd2538dbb1a6687b21c3956ac85f22708c363ffddb823d3	#ifdef SVGA_CUTSCENES@65 #ifndef __STATICS_H@19 asm@56,57 free@5
+src/GameSrc/Headers/status.h	6549	a73329ff3871a82fea99ac5a72636a6cfb19be1e84fc8015e1587a3a8184a842	#ifndef __STATUS_H@19 free@5
+src/GameSrc/Headers/strwrap.h	997	90e8fd6d5296b03a6b02c3895fe4fd4e34655b9e947928a0e85a8e6ac9a7520a	#ifndef __STRWRAP_H@19 free@5
+src/GameSrc/Headers/svgacurs.h	838	73ef3dd6325cb4415dc02485af0c8e43fd5dd3be7865526dce8254c88effcce5	free@5
+src/GameSrc/Headers/target.h	1671	bf790b5928cbf64cd4a62cbb990e96b00467d338944e0510c0c0cce11691ad8a	#ifndef __TARGET_H@19 free@5
+src/GameSrc/Headers/textmaps.h	4637	998e4b99f80f9195675920ba5d9f37b02051da3784ac6602dcf0b3cced156423	#ifdef __TEXTMAPS_SRC@144 #ifndef __TEXTMAPS_H@19 free@5
+src/GameSrc/Headers/texture.h	1017	4e960cd845e6e967620916a3baecdd0c25e5af66ad1d813717c0844e0394731f	#ifndef __TEXTURE_H@21 free@5
+src/GameSrc/Headers/tfdirect.h	2273	2aa6421ab0b1bd92390d2d3231597853e74a20cff3deb33855e7d0237a89c3ea	#ifndef __TFDIRECT_H@28 free@5
+src/GameSrc/Headers/tickcount.h	961	3b5c03b819a93581619cfc54fa857ef4e8de1180d971d22ab49fdd39f3070781	#ifndef TICKCOUNT_H_@20 SDL@23 free@5
+src/GameSrc/Headers/tilecam.h	1269	e8aacad3c3231dc8062f08606873c039943da8d8df0502960d518777647468f9	#ifndef __TILECAM_H@19 free@5
+src/GameSrc/Headers/tilemap.h	8169	9cbaba40690e4711d126c6a972f162c7b9e24f8bd47a47a7ecd66a78c80cbed5	#ifndef __TILEMAP_H@19 free@5,184
+src/GameSrc/Headers/tilename.h	2283	e4709bb6c0c72ae029b22eb852468515a64c747473e1325eb5a49b041bba1898	free@5
+src/GameSrc/Headers/tools.h	4193	4a31e557279b4b7b88a0dcc47b7d73c6ebc044ffbd59482cadb45b5b145d7308	#ifndef __TOOLS_H@19 free@5
+src/GameSrc/Headers/tpolys.h	1797	4154a4868303f3743da3ad34fecc566e7db4d0fa4e700acb987fdbd22a5e9614	free@5
+src/GameSrc/Headers/treasure.h	911	144f7476f1aeef3621f5c8e32510562faad18c081831881742640b38e1ed420c	free@5
+src/GameSrc/Headers/trigger.h	3728	6d830a66a925ab9472f7b5bdf45d68138262b87dd7c22fee0cb0824e6e429abc	#ifndef __TRIGGER_H@19 free@5
+src/GameSrc/Headers/verify.h	789	a59ea1d631a902014257f5533a7f666f4763b2c19e8872ae2d39637b57f39d6f	free@5
+src/GameSrc/Headers/version.h	1024	cd926be22a0ade1ecb4369ed3bffd17ac25ee25752071fb706d45ec9a6126f00	#ifdef SVGA_SUPPORT@25 free@5
+src/GameSrc/Headers/view360.h	1919	616652c343ee9378eda57bcd6e8a9e91dc114487bbdc069a4c60a8bdd630692a	free@5
+src/GameSrc/Headers/viewhelp.h	820	cefded853b65c8b14a53970e3647c40275c62f9b5dba44f3976098d9a009dc2d	#ifndef VIEWHELP_H@20 free@5
+src/GameSrc/Headers/visible.h	976	7767924349ef69184bea56c84965d42eb92738680b8cb639da2c1729ed99f752	#ifdef VIS_FROM_NEWAI@19 free@5
+src/GameSrc/Headers/vitals.h	756	2b93eed878e4dea0735a3a61d4a06e74ede9f739ed6d8509f55bc725cdad1b17	#ifndef VITALS_H@20 free@5
+src/GameSrc/Headers/vmail.h	1715	2d05501cbc7d56eee36adb3619f9203a7066bd1b8e5362b240ef60df14b31d8f	#ifndef __VMAIL_H@19 free@5
+src/GameSrc/Headers/wares.h	5557	f9dc45133371e0598aecb329fd127d531d03d4e3bce4ce850b190fa8cea3f992	#ifndef __WARES_H@19 free@5
+src/GameSrc/Headers/weapons.h	4351	727db21adc2485add3d730313425e94edbe78c7d13a8067b2f77b99b98fbba09	#ifdef __WEAPONS_SRC@72 #ifndef __WEAPONS_H@19 free@5
+src/GameSrc/Headers/wrapper.h	3221	b810d65d436bdf5a7dbdaa83d331a65df2e09c5391280992fb5b2143d43e09ef	#ifdef AUDIOLOGS@67 #ifdef USE_FLUIDSYNTH@118 #ifndef __WRAPPER_H@19 USE_FLUIDSYNTH@120 free@5
+src/GameSrc/ai.c	27909	1c6fe437d6cb3103d8ab1d9411b7ddf040532396793d58e06f10e952d82969ea	#ifdef AI_EDMS@138,756 #ifdef CRITTER_ALWAYS_ACCURATE@657 #ifdef PLAYTEST@685,692 free@5
+src/GameSrc/airupt.c	16240	26fe3061abf11f89f8fe266e58785065700096418938bcb0d364f248ad5ba7a1	free@5
+src/GameSrc/amap.c	38609	e9327d5caab549f0cb7db00850a1720a0dc5ff2dce718c6b376642c9f081c788	#ifdef AMAP_SENS_CIRCLE@823 #ifdef AMAP_SENS_TILEBOUND@583,615,758 #ifdef CORRECT_PIXEL_RATIO@105,514,588 #ifdef FIX_PIXRATIO@106,593 #ifdef MAP_LOOK_AROUND@893 #ifdef REAL_XIST_CHECK@274,748 #ifdef SVGA_SUPPORT@509,519 #ifdef USE_COMPILED_WALLS@199,735 #ifdef USE_OBJ@1057 #ifndef REAL_XIST_CHECK@722 USE_MODE@457 free@5 open@461
+src/GameSrc/amaploop.c	28638	e1f241724d147753eabc2ad4a7e7d56c2171333c9eed97ec41f2907707af5ed7	free@5 mouse_unconstrain@567
+src/GameSrc/ammomfd.c	7701	41e3b35fce2d6f243ed6aa486822dfc8d224278576eab886d11e138329f1a36a	free@5
+src/GameSrc/anim.c	4158	1b2fed41f06f754e381dd120e8f0b25a20235b13ea217b8f911ab43e8f666c2d	SDL@20,96 SDLDraw@98 SDL_GetTicks@78,122 free@5,152 malloc@127 pump_events@97
+src/GameSrc/archiveformat.c	39366	588ee1d03de50f2539c164ccc707d267c8d719742f46c05af2fc5589ec607167	free@5
+src/GameSrc/audiolog.c	6504	28f5b8449a66a46cfe0a2e151c25879d80eb29b2705f1f119e1ab8309d4bc056	SDL@28 SDL_AudioDeviceID@64 SDL_AudioStream@46 SDL_AudioStreamAvailable@193 SDL_AudioStreamPut@188 SDL_Delay@118,154 SDL_FreeAudioStream@156 SDL_NewAudioStream@120 SDL_PauseAudioDevice@117,153,180 free@5,107,160 malloc@104,112 open@106
+src/GameSrc/automap.c	11551	051fb291ced8629033fc9fd115174bc0dc1423dc01a2af2fe16d33b0091ae7a2	#ifdef WORKING_INC_MFDS@102 #ifndef WORKING_INC_MFDS@233,244,250,329 free@5 mouse_data@135
+src/GameSrc/bark.c	5009	f87035aaeaceb15fb0be5bb57505068c39414287f33fc5bdff73f726d47f6a68	#ifdef AUDIOLOGS@127,135,143 #ifdef STEREO_SUPPORT@82 free@5
+src/GameSrc/biohelp.c	8971	c2602f617d6ed8a34da69ea725c1754118394f35d352d9ffba30887775fd80be	free@5,237 malloc@252 mouse_data@219
+src/GameSrc/cardmfd.c	4346	d1317d005cc2fad4e9115af354b760a469ef910c66223cf8753a086b92bc6834	free@5
+src/GameSrc/citres.c	6167	7cd6feaa1249fd8b16f660545384891ebdd9a049ddc229da30a28e3cb79e3f49	#ifdef SIMPLER_NONEXTRACTING_WAY@123 #ifdef SVGA_SUPPORT@157 free@5,182 malloc@80,134,172
+src/GameSrc/combat.c	10146	5463ca669dc01ef8a625d87812614808c0a33e4d222f9eb4cabc0bc66e3bb393	free@5
+src/GameSrc/cone.c	38891	84e237a5ae8fd72700bf4017dd26dfd391347f7a49b32a421a8fda64b4efdd3d	free@5
+src/GameSrc/criterr.c	7429	a9cf9c184111339764bf10a5adc9f5ab9f5c75725780f2350e189ba55ee86137	#if 1@175 SDL_ShowSimpleMessageBox@176 free@5 open@71,72,73,76,77,78,80
+src/GameSrc/cutsloop.c	7602	ffc2c0effca689cdf702f7346bb567b2167eab171ec479769f9070fdef15d606	#ifdef SVGA_SUPPORT@134 SDL@20 SDL_AudioDeviceID@86 SDL_AudioStream@37,91 SDL_AudioStreamAvailable@93 SDL_AudioStreamGet@94 SDL_AudioStreamPut@193 SDL_Delay@157,329 SDL_FreeAudioStream@159 SDL_GetTicks@181,203 SDL_NewAudioStream@331 SDL_PauseAudioDevice@156,187,328 free@5,164,171,173,315 malloc@309,321 open@314
+src/GameSrc/cyber.c	7652	6e36ae038817b020b1e43e137fd07c0e678ab543b7ca71ecdc6fb19ad4457e83	#ifdef STEREO_SUPPORT@163 #ifdef STUPID_HACK@128 free@5
+src/GameSrc/cybermfd.c	2574	847e4bad8a9d5deaa6a2d8fa96dbedc9c1603cb0adef8382adfc15994d29605c	free@5
+src/GameSrc/cybmem.c	4243	356deb39f73e6b374b1a3cb277cc1a9f039ee3cbf050752faf2737bc34db32f1	free@5,160 malloc@150 opengl_clear_texture_cache@126
+src/GameSrc/cybrnd.c	2697	2bb494b35f1ec218f5562bacae38b8bcf3a656ffef677c2dc6b502572082f002	free@5
+src/GameSrc/damage.c	42885	9c87bafd1a81565dfb9d522affc319058ddf5ab1b5f5d45ee53f7053cd46629d	#ifdef AUDIOLOGS@482 #ifdef CALLS_WERENT_SLOW@852 #ifdef CRAZE_NODEATH@588 #ifdef SELFRUN // we do max damage if we're in self run@1052 #ifdef TEST_REBIRTH@421 #ifdef WACKY_STATIC_USAGE@567 free@5
+src/GameSrc/digifx.c	10753	f1ed45ce942e748666b7010f0092bccaa751dfc7ba38c192fe0621eca3c93b6b	#ifdef ASYNCH_DIGI@55,62,103 #ifdef AUDIOLOGS@34,71,289,313 #ifdef NOT_YET@49 #ifdef NOT_YET //@230 fread@94,95,96 free@5 open@90
+src/GameSrc/drugs.c	20105	f658471db8978bb72dacc4b32c6be16039a9bceee755dfa8c085dcaebf440b87	#ifdef CRAZE_NODEATH@326 #ifdef USE_DUMMY_FUNCS@267 free@5
+src/GameSrc/effect.c	28201	d1429bb7b7b37430aa5d31d7f7ced3d7d56b14d04bf7b3eb2e703e9a279d4e91	#ifdef CHECK_ANIM_SPEED@689,717 #ifdef SPEW_ON@299 #ifdef USE_ANIMCRIT_DEFS@271 #ifdef USE_PHYS_STATE@546 free@5
+src/GameSrc/email.c	35025	82b79b70745fd4b3dee1076489e6b287f949ce32008792eb88c3cd86dc6088a4	#ifdef AUDIOLOGS@64,305,760,846,869,880,893,906,912,941,945 #ifdef PLAYTEST@745 #ifdef SVGA_SUPPORT@431,462,559 #ifdef TOUPPER_EMAILS@160,224 free@5
+src/GameSrc/faceobj.c	12766	65438d0c6f30fc0938ca80add1f0af9e6c649059fb805eed469a5f1a35fe044c	free@5 open@324
+src/GameSrc/fixtrmfd.c	5788	4f92674df33c8be64611259849913333c37414770b2fad9e1f217b9b990ca4b2	free@5 mouse_data@170
+src/GameSrc/frcamera.c	7168	4061d5bd778bc5fcdb2ecc1598972dd4678398fe82be084f7c6a7cdc8b47e0da	free@5
+src/GameSrc/frclip.c	45251	f69ec9aa01242b3f8b6b9a5f500a53578cb5194db68ed9a0865b322e270b56e0	#if _fr_defdbg(NO_CONE)@323 #if _fr_defdbg(SANITY)@892 #if _fr_defdbg(VECSPEW)@272,335,509 #if _fr_defdbg(VECTRACK)@1071,1144 #ifdef ANOTHER_WACKY_WAY@760 #ifdef CLEAR_AS_WE_GO@251 #ifdef FULL_360_VECTORS@994 #ifdef MAP_RESIZING@119 #ifdef SWITCH_IS_FASTER_MAYBE@740 #ifdef WE_WERE_COOL@1168 #ifdef _FR_TILEMAP@173 #ifndef CLEAR_AS_WE_GO@150,303,371,385 #ifndef MAP_RESIZING@105 #ifndef REALLY_ALL@366 asm@726 free@5,112,121,123,885,886 malloc@33,124,125
+src/GameSrc/frcompil.c	2143	09d231b23a769060ec6d2fc281c57a586dea15e2cba7307191d6fd2cda9eb521	free@5
+src/GameSrc/frmain.c	3912	c8ed99f1839ae9b0bd7e8f6fddebcaf8dcc5bb705d7301c518be557d8f5bda44	#ifdef AUDIOLOGS@51,93,116 #ifdef DEBUG_STUFF_FOR_LATER@132 free@5
+src/GameSrc/frobj.c	4360	4b225691eac6ddc70d414213b496411b9c6d027cee95ed468b99a93ed9692b85	#ifndef __RENDTEST__@92,124 free@5
+src/GameSrc/froslew.c	6720	0edbd4a6d293333e0f5ed267467945cef6fc65085415cd4e371fcc2b8aff4aec	#ifndef __RENDTEST__@59 free@5
+src/GameSrc/frpipe.c	13214	ffea24a556441638da64b71aa6b9aff89632af0d5ac596337266259f9158532b	#ifdef NOT_IMPLEMENTED@194 #ifdef PIPE_POINTUP@98 #ifdef _FR_TILEMAP@94,182 #ifndef CLEAR_AS_WE_GO@395 free@5
+src/GameSrc/frpts.c	5584	391a451d2075f85cb2b0f223c48f943b5a3675869472cc9cf2d5a45b2983a7da	#ifdef MAP_RESIZING@81,97 #ifndef MAP_RESIZING@61 free@5,86,87
+src/GameSrc/frsetup.c	29381	aa753f4b80a47881d45b83ad9fe20c672acf74abd293d4b46152f7477722567c	#if _fr_defdbg(ALTCAM)@367,787 #ifdef DOUBLE_DEF_STUPID_BLEND@169,560 #ifdef RANDOMLY_SET_VCOLORS@227 #ifdef STEREO_SUPPORT@139,273,619,720,831 #ifdef _FR_PIXPROF@285,716 #ifndef NO_FAKE_TMAPS@208,252 free@5,118,238,323,330,332,334,431,435,436,451 malloc@219,429,449 opengl_draw_tmap@672 opengl_end_frame@827 opengl_light_tmap@673,675 opengl_set_viewport@677 opengl_start_frame@639
+src/GameSrc/frtables.c	20153	2d15de7f60a04867068b88acc4192d3cc52dfc9abd808035d34d0af6d5fa0edf	free@5 open@172,231,354,400
+src/GameSrc/frterr.c	79444	a9dd558125c954a40e885c932641f38881a06f28cb4b47da4f47ee4dba08d883	#if _fr_defdbg(ALTCAM)@88 #if _fr_defdbg(CURSOR)@84,1622 #if _fr_defdbg(STATS)@1419 #ifdef CLEAR_AS_WE_GO@1519 #ifdef EDGE_GET@2030 #ifdef FLAT_SUPPORT@495,606,752,897 #ifdef FLIP_BITS@410,446 #ifdef FLIP_SPEW@401 #ifdef HACK_SHOW@1152,1391 #ifdef TF_DIRECT@1633 #ifdef TIM_WERE_AWAKE@131 #ifdef USE_OCT@1484 #ifdef USE_OCT // in case it was overloaded by FROCTNUM, not needed if no oct tiles@1507 #ifdef WHOSE_MUMP@2009 #ifndef NEW_WAY@259 #ifndef PARTIAL_TILES@442 #ifndef SHIP@2012 asm@178,187 connect@1078,1079,1080 free@5,1121
+src/GameSrc/frutil.c	5126	8a8805f15a80d71512cd1bf0644a7f9403634a7f7c81c37fba3e056af185e6b9	free@5
+src/GameSrc/fullamap.c	3235	d176e1884f6e162055f33bf338b925124d72162b94ae1f70be9c6737fae4a691	#ifdef GADGET@81 free@5 mouse_data@46
+src/GameSrc/fullscrn.c	13015	5c06e04e57398276181e474996c76023e69163f0329ed82693d045ba055a532d	#ifdef GADGET@90,349 #ifdef NOT_YET // KLC stereo@62 #ifdef PALFX_FADES@384 #ifdef STEREO_SUPPORT@66,353,365,402 #ifdef SVGA_SUPPORT@82,396,412,432 free@5 mouse_get_rate@130 mouse_put_xy@312 mouse_set_rate@314 mouse_unconstrain@360
+src/GameSrc/gameloop.c	6106	7d8031ba34f401a3e665a1888509e216af8e61bfc4554842e06c4693ba1da8cb	free@5
+src/GameSrc/gameobj.c	45927	5ebfc51b28d63b4c3d48becb01f1596a55425d933ebf94ac53ed1d828fac2e04	#ifdef DOOM_EMULATION_MODE@64,713 #ifdef FAKE@433 #ifdef HIGHRES_DOORS@1103 #ifdef LIGHT_3D_OBJS@176,196,300,312 #ifdef NEW_2d@68 #ifdef NO_ANTIGRAV_CRATES@149,154 #ifdef OLD_BIGSTUFF_WAY@766 #ifdef PLAYTEST@662 #ifdef RUBBER_BABY_BUGGY_BUMPERS@821 #ifdef SMOOTH_BITMAPS@579 #ifdef SVGA_SUPPORT@605,1104 #ifdef TLUC_IN_2D@1009 #ifdef TRANSLUCENT_INVISOS@698,1008 #ifdef vvLIGHT_3D_OBJS@267,287 #ifndef NOT_REAL@415 #ifndef TLUC_IN_2D@699 free@5 opengl_light_tmap@539,565
+src/GameSrc/gamerend.c	26372	3a1989b9ba50d1161c8c36103dafe458e1b5ce1fd1df7259a773890ccf3153d7	#ifdef AUDIOLOGS@67,284 #ifdef SIMPLE_LC_WAY@471 #ifdef SVGA_SUPPORT@664,684 free@5 mouse_attack_x@310,362 mouse_attack_y@311,363
+src/GameSrc/gamesort.c	9284	aab23911d438add253091091e95ab0fdccc73efd4c5422e0016d02748946b945	#ifdef COW_COW@260 asm@213 free@5
+src/GameSrc/gamestrn.c	3346	7034083c094bf04f88d4f061ed68b04859a774be05f3cc5ddd0ab85dd90f3e80	free@5
+src/GameSrc/gamesys.c	36112	1a3338a8eb11876ea58e78ee362e7af092d98c9792e38c7e75f130331e6c3647	#ifdef AUTOCORRECT_DIFF_TRASH@448 #ifdef SCHEDULED_DECAY@887 #ifdef USE_3DREP_FOR_SHODANIZING@166,269 free@5
+src/GameSrc/gametime.c	2979	6f39fbd889470bb3bee07c6d18676acdbd61fe6f3c63b54bd9f84858de12a5d0	free@5
+src/GameSrc/gamewrap.c	15889	e31a77ad204e1a363925906849d5c85ff66c1dc509c99717d517a1ecfdfa0ca0	#ifdef AUDIOLOGS@298 #ifdef NOT_YET@161 #ifdef NOT_YET //@416 #ifdef SVGA_SUPPORT@281 #ifdef USELESS_OBJECT_CHECK@170 free@5 mouse_set_lefty@309 open@203
+src/GameSrc/gearmfd.c	4942	35e26efbb5e9f3649561619c5d330b6d9da8eb1bea8fd4c34dc35725a0d0d94c	free@5
+src/GameSrc/gr2ss.c	19547	126cf27a000703d8d857882f21a03513e9ee6c31d2fce2ec1122bae6a87835d6	#ifdef STEREO_SUPPORT@28,84,113,149,168,192,223,253,280,513,543 #ifdef SVGA_SUPPORT@35,457,563 #ifdef WACKY_FIX_COMPENSATION@439 free@5 mouse_constrain_xy@569,572,578 mouse_unconstrain@561
+src/GameSrc/grenades.c	25828	3161d432a739063b8d7f1b5fa72a8bab27a94eb420c4a99c4588557d546d71e3	free@5
+src/GameSrc/hand.c	8928	5e3f2db51b3f43d43ce28a0ac81b45faca920372d4bc17e6f84652c8137aefcd	#ifdef HANDART_ADJUST@130,144 free@5 mouse_x@117,200,206,207,208,209,211,217,221,225,226,227,228,237,243 mouse_y@117,201,212,222,230,231,232,234,238,246
+src/GameSrc/hflip.c	5552	169a0029ab5b2d4cb0a51107c3b70bac7ccbdf8974b083a95edf4c02266a40a7	#ifdef REAL_HFLIP@30 asm@31 free@5
+src/GameSrc/hkeyfunc.c	39692	d983ccc42d0ab90b70641fd2c1dc90d60c8f6e6b14a5f40db611cb019b4b0112	#ifdef CHECK_STATE_N_HOTKEY@1405 #ifdef CONVERT_FROM_OLD_RESID@1238 #ifdef CORVIN_ZILM_HKEY@1409 #ifdef GADGET@498,554,656,683,847,864 #ifdef HANDART_ADJUST@239 #ifdef NEW_RES_LIB_INSTALLED@1457 #ifdef NOT_YET //@56,237,1094,1398 #ifdef NOT_YET // KLC@413 #ifdef PLAYTEST@89,142,438,517,677,745,851,1096,1401 #ifdef RES_keyhelp@187 #ifdef TEXTURE_CRUNCH_HACK@1197,1220 #ifdef TEXTURE_SELECTION@649 #ifndef GAMEONLY@161,165,415,488,501,507,521,546,568,647,714,746,826 free@5 mouse_look_toggle@1359 mouse_look_unpause@1319
+src/GameSrc/hud.c	20678	f2031451c7a19492461b4325df83dd86e443f8a5dbd40075c5ae3e97fd7ce778	#ifdef STEREO_SUPPORT@301,309 #ifdef SVGA_SUPPORT@465,475 #ifndef RESTORE_CLIP@78 #ifndef STORE_CLIP@70 free@5
+src/GameSrc/hudobj.c	1407	09e07b92a5755b2be656c8225e61f082b0ab660796c93c3315a753239c9095b7	free@5
+src/GameSrc/init.c	22369	3404c4ef5df283ff290d77d90cb7259ba82c828428c2ad9f3cea6692a663cf2f	#ifdef DEMO@849 #ifdef DO_FADES@473,483,490 #ifdef DUMMY // later@782 #ifdef DUMMY ///Â¥@597 #ifdef OLD_TLUCS@656 #ifdef STARTUP_MEMSTATS@97 #ifndef EDITOR@169 SDL@313 SDLDraw@184,363,419 fread@718 free@5,552,647 kb_get_flags@602 kb_init@284 kb_set_flags@602 kb_set_state@259,603,604,605,606,607,608,609,610,611,612,613,614 kb_startup@258 mouse_init@283 open@715 pump_events@183
+src/GameSrc/input.c	103031	5bb644949349c59e2d62ad20eeb293b193fbaf4f496b9cdc761fe1fab8926f12	#if 0@654,670 #if defined(VFX1_SUPPORT) || defined(CTM_SUPPORT)@197,2443,2836 #ifdef AUDIOLOGS@1203 #ifdef CONSTRAIN_TO_FAUXREND@266 #ifdef CTM_SUPPORT@330,373,2724 #ifdef CURSOR_BACKUPS@3317,3356 #ifdef CYBER_ROLL_REGION@1623,1627 #ifdef INPUT_CHAINING@883 #ifdef NOT_YET //@258 #ifdef NOT_YET // KLC - for VR headsets@78,2347 #ifdef NOT_YET // KLC - stuff for VR headsets@393 #ifdef PLAYTEST@287,321,364,778,955,2417,2423,2480,2495,2499,2674,2680,2739,2745,2812,2819,2916,2994,3000,3080,3202,3260 #ifdef RCACHE_TEST@188 #ifdef SENSITIVITY_CONTROL@3093 #ifdef SPACEBALL_SUPPORT@27,327,370,402 #ifdef STEREO_SUPPORT@83,2165,2190 #ifdef SVGA_SUPPORT@92,102,1513,2527,2554,2588,2940,3111,3334 #ifdef VFX1_SUPPORT@335,378,2599 #ifndef EYE_POLLING@926 #ifndef NO_DUMMIES@893 USE_MODE@1825,1832 USE_UPPER_BOUND@2510,2565 USE_USE_MODE@1833,1858,1919 free@5,974 hotkey_add@1202,1204,1206,1207,1208,1209,1212,1214,1216,1217,1218,1219,1220,1221,1224,1226,1227,1228,1229,1230,1231,1233,1235,1238,1239,1240,1241,1243,1245,1246,1248,1249,1250,1251,1254,1255,1256,1257,1258,1260,1261,1263,1264,1265,1266,1269,1270,1271,1293,1296,1297,1298,1299,1302,1303,1304,1307,1308,1312,1313,1314,1317,1318,1320,1321,1322,1323,1324,1327,1329,1330,1338,1368,1410 hotkey_add_help@1273,1275,1276,1277,1279,1280,1281,1285,1286,1288,1289,1290,1291,1292 hotkey_dispatch@888 hotkey_init@1165 hotkey_shutdown@1417 joystick@1395,1408,2484,2574 joystick_chk@343,387,3135 joystick_count@211,342,386,1405,1408,3191 joystick_emulate_mouse@2647,2648,3099,3214 joystick_mouse_emul@210,1214,2646,2665,3213 joysticks@209 kb_clear_state@1164,1420,1421,1422,1423 kb_flush_bios@359,884,1418 kb_get_country@1169 kb_set_country@1171 malloc@3283 mouse_add_velocity@3100 mouse_bit@263,264,280,281 mouse_button_emulated@309,316,347,735,2363,2777,2905,3152 mouse_button_emulation@733,2361,2775,2903 mouse_constrain_bits@137,264,265,281,282,302,304 mouse_constrain_xy@269 mouse_data@1723,1739,1760,1766,1777,2156 mouse_event@3108 mouse_generate@3131 mouse_get_xy@1552 mouse_jump_ui@1464,1747 mouse_look_off@1915 mouse_put_xy@1652,2591 mouse_set_timestamp_register@1178 mouse_set_velocity@360 mouse_unconstrain@283,1476 uiPoll@355
+src/GameSrc/invent.c	110072	987270eab7661be8eba024a66a5704f55c7f150535bd9c0c63d1d71a468f37ad	#ifdef COMPUTRONS@1384 #ifdef CURSOR_BACKUPS@993,2439 #ifdef EXPLICIT_LOG_PAGES@3338 #ifdef NEED_THIRD_LOGLVL_PAGE@2925 #ifdef OLD_BUTTON_CURSORS@344,2435 #ifdef REALLY_DO_COMPUTRONS@1386 #ifdef STEREO_SUPPORT@608,2010,2160,2188,2318 #ifdef SVGA_SUPPORT@983,997,1012,1024,1036,1046,1051,1061,1974,1981,1993,1997,2154,2207,2216,2222,2288,2363,2593 #ifndef GAMEONLY@1305 #ifndef NO_DUMMIES@748,899,952,962,1118,2073 free@5,2289 hotkey_add@2409,2410,2411,2412,2413,2414,2416,2417 malloc@2432,2433,2485,2498 mouse_data@2174,2180,2181,2239,2243,2264,2265,2297,2307
+src/GameSrc/leanmetr.c	18211	c994b8bb30eba6b1d18320dcf77a8f6e76e2be198a86deca053889d59b8ad3c6	#ifdef BIASED_CAPACITOR@194 free@5,144,164,174 mouse_constrain_xy@359 mouse_data@346,348,358,369,372,386 mouse_get_xy@588 mouse_unconstrain@387
+src/GameSrc/mainloop.c	5670	698a733976fa93346517bb01ba33479c8c1703e5c14543cc588049ac73d4eb42	#ifdef ALWAYS_SHOW_FR@146 #ifdef SVGA_SUPPORT@98,110 SDL@132 SDLDraw@157 free@5 pump_events@133
+src/GameSrc/map.c	3005	bdb09e56951c1132d1da8d32a76c24d5243e63838f84db402de8f70334cff80f	free@5,117,118 malloc@84
+src/GameSrc/mfdfunc.c	108390	8074921af929bc867bd75ba2dca71c3b6f565cf78c5a627e96c873d2461911d8	#ifdef BIOWARE_TITLE@1987 #ifdef CONCATENATE_ITEMSPEW@1146 #ifdef CURSOR_BACKUPS@727,789,1786,1829 #ifdef HUDWARE_MFD@2761 #ifdef KEYPAD_NUM_CASE@2472 #ifdef OLD_GRENADE_BUTTONS@1045,1306 #ifdef PLAYTEST@2246,2251 #ifdef RAISE_ON_SELECT@3015 #ifdef STEREO_SUPPORT@3020 #ifdef TEST_ELEVPANEL@2280 #ifdef USING_DORKY_BROKEN_ANIM@2106,2126 #ifndef NO_DUMMIES@312,2120 free@5,804 hotkey_add@2587,2588 malloc@790,1787 mouse_constrain_xy@806 mouse_data@703,734,740,773,778,800,819,855,862,870,1299,1793,2223 mouse_unconstrain@353,1799,1860
+src/GameSrc/mfdgadg.c	5383	4ce6835ccb429682aad7b36152737e697fff7d098f7dcc0361847f727116eeeb	free@5,113 malloc@91,179 mouse_constrain_xy@161 mouse_data@160,167 mouse_unconstrain@169
+src/GameSrc/mfdgames.c	107498	d67ee31e06844f3d246af5d2fcdf7446ae07bd50022c65d8918769a2b0c47282	#if 0@2352 #ifdef DEMO@1303 #ifdef LOST_TREASURES_OF_MFD_GAMES@59,171,1646 #ifdef NO_SYMMETRIES@2226 #ifdef PLAYTEST@283,2384,3285,3385 #ifdef SVGA_SUPPORT@1096,1113 #ifdef USE_BROKEN_CODE@1001,1021 free@5 mouse_data@251,427,894,896,1439,1442,1443,1896,2266,3248,3286,3294,3295,3311
+src/GameSrc/mfdgump.c	9455	c704bb67416691f2c3830b690fc88943a96c7d0a4ee367e5c67ff3ea6793acb3	#ifdef RIGHT_BUTTON_GUMP_UI@223,237,268 free@5 mouse_constrain_xy@270 mouse_data@225,232,235,238,246,251,253,277 mouse_unconstrain@171,281
+src/GameSrc/mfdpanel.c	70317	a83cabe240dd9418f6554b3013f27ed4176847c0a0d9eecf4897f840e896ae4c	#ifdef ALLOW_FLIP@367 #ifdef EPICK_ON_CURSOR_TRY@624,1610 #ifdef GPZ_GATES@1897 #ifdef GRIDP_AUTO_SOLVE@1389,1554,1563,1925 #ifdef MINIMAL_SOLUTION@533 #ifdef PUZZ_DIFF_NOHELP@179,1749 #ifdef SHOW_DONENESS@1128 #ifdef SVGA_SUPPORT@126,1688 #ifdef WORKING_INC_MFDS@617 #ifndef ALLOW_FLIP@357 #ifndef DRAW_GRID_PLUSSES@1876 #ifndef GAMEONLY@246 #ifndef MINIMAL_SOLUTION@572 #ifndef WORKING_INC_MFDS@800 free@5 open@399,814,823,1258,1260
+src/GameSrc/minimax.c	6163	e50a55bc0a3034e5ceb5d124e76956a0bb13e23ff22243ed6e61d62ea8046507	#ifdef LOST_TREASURES_OF_MFD_GAMES@27 #ifdef PRUNE_WIN@159 free@5
+src/GameSrc/mlimbs.c	53469	f83efb59beea577889bc3a9d02bc536f8d8d6b21930ffd737a55d7ed1e12a09c	#ifdef AIL_2@100 #ifdef CALLBACK_ON@121,170,279,337,385 #ifdef COW@986 #ifdef LOCK_ALL_CHANNELS@136,177,395 #ifdef NOT_YET //@192 #ifdef SND_CHANGE@461 #ifdef USE_MAX_VOICES@636,719,839 fopen@223 fread@226,228,232,233,234,235,239,240 free@5,414,477,484,494,550,558,582,611,827,995
+src/GameSrc/mouselook.c	3145	562570f2fa7df92b969a00256b6eb5d406009b1073c16244c7941d11d044db66	SDL@20 SDL_FALSE@91,105 SDL_GetWindowSize@94,108 SDL_Renderer@40 SDL_SetRelativeMouseMode@85,91,105,117 SDL_TRUE@85,117 SDL_WarpMouseInWindow@95,109 SDL_Window@39 free@5 mouse_look_off@101 mouse_look_physics@47 mouse_look_toggle@81 mouse_look_unpause@115
+src/GameSrc/movekeys.c	9207	7a490bc96b75cedd6aca366e904d97942beaacd730a3016ab90b1fcc2cf034ed	free@5
+src/GameSrc/musicai.c	22165	6014ff553ac03785ce8e4c843920944a1e045756a9c8a6ea20823bd135134de2	#ifdef AUDIOLOGS@44,169,740 #ifdef NOT_YET //@259,517 #ifdef PLAYTEST@573,655,666 #ifdef SECRET_SUPPORT@579,605 #ifdef ULTRA_GROSS_JOHN_MILES_HACK@692 fopen@606 free@5
+src/GameSrc/newai.c	38128	ecae6a5e8194ffec1d33722f1d73c076452be21c5baa90ce700d81164c2bf5ab	#ifdef AI_EDMS@386,568,939 #ifdef ANNOYING_COMBAT_SPEW@573,581,588 #ifdef DISTANCE_AI_KILL@230 #ifdef PLAYTEST@885 #ifdef SPEED_QUARTERING@492 #ifdef USE_DIST_OVERRIDE_FOR_DEFAULT_FRAMES@958 #ifdef WACKY_SPEED_REDUCTION@483 #ifndef GAMEONLY@889 free@5
+src/GameSrc/newmfd.c	52471	26d8085e542f7d7b48a7c0986377c7a97255d0207aab2c2a98be9c32485f9866	#ifdef STEREO_SUPPORT@569,870,889,1182,1205,1642 #ifdef SVGA_SUPPORT@186,299,450,462,1096,1117,1169,1179,1208,1231,1273 #ifndef BAD_BITS_BUG_FIXED@1037 #ifndef NO_DUMMIES@910 free@5,310,311,937 hotkey_add@371,372,373,374,375,376,377,378,379,380 malloc@280,285,313,314 mouse_data@943
+src/GameSrc/objapp.c	10980	8bab7b1843dcff055e0200d22ce685ba2ba76c02494f815626ebcd33829f36e8	free@5
+src/GameSrc/objects.c	45254	d6e06617024d7c91dbfebc3d87bd7ad6c640cfc3b2c23142d1e475286356de37	#ifdef COMPRESS_OBJSPECS@1124,1201,1236 #ifdef HASH_OBJECTS@93,168,448,812,818,824,944,1271,1277,1399,1420 #ifdef SUPPORT_VERSION_26_OBJS@80 #ifdef THESE_WERENT_IN_STATIC_S_BUT_THEY_ARE_SO_THESE_ARENT_REALLY_HERE@84 #ifdef USE_FUNCTION_FOR_HASH_GET@480 #ifndef NO_OBJ_REF_STATE_INFO@413,839,1436 #ifndef USE_FUNCTION_FOR_HASH_GET@99 free@5,146,152,157,169,183,255,329,451,674,687,692,697,718,733,738,751,756,764,773,777,790,802,852,971,981,1001,1011,1027,1040,1049,1110,1145,1194,1228,1486
+src/GameSrc/objload.c	10567	906a75a465a32fac30148e128af29a71523d21b164da1f6c82a61ccd75205765	free@5,226,253,259
+src/GameSrc/objprop.c	9420	7b8beb4c0a9d49c9ad13321a3d54e7619556aa7758e4dd4b453ef2fdf6219ede	free@5
+src/GameSrc/objsim.c	91869	c5624c536cd8b55adc6b287d0516db2ec92be9482b05738b49f045183161655d	#ifdef APPLY_SIZE_DELTA_HACK@2679 #ifdef CLEAR_CREATURE_PATHFIND@2413,2579 #ifdef CRITTER_FLAG_CLEAR@2548 #ifdef CRITTER_HP_CONVERT@2389,2610 #ifdef CRITTER_HP_SETNORM@2631 #ifdef DIRAC_EDMS@1128,1231,1266 #ifdef DOOR_HEIGHT_SQUARE@2559 #ifdef ELDER_DEMON_EXORCISM@2385,2397,2461 #ifdef ELEVATOR_CHECKERBOARD@2421 #ifdef FRESHEN_CORPSES_HACK@2712 #ifdef LEVEL_MUNGE_HP_HACK@2656 #ifdef LOUD_REFRESH@2730 #ifdef NOT_YET // later@2323 #ifdef NO_REFS_MUNGE@2410,2647 #ifdef NULL_OBJ_OBJREF_HACK@2417,2523 #ifdef OBSELETE_WARES_USELESS@729 #ifdef PARAMETER_DESTRUCTION@2380,2436 #ifdef PLAYTEST@145,2325 #ifdef REFLOOR_CRATES_HACK@2407,2508 #ifdef SEVERED_HEAD_MUNGE@2596 #ifdef SPEW_ON@147 #ifdef TEETH@2463,2490 #ifdef TEXTURE_CRUNCH_HACK@2591 #ifdef WE_HAD_ANY_IDEA@1137 #ifndef NO_ANTIGRAV_CRATES@2291 fopen@2688 fread@1402,1428,1452 free@5,697,702 malloc@1401
+src/GameSrc/objuse.c	63296	88bc1583a4b7b203029abaa1e07b0893ca0d96947dc04431f31dd2214358623b	#ifdef AUDIOLOGS@877,1597 #ifdef BROKEN_CODE@1404 #ifdef BROKEN_CYBERTOGS@938 #ifdef DOOM_EMULATION_MODE@175,199,249,680,707,889 #ifdef ELEVATOR_PACKRAT@1185,1307,1343,1353,1423 #ifdef MAC_DEMO@1291 #ifdef MATCHBOX_SUPPORT@1667 #ifdef OLD_WAY@1003 #ifdef SUPPORT_STUFF_OBJUSE@988 #ifdef SWITCH_BY_COLLIDE@1709,1725 USE_MODE@395,1084,1697 USE_USE_MODE@1084 free@5 mouse_look_off@108 open@280,1334,1449,1451
+src/GameSrc/olh.c	15088	dd3f95bb26a6c2a5980030a8c4dee003aeaffd65ce29d53b0523d12c87c6d081	#ifdef SET_HUDOBJ@250,319 SDLDraw@478 USE_MODE@104,136,140,147,153,205 USE_USE_MODE@136,147,206 free@5,496 hotkey_dispatch@474 kb_get_cooked@468 mouse_next@463 pump_events@458
+src/GameSrc/olhscan.c	6452	e998987a72c2778a92b29812be693598a7387564558e5a525263e9250f6de7d6	#ifdef DEBUGGING_BLIT@126 #ifdef SVGA_SUPPORT@100,182 free@5
+src/GameSrc/palfx.c	3434	8224f6424b6d4e8530f6f5bcc770f23650a3f92480f7083397e47abf2149f549	SDL@28 SDLDraw@65 SDL_GetTicks@55,76,94,105 free@5 pump_events@66
+src/GameSrc/pathfind.c	24745	7745061ef86d2dc9fd13bc198829442794aacc41522dc5024a58f2c55e5e201e	#ifdef ALLOW_DESTZ_OVERIDE@491 #ifdef PATHFIND_REPULSORS@445 #ifdef REALLY_SLOW_PATHFIND_CLEARING@620 connect@553 free@5,85
+src/GameSrc/physics.c	61355	c2ab8b75d7e10868648dcf84758146cc0330e51265667178dcaa53c3487a7c08	#ifdef DIRAC_EDMS@201,581 #ifdef EDMS_SAFETY_NET@143,401,654 #ifdef HMMMM@105 #ifdef MANY_CYBERSPACE_WEAPONS@1480 #ifdef MATCHBOX_SUPPORT@568 #ifdef NOT_YET // later, dude@711 #ifdef NO_DEFAULT_FORWARD_IN_CSPACE@557 #ifdef OLD_TERR_FUNC@1143 #ifdef SECRET_NON_COLLISION_BITS@1605 #ifdef SOLITON_HACK_REFLEX@593 #ifdef TOGGLEABLE_SNET@655 #ifdef WACKY_OLD_TERR_FUNC@713 #ifdef WHY_DOESNT_THIS_WORK@376 free@5 mouse_look_physics@406
+src/GameSrc/player.c	8284	c5d07d096077fc15955af8f5770cb9344d58366884cba1992cc2ac2d3d9699db	#ifdef AUDIOLOGS@192 fopen@52 fread@52 free@5,49 joystick@70 mouse_unconstrain@183,199
+src/GameSrc/plotware.c	11459	91f7b4bdaa41e2ed616e5e92b58d0dabba8206846f0b329b91f66f4024cc3665	free@5
+src/GameSrc/popups.c	4889	3c4a1c4a46aa09fbdfd6adf7168b5d49635f14f5cc156771bb0055a5896f14a1	#ifdef SVGA_SUPPORT@131,143,153,182 free@5 malloc@88
+src/GameSrc/render.c	11117	0d7f0212e158f425d8c5c3ab41a8acca31e6da7ca797da406e7b23250950f833	#ifdef POPUPS_ALLOWED@331 #ifdef STATE_RULES@285 free@5,160 malloc@135
+src/GameSrc/rendtool.c	17724	2134f6a0c6eb29f21bf705bb7bb8a5d4c85aaba2d4cf40934a2d96fcb15c0130	#ifdef CAN_MISS@378 #ifdef TIM_WERE_AWAKE@293 free@5 malloc@460
+src/GameSrc/saveload.c	45876	e08d73a2eca112faab4ea9e37f14601547e7ce0d8712e75b82a51d412d4e1201	#ifdef COMPRESS_OBJSPECS@574 #ifdef DEBUG_MAP_PRINT@1364 #ifdef SAVE_AUTOMAP_STRINGS@427,1236 #ifdef SUPPORT_9_TO_10@482 #ifdef SUPPORT_VERSION_26_OBJS@874 free@5,164,591,689 malloc@113
+src/GameSrc/schedule.c	14531	99a51fa8884e71ca057bef2757b55d99dd26b3994974c67f1fab3c26f71a285d	#ifndef NO_DUMMIES@473 free@5,145
+src/GameSrc/screen.c	12032	ae58cc78e648fc44c231440d9e75a933956bda056b0d9c3d7cc5a5838886b053	#ifdef CURSOR_BACKUPS@63 #ifdef INPUT_CHAINING@397 #ifdef PALFX_FADES@244,277 #ifdef STEREO_SUPPORT@157 #ifdef SVGA_SUPPORT@28,72,151,253,262,286 free@5,337,350,357,364,371,378 kb_get_flags@400 kb_set_flags@400 mouse_put_xy@404 mouse_unconstrain@243
+src/GameSrc/setup.c	42593	2d251823bfb6de4679492460da6c61c316606dcde5263cc6953d599da8b353c3	#ifdef AUDIOLOGS@119,938 #ifdef DEMO@349,383,409,1069 #ifdef DO_FADES@1335 #ifdef GADGET@1474 #ifdef GAMEONLY@917,1455 #ifdef OLD_SG_FORMAT@1219 #ifdef PALFX_FADES@1538 #ifdef PLAYTEST@82,1505 #ifdef SVGA_SUPPORT@38,931,1323,1485 #ifdef _MSC_VER@30 #ifdef __APPLE__@1210 #ifndef DEMO@390,862 #ifndef F_OK@31 #ifndef GAMEONLY@1258,1265 #ifndef NO_DUMMIES@971 SDL@27 SDLDraw@281,502,1291 SDL_GetPrefPath@1212 free@5 kb_flush@749,1496 kb_isprint@1181 kb_next@504 mouse_data@976 mouse_flush@750,1497 open@1312 pump_events@501,1290
+src/GameSrc/shodan.c	5492	59e98b6b4a113a34c2307afd979e20246d10a399b3e8b557bb0627a31bb1704b	#ifdef CREATURE_SHODOMETER@61,115 free@5
+src/GameSrc/sideicon.c	16787	15bd181e31ea837ad61bbabdb8e1dea1fccf06f893814dc68eda62e57b804a26	#ifdef DUMMY // not yet, bucko@188 #ifdef PRELOAD_BITMAPS@103,501,527 #ifdef PROGRAM_SIDEICON@111,202,209,349 #ifdef SVGA_SUPPORT@399,413 free@5,306 hotkey_add@198,199,201,203,204,208,210 malloc@232,233 mouse_data@320
+src/GameSrc/sndcall.c	1592	d3be8d4068c10c84e7b0353154623335a736673595e9be8c7bc6d4a9877df743	free@5
+src/GameSrc/star.c	12373	f39b868b4c73901cd667f33e4437738ffffd39b1e5b2f8c99e86c4fbea11e212	#if defined(STARS_ANTI_ALIAS) && defined(STEREO_ON)@270 #ifdef STARS_ANTI_ALIAS@68,196,261,326,392 #ifdef STAR_SPEW@129,265,277,287,374 #ifdef STEREO_ON@51,258,301,342,370 #ifndef STEREO_ON@294 free@5,113,115,385 malloc@105 opengl_begin_stars@284 opengl_draw_poly@157 opengl_draw_star@321 opengl_end_stars@367 opengl_set_stencil@156,158
+src/GameSrc/statics.c	2425	a1b9623113649265ffc1f0643091dde2f2b789ff4dd731b8530f767900c7c49f	#ifdef SVGA_CUTSCENES@43 asm@34,35 free@5
+src/GameSrc/status.c	29930	4f3067b790fe31db02b21468bba8211d9e021622f5ab45cec1b0cbef215dd535	#ifdef SVGA_SUPPORT@288,332,344,349,515,561,639 #ifdef SYNCH_BIORHYTHMS@185,514 #ifndef TIMING_CALLBACK_OFF@537 #ifndef TIMING_PROCEDURES_OFF@381,390,398 free@5,138,364,423,451,454,461,470,565,756,773
+src/GameSrc/target.c	20846	e1a6deb9a47f56c95a96427d442e7b39c983a0b0ab92fcd8f697010940f20db4	#ifdef ANNOY_PLAYERS_TRYING_TO_TARGET_THINGS@342,364 #ifdef PLAYTEST@184 #ifdef REF_STR_NumKills@152 free@5 mouse_data@522,571
+src/GameSrc/textmaps.c	17222	6e472376823a89940bf75bd45ed5039c074ff81a53dd6bde1d2461018e032259	#ifdef DEMO@153,205 #ifdef TEXTURE_ANNIHILATION@559 #ifdef TEXTURE_CRUNCH_HACK@426 #ifndef SVGA_CUTSCENES@254 fopen@380 fread@292,306,339,383,386 free@5,256,270,271,404 malloc@321,338 opengl_cache_wall_texture@236
+src/GameSrc/tfdirect.c	29412	8e7f9d77171f16a49779b6e0382c823596fce1d0f24c4e33c424b56e3d8df2f5	#ifdef DIAGONAL_CORNERS@287 #ifdef SET_FLAGS_ON_BOX@405 #ifdef STAIRS_ABOVE_DA_TOP@438,474 #ifdef STAIRS_NEAR_THE_TOP@436,452,462 #ifdef TF_TALK_SYSTEM@107,607 #ifdef USE_OLD_PASSING@170,187,660,732 #ifndef SET_FLAGS_ON_BOX@368 USE_OLD_PASSING@43 free@5
+src/GameSrc/tfutil.c	6675	0b72a4f6599ddb498b58eff535f7cb24e14152715f000becf180b7dc5d76320e	#ifdef COMPUTE_SEPARATES@105 free@5
+src/GameSrc/tickcount.c	842	06257fbc437e81e0f781a9b58555c2dd2d63bf28633303e8471a4699b6557ad1	SDL_GetTicks@24 free@5
+src/GameSrc/tools.c	22988	3e4e66760067dbee3b87e9922cb034f5e0a06bbd0816076b75856754d234b38b	#ifdef NOT_YET //@704 #ifdef NOT_YET // later, dude@332,495 #ifdef SVGA_SUPPORT@78,88 #ifdef SVGA_SUPPORT_HATE_HATE@365 SDL@30 SDLDraw@697,761 SDL_GetTicks@758,768 free@5 kb_flush_bios@587 mouse_constrain_xy@369 mouse_rect@165,170,171,172,173,177,183 mouse_unconstrain@366 open@565 uiPoll@586
+src/GameSrc/trigger.c	70723	29914c3fbcf98caa552a27a978ce675016c5103526be59a14b9e1034c587a23a	#ifdef AUDIOLOGS@266,1162,1170,1809,1958 #ifdef DOOM_EMULATION_MODE@1822 #ifdef FIRST_SHODAN_MUG@336 #ifdef OLD_LIGHT@861,885,898 #ifdef OLD_TELEPORT_BETWEEN_LEVELS@83 #ifdef TWO_WAY_TRANSMOGGING@368 free@5 open@1631
+src/GameSrc/view360.c	11015	6c5873a4d55e52d81a57aa02be7e682669ea7846d3b70b4b7517aecf91f5adf6	#ifdef STEREO_SUPPORT@271 #ifdef SVGA_SUPPORT@152,167,183 free@5 opengl_begin_sensaround@211 opengl_end_sensaround@227,254,286
+src/GameSrc/viewhelp.c	8310	4701302d99351b38b644e61c704efe8527c4c8edc85f94aa81f2426a4bc4a07f	free@5
+src/GameSrc/vitals.c	9310	6226da092790881e78ca050a58d9ed47f93bbfd0b2f025f10da039a2b19936d1	free@5,154
+src/GameSrc/vmail.c	11744	71ac984fc91ce8b4943c1286e147efbee2f9f9eebec7c7646d86856b01dbc63a	#ifdef LOTS_O_SPEW@205,213,274,322,331,378,382,388,408,412,418,422,451,456 #ifdef PLAYTEST@118,135,481 #ifdef SVGA_SUPPORT@187 #ifndef CONTINUOUS_VMAIL_TEST@427 SDLDraw@433 free@5,272,293 open@263 pump_events@432
+src/GameSrc/wares.c	29244	accea558d6ac9d87fc9722af7059ab749df1e57991ab69c8f8c726e12dc7ce24	free@5
+src/GameSrc/weapons.c	48957	6f54e9799084a6418af5d02fa545f1ccf7d4aa96f0bde8eea1820e6c4411b601	#ifdef SELFRUN@1055 #ifdef STEREO_SUPPORT@66,894 #ifdef SVGA_SUPPORT@1248 free@5 mouse_attack_x@79,989 mouse_attack_y@80,990 mouse_get_xy@1255 mouse_put_xy@1266 mouse_x@87,207,214,220 mouse_y@87,207,214,220
+src/GameSrc/wrapper.c	70291	9eb32ae3515d8ab371863dcc82ef44da58a4ed3dcab5310afe1ea0ee4dbc29c5	#if defined(VFX1_SUPPORT) || defined(CTM_SUPPORT)@106,1685,1888,1916 #ifdef AUDIOLOGS@63,1359,1366,1381,1445,1497,1535 #ifdef CONSTANT_MARGINS@332 #ifdef DEMO@1207,1215,1276,1349,2311 #ifdef GR2SS_OVERRIDE@395 #ifdef HALF_BUTTON_MARGINS@328 #ifdef STATIC_BUTTON_STORE@313 #ifdef STEREO_SUPPORT@1723,1848,1921,1935 #ifdef SVGA_SUPPORT@384,406,421,431,455,769,801,807,1084,1107,1171,1234,1572,1844,1866,1970,2151,2155,2159 #ifdef USE_FLUIDSYNTH@360 #ifdef USE_OPENGL@1856,1896 #ifdef WE_USED_THIS@830 #ifndef STATIC_BUTTON_STORE@1166,2143 #ifndef SVGA_SUPPORT@2280 free@5 joystick@1732 joystick_button_func@1777,1811 joystick_count@1730,1731,1743,1754,1759 joystick_screen_init@127,1637,1733,1736,1777 joystick_type_func@1729,1749 kb_isprint@915 mouse_data@482,489,491,2235 mouse_set_lefty@1682 mouse_unconstrain@1075,1152
+src/Icon%0D	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	-
+src/Libraries/2D/Source/2d.h	63141	97c5c12f44d6c1ef0d5bdc8cdfa96c369f039befe9406cce578f98f2956a93f1	#if defined(__cplusplus)@27,1646 #ifdef GR_TEMP_USE_MEMSTACK@233 #ifdef OPTIMAL_BUT_BROKEN@323 #ifndef GRSTATE_H@223 #ifndef STATE_H@1353 #ifndef _FL8PS_C@784 #ifndef _RSDCVT_C@1578 #ifndef _TLUCTAB@1543 #ifndef __2D_H@20 free@5
+src/Libraries/2D/Source/Clip/clip.h	3170	e25999a9e9461f2f77b77713b779026486bbe490867113d97c078301fff05c0e	#ifndef __CLIP_H@67 free@5
+src/Libraries/2D/Source/Clip/clpclin.c	3038	3fa87b1135992f69fc2b9c7a32811d0eb276c9a376bddd11179e3a7fa5511502	free@5
+src/Libraries/2D/Source/Clip/clpcon.h	1185	132345127c8f9b031721dbfc2ec15f396dae646f13a37bb5e5f06b5f43dd2c24	#ifndef __CLPCON@35 free@5
+src/Libraries/2D/Source/Clip/clpf24.c	2312	065994da421899b7c51667a8e039b9da450c084c9f1f418c6ed258ab511a22fa	free@5
+src/Libraries/2D/Source/Clip/clpfcn.h	2241	1f5a6373878db380ec2767960c84d56ca270bf7a71b8c2a7ede33fc0c36c7a8d	#ifndef __CLPFCN_H@41 free@5
+src/Libraries/2D/Source/Clip/clplin.c	4188	37f83a13b3c40b29dba85cb29571dc70008bd2961f5bc7e2164f5c909f0adf73	free@5
+src/Libraries/2D/Source/Clip/clplin2.c	2992	1f2ee40ab09d7b54e79f79a36d042c049aa54d240221f9a3fbdc70491cdc8c8c	free@5
+src/Libraries/2D/Source/Clip/clpltab.c	1251	3ec990af6d9d54e20d31858f473196ac67a761a94ca07df1e732aa2d77029f9f	free@5
+src/Libraries/2D/Source/Clip/clpltab.h	2609	edc945f22ea2b4b030f93cb059963f21626e6346acd6a699f3bb1deda7f617d7	#ifndef __CLPLTAB_H@42 free@5
+src/Libraries/2D/Source/Clip/clpltyp.h	1135	ca4ebb147c9a25fd8997776d4275655aeb710f8adfe29ad99ace02b61a5d0494	#ifndef __CLPLTYPE_H@26 free@5
+src/Libraries/2D/Source/Clip/clpmono.c	2524	b5be04bdf4761e213c2239dc4bcedef4c08e920891536136a3ec2981698ec67d	free@5
+src/Libraries/2D/Source/Clip/clpply.c	8963	c49b5767d0baf0bc9079c201274623cfde73b16159c2cc763409b34cbb8d20bb	free@5
+src/Libraries/2D/Source/Clip/clppoly.c	7533	8d8e896b13058eed5c46d602b822471167e931c15d59a3ee0fa3095c8b6a4b4d	free@5
+src/Libraries/2D/Source/Clip/clprect.c	2375	644d4b33ccc7cc41f2b773e6c21909721d2b63be62199570c5eb9caab012137b	free@5
+src/Libraries/2D/Source/Clip/clpslin.c	2411	f644bb7dc2738e9e2cc63d9272fd3382d16ecbef11d1563398b1804f32f2970e	free@5
+src/Libraries/2D/Source/Flat8/FL8OPL.c	8069	5a278d3e11ac9532cc1fd9d93609434d0b969ebbc74935f43edf7600522136bb	free@5
+src/Libraries/2D/Source/Flat8/Fl8F.c	9690	336f60e407173ea835230eed81fc89fe37b72ddc01b2f2add418b2104d7163a0	#if InvDiv@55,81,205 free@5
+src/Libraries/2D/Source/Flat8/fl8bl.c	1812	7bb90d882ca14e85ece9e3da0ef613b866ff040f894a1e0f1ca0c1fd811b1f45	free@5
+src/Libraries/2D/Source/Flat8/fl8bldbl.c	8857	7f0200b5f80d9c8e284e00ff0ea3988192b3ce8a39306d362066229bda9f0d4e	#ifdef FULL_FILL@69 asm@30,64 free@5
+src/Libraries/2D/Source/Flat8/fl8chfl8.c	1929	9ddf81c51584eae9358dee97f26c177e5ffd2a5af6cceb7d9e4befc44824eb8d	free@5
+src/Libraries/2D/Source/Flat8/fl8clear.c	3218	53602c82f5b900153688b97ee1ee14815e11d349a880d310332ad8166c414a7c	free@5
+src/Libraries/2D/Source/Flat8/fl8clin.c	3203	f2638e7d29a86636aea49845d2f49a0d66e89e8dc192ded26a8d99a37f4370ed	free@5
+src/Libraries/2D/Source/Flat8/fl8clin.h	8582	a9af76f56333a42a1b616d613b3e3a38756e9a336c24595891701dd9c4bfbdaf	free@5 open@51
+src/Libraries/2D/Source/Flat8/fl8cnv.c	9146	0d90a2a631535af2a2ee67a72489a549e3ea1a2855e0b902a57220675b72125c	free@5
+src/Libraries/2D/Source/Flat8/fl8cop.c	8712	e846fdd6a21d26175dfa4e87e15260feeca243530f9150cb7c39599c692b21f1	#if InvDiv@76,201 free@5
+src/Libraries/2D/Source/Flat8/fl8cply.c	3450	7d764021c8b18290a3c26ded6ddb7eff6886f5998ca19ecbea1067d192886d05	free@5
+src/Libraries/2D/Source/Flat8/fl8ctp.c	9157	4695174579f3390fe55a95bf6f39c07a4968b4e6a858b13146a298f89b36109c	#if InvDiv@76,208 free@5
+src/Libraries/2D/Source/Flat8/fl8dbl.c	4794	7fdbb0744c546035cdc0b4b863706af60ce1454527eec26837fd23b54f76aa35	asm@20 free@5
+src/Libraries/2D/Source/Flat8/fl8fl8.c	2338	18bbe47e6c8595d8452ffa9952d1f74efab72b3b8999698203e933669f0ed0a3	free@5
+src/Libraries/2D/Source/Flat8/fl8fl8c.c	2003	2f0312e5b22a65cc7488921f010f48aca6373060c3b428604ee960ea1ef47e45	free@5
+src/Libraries/2D/Source/Flat8/fl8fl8m.c	4525	74caa0e8ddc62a2a56ac78999bcdc7375917e628015da369be45c3e16df110d1	#ifdef NEW_STENCILS@68,120 free@5
+src/Libraries/2D/Source/Flat8/fl8fltr2.c	2432	79bfba9427f3ef5887a8d2f00cfac535e6b0c05d0f2ff1b91d6426166b506388	free@5
+src/Libraries/2D/Source/Flat8/fl8ft.c	59177	46afa9596b6a1baab0de34efcf99735f2c2fea3a4581fb1a99366ef60e3ee347	free@5
+src/Libraries/2D/Source/Flat8/fl8g24.c	2061	bbf892f1072859d34f42aa22c4e089dc392e27a57a221dad09f7fb2742e4838a	free@5
+src/Libraries/2D/Source/Flat8/fl8gfl8.c	1639	30a1f310b231f574d9a680c461cac311ca609257e477644b585b8b023e18379e	free@5
+src/Libraries/2D/Source/Flat8/fl8gpix.c	1752	39278c06151ba7cfae758de22dbd597f06a8a9cf1b712a1991adc7696c1f6681	free@5
+src/Libraries/2D/Source/Flat8/fl8hfl8.c	1845	feb6bfbf268374391027e4ec9bb41285ee2907355e4d98e12094b25182d943a8	free@5
+src/Libraries/2D/Source/Flat8/fl8hlin.c	3171	981a6b0db907779a855179c5611f20758610f357e20793a6d2945b78059e1787	free@5
+src/Libraries/2D/Source/Flat8/fl8lf.c	6854	17a544456b3a6a31c3528be78c8f8dcefcd00054b4486289d0b5539bda2a7124	#if InvDiv@44,72,143 free@5
+src/Libraries/2D/Source/Flat8/fl8lin.c	9620	ad2ebcfde8425c6b36d3c39094420d6bcf478a83953e4fac1fc96881bf45ec78	free@5
+src/Libraries/2D/Source/Flat8/fl8lin.h	4566	14ff3470b45872dc0ece0cfbf485ce48cc54f184f2fb910e2ae66fd42fb98f3b	free@5
+src/Libraries/2D/Source/Flat8/fl8ll.c	11248	512a0fbd5e70435d5ac21fd84cb0ea7d5bd0b429268ba1960c663165a9ed52d3	#if InvDiv@218 free@5
+src/Libraries/2D/Source/Flat8/fl8lnop.c	10281	40be33711be27f1e120f15ac3d4949f851a17d0e1ff2f9abeb3a808a14ce7818	#if InvDiv@139 free@5
+src/Libraries/2D/Source/Flat8/fl8lop.c	11001	8c25f85310a951edc246f4e4ca2b7010ac8f1ab445a95b3e8f1f842112265e2a	#if InvDiv@119,281 free@5
+src/Libraries/2D/Source/Flat8/fl8lp.c	24707	711591f45be2c906bf6b178fcda8a23fc5eaa5b1301e090c7b616f3635572fb4	free@5
+src/Libraries/2D/Source/Flat8/fl8ltp.c	9475	37b53a1bf332df157a72d5207874a150014106ba888f05ee48b5c23930bd5a49	#if InvDiv@79,219 free@5
+src/Libraries/2D/Source/Flat8/fl8lw.c	12359	35fb92f4acce5286f966a249d21502b2b0bde0d46741130c0c276bd9542f4fe1	#if InvDiv@57,91,166,189,338 free@5
+src/Libraries/2D/Source/Flat8/fl8mono.c	3184	41944ace6ff9e67980ace25248fcc2d51eb561587ac8cb97f6db109a843a91ef	free@5
+src/Libraries/2D/Source/Flat8/fl8mscl.c	5180	99fc55a5289e10cf030fd0d908ca0dc6961ccc22999a5f8f653b2032ec71c7cd	free@5
+src/Libraries/2D/Source/Flat8/fl8nl.c	7068	9f1b6c59164e4e7c855bf1a0fe81b547e13659737754ee7bfdbc83fc6c66627c	free@5
+src/Libraries/2D/Source/Flat8/fl8ns.c	4495	3636934ec46c977b6bb518af84a7373e12a99d731777cde9aeb7a7bb5f9a9513	free@5
+src/Libraries/2D/Source/Flat8/fl8ntrp2.c	3079	00515cfba75b91ab353bf738e9ac3760bb311f16534cc7efaf120bce40a786e1	free@5
+src/Libraries/2D/Source/Flat8/fl8p.c	22201	0c74baf12cccf095a46c1271a34aaa184235e7ce581652e60e3bbff05459dae0	free@5
+src/Libraries/2D/Source/Flat8/fl8p.h	2656	b6774b8122a2e8cce66630282f782fa5a18ab3da24ae2676165610e42d427613	#ifndef __FL8P_H@68 free@5
+src/Libraries/2D/Source/Flat8/fl8p24.c	1676	a18428dd3e677a226aa6b373d5e4298651f8a28b1814a4200d6ce93c32f0bbb0	free@5
+src/Libraries/2D/Source/Flat8/fl8pix.c	2357	a529dd23cee427f3c9ac51fa77d8a6cb64f84e2d4635f08924a02add13346f40	free@5
+src/Libraries/2D/Source/Flat8/fl8ply.c	4663	f13032ca7edb1f95103dfde80456f175a50741a01603ea5ac7d181b6b4d46758	free@5
+src/Libraries/2D/Source/Flat8/fl8pnt.c	1734	087e9f7b6e3d5668585eb312e38cc228e5f38aa20b77928669fc3951244abbe2	free@5
+src/Libraries/2D/Source/Flat8/fl8rect.c	1714	a4c225b6844fbdfab5cf12d692da4cca39bfade76c8ddb494fb18797e8fd4323	free@5
+src/Libraries/2D/Source/Flat8/fl8row.c	1026	c27e6d1e2aba3648e57f49f402bacae2472072d926676f9f38d32c26a79c02dd	free@5
+src/Libraries/2D/Source/Flat8/fl8rsd8.c	8559	87225d8e8ec242042edc40a97b400310955af7f652c97e78ffd06e5d65021b3b	free@5
+src/Libraries/2D/Source/Flat8/fl8s.c	6547	13d6713df8203b5e08bca8136ffc4af6538cc2b08a47dc34504240759032ce84	asm@20 free@5
+src/Libraries/2D/Source/Flat8/fl8slin.c	2628	fba6f8365ecf60961516e80760d7f36ee5aeda1a03725d9b984cdef3fd05643c	free@5
+src/Libraries/2D/Source/Flat8/fl8slin.h	6701	61dd54483e2e51d0c0f4881470daa3d4b8dfc5fa62344725bf7930aadbbe98b7	free@5 open@67
+src/Libraries/2D/Source/Flat8/fl8sply.c	4304	d22805baaa5bbcaf9689f24bd4c6d0cd996b74d4f26d98273943e564d0c98cd6	free@5
+src/Libraries/2D/Source/Flat8/fl8sub.c	1285	77847fffc894d7fc07f6090e4ccdf6cd20b561bc17f45996f908e61709da6de5	free@5
+src/Libraries/2D/Source/Flat8/fl8tf.h	6898	0023ca9fde301c912896cef29ba6e2e51d379de98fc3b04de571e33566d1d7f5	free@5
+src/Libraries/2D/Source/Flat8/fl8tl8.c	2106	bdd6c17cdaf4707590ecd187a93aa7281a7775c69b9dd752ec8a1a7cf8bacfb2	free@5
+src/Libraries/2D/Source/Flat8/fl8tmapdv.h	1035	c0433c70d348ec878d6ce306148a0835ebd3264956ca9c7de8e2a659a936158e	#ifdef __cplusplus@20,24 free@5
+src/Libraries/2D/Source/Flat8/fl8tpl.c	8946	d109a1b8ffc143b4198325eae7dfd8895772af2bc115fdcbb19367524db72a12	#if InvDiv@74,201 free@5
+src/Libraries/2D/Source/Flat8/fl8tsmap.c	17484	0b4a79ba5773f4731d594f1274ce0f3285eb8ab96f485418bb991d7fc29f966d	free@5
+src/Libraries/2D/Source/Flat8/fl8vlin.c	3281	5bb3c5716d7a711f7337779bcb08d5dafb51587b915688d9f8060f8dc04aec14	free@5
+src/Libraries/2D/Source/Flat8/fl8w.c	13158	0e4d530e37c200e08e943adebeb18c1403cb3fe2de4ca0159b2de0569fc6f36e	#if InvDiv@59,88,192,208,369 free@5
+src/Libraries/2D/Source/Flat8/fl8wclin.c	3492	c8fc4ed34ef6257999d777a254f25de87b6edaae3437f0619c2213344c83fe3c	free@5
+src/Libraries/2D/Source/Flat8/fl8wclin.h	3162	0bea386dfe2fac06772300ac73de5e7553cbfe3618d5e7732f6ce3a77fbc4238	free@5
+src/Libraries/2D/Source/Flat8/fl8wlin.c	3061	36eccc2c6c91d1a8e790556156979600d91892c42ebe1fabb37592b51b3fd6a6	free@5
+src/Libraries/2D/Source/Flat8/flat8.h	12140	c7d6dac3409e250089a1e3e9e8902591a65a49ecc18e7643b84b6bfe69fd14e8	#ifndef __FLAT8_H@184 free@5
+src/Libraries/2D/Source/GR/grbm.h	1638	dc8874639fa34781297428948eb38712d1fe697e540ee101cf9648c81326fdde	#ifndef __GRBM_H@43 free@5
+src/Libraries/2D/Source/GR/grcbm.h	3263	8ab37fb70d9cdc98e0848a73a07aed1de3a356fb80851a8a3c39e08f1baa34a2	#ifndef __GRCBM_H@49 free@5
+src/Libraries/2D/Source/GR/grclhbm.h	1859	95efda3a9352b25023c481ecf6484cfe8cc29d151c4c0f10f7a2494adbb08b0e	#ifndef __GRCLHBM_H@37 free@5
+src/Libraries/2D/Source/GR/grcply.h	1637	822c04a10665f20a5ba00644e7ca0b4752d7f29f1375f5f2ca74b2227f7143f9	#ifndef __GRCPLY_H@45 free@5
+src/Libraries/2D/Source/GR/grd.c	2288	48aa11cc23c4f4e87cc1b47c975253f185fe3fa3d9f9135272f63a39283d08c1	free@5
+src/Libraries/2D/Source/GR/grd.h	2241	a121637a7bd32e8aff32ec47f7007456de6ce8b0057687c86fd3104b16cdc296	#ifndef __GRD_H@52 free@5
+src/Libraries/2D/Source/GR/grdbm.h	2936	e2253432db847feaf9e40dc9465732a1c19b75a48d167a4be8a767854c514c5a	#ifndef __GRDBM_H@46 free@5
+src/Libraries/2D/Source/GR/grdev.h	3064	30792b0c0898315c6d9e88d2263f0588f980ee2ee7ef349fc160351a1d9810fb	#ifndef __GRDEV_H@47 free@5
+src/Libraries/2D/Source/GR/grgbm.h	2217	abc7e6612a412c52a1dbe09ff4bcf0b92341c0d03db1fea644f84b5c23f5e485	#ifndef __GRGBM_H@38 free@5
+src/Libraries/2D/Source/GR/grhbm.h	1898	923d647580d9266c29189230747a462dcab6fbd4ae0fcb68b8684ccaa1dc0e07	#ifndef __GRHBM_H@41 free@5
+src/Libraries/2D/Source/GR/grilin.c	2284	f6f0e14891963e48638a650801aa6c006d7ab7c31476fd859f97935a4436abc6	free@5
+src/Libraries/2D/Source/GR/grlin.h	2653	3f16c48a06db620bdc8a57f9facc38254e04a5c38ad03a4c09267beb68be9212	#ifndef __GRLIN_H@26 free@5
+src/Libraries/2D/Source/GR/grmalloc.c	1597	7e33d524dd46a97f9c227d9b483403557ae71c95a8a5abd219a58a19123a2e6d	free@5,34,40,48 malloc@33,39,42
+src/Libraries/2D/Source/GR/grmalloc.h	1166	8bec9e2d1a2440a933ef314413ec9784af9be2b8fc15060f4f7c3e7b8ed0ee55	#ifndef __GRMALLOC_H@30 free@5
+src/Libraries/2D/Source/GR/grnull.c	1198	8a820159829ea877d3d133954ca76d1b626a6107bada7bd53d63245f94ee8306	free@5
+src/Libraries/2D/Source/GR/grnull.h	1142	4e44aa63ed474b3426965a4d82d4f1a066478fa9aae12da4dbdc082d62eb3223	#ifndef __GRNULL_H@35 free@5
+src/Libraries/2D/Source/GR/grp24.h	1647	9e0523cd549fa98a99969b0265dafed0b286dcb0ea908dda750fefee9e02c5d5	#ifndef __GRP24_H@40 free@5
+src/Libraries/2D/Source/GR/grpix.h	2478	cb8f4c898094b4b913e9934d4144c77abe25717b178efb9722972e36b550a9b6	#ifndef __GRPIX_H@52 free@5
+src/Libraries/2D/Source/GR/grply.h	1599	1e22157c6ae2e36642d307ec5921441e885435470107a8a86c1b48cf3377bbe7	#ifndef __GRPLY_H@38 free@5
+src/Libraries/2D/Source/GR/grrect.h	2615	c57ade7a79cf5bc8a8f0fac9da10fdd43e87198bf73a75c579fe59e641dec520	#ifndef __GRRECT_H@43 free@5
+src/Libraries/2D/Source/GR/grrend.h	7306	a1d46e58e2ba8c63186ddf479ffcd5f59872768270194222152d4cb14b56824a	#ifndef __GRREND_H@78 free@5
+src/Libraries/2D/Source/GR/grs.h	7995	4e11fdaddff789919ff52c99dc5cee8fbfa9627754e688867017a0e8fabb8f5d	#ifndef __GRS_H@104 free@5
+src/Libraries/2D/Source/GR/grstate.h	1285	483e6664927b1be8418ad18cae5c2474fa8c475accd0f93837b471d982f294b8	#ifndef GRSTATE_H@39 free@5
+src/Libraries/2D/Source/GR/gruilin.c	1428	71c6fbf07a77e58023415ccb3c288ce1c18366409b551e619c183c37f6d05efb	free@5
+src/Libraries/2D/Source/Gen/genbox.c	1795	551b2a18403dbc3c75a6086a0249562ace3fd61f0ed00125894bea112884f30a	free@5
+src/Libraries/2D/Source/Gen/genchfl8.c	3252	f8791512b4b2ff4f7540d7866293e5bd2e7d538fdcce56fa107c356a6c50b356	free@5
+src/Libraries/2D/Source/Gen/gencirc.c	1744	248966ebbe0bf837d0b7e3ff2af953b56b39ca2acf02a4178a6d82c333b30645	free@5
+src/Libraries/2D/Source/Gen/genclin.c	2794	b20e1f3a0f30053c508927648c845685c60e98d6a065efc727987e266784c37d	free@5
+src/Libraries/2D/Source/Gen/gencnv.c	10146	29d78e7a64b93a5f81f48d49a443139d717cffb307b3ee4ccec1078ff984a1d1	free@5
+src/Libraries/2D/Source/Gen/gencwlin.c	1636	8d4b410e3fe260d1b6a401aafd5a937894229d3cbcdaa01c1568efb872f83793	free@5
+src/Libraries/2D/Source/Gen/gendisk.c	2384	fe7c93dc603126b61864f968b0d9207fdd868d7189ee9ba3174c52ade7b8d04c	free@5
+src/Libraries/2D/Source/Gen/genel.c	4300	4da9fa8dc330f71ecfb9eb1b6d7f848e2e3369ee895b94060f1f8bed8f53233d	free@5
+src/Libraries/2D/Source/Gen/genel.h	1000	594c2a82fe2293c90f594cf5f30668e2c9257bb7eb6f967e8bf89a66538f153c	free@5
+src/Libraries/2D/Source/Gen/general.c	5287	5eea9f1e6546bde5bc4b3c035a1dc5c1f0709c152ed114a65bfc181f5a7da5a7	#ifdef INCLUDE_GEN_FUNC_TABLES@114 free@5
+src/Libraries/2D/Source/Gen/general.h	19652	4f457b98d74c699bfa59969e88fd9f851391f47cb892d9bdf10c949b973433ed	#ifndef __GENERAL_H@190 free@5
+src/Libraries/2D/Source/Gen/genf24.c	2466	ed7b5caa2091d2edb254537b803777071b6498111e590ce7511d8baaae4e8e9c	#if 0@45 free@5
+src/Libraries/2D/Source/Gen/genfl8.c	4228	5df2f6aae0b368ac1cc9a3579dea824cce70f32a0a36202011685237e431901d	free@5
+src/Libraries/2D/Source/Gen/genfl8c.c	2955	d358126d15149c6b3dcc65582489bfc24656948945e2a2d4dddcb27e3767d6cf	free@5
+src/Libraries/2D/Source/Gen/gengfl8.c	3769	21046fdded20f5e1d256f6d909c2dd12b7147ee7e6910f55fe15be451d18ddee	free@5
+src/Libraries/2D/Source/Gen/genhfl8.c	3094	3f3eee249e3d30bb64db3920eba3669b935d8809de36c24d34d33b3226ae5878	free@5
+src/Libraries/2D/Source/Gen/genhlin.c	2524	24b464d2f3f96ee5f755067c345d08cca7387cb633ead97292e825b38a8ceb5d	free@5
+src/Libraries/2D/Source/Gen/genlin.c	3055	20995c7241708f26f1fd2b29ff159f0aee34cdad2ed275f45f571d2712c18f83	free@5
+src/Libraries/2D/Source/Gen/genmono.c	4200	465530f5be77abbcd4db4574bbd9374818351a8a92923e63df4567a27585a2d7	free@5
+src/Libraries/2D/Source/Gen/genov.c	4069	0fc139a6f65ffc7fc3deede102dc45b0249fc9f043b2f3e0b58d60f7326f12f6	free@5
+src/Libraries/2D/Source/Gen/genov.h	996	bf1f692631d4c877373a920cb1208fb9d29539694cf16ea377b008c77e23caab	free@5
+src/Libraries/2D/Source/Gen/genpix.c	1691	f11d7282ecc05c3610ecfc1154a16225eb76ec85df053c395177118581fab879	free@5
+src/Libraries/2D/Source/Gen/genrect.c	2278	446adba81034f870673056a3588faa6f1b0dde3fc5f45bf7623a61c277d39534	free@5
+src/Libraries/2D/Source/Gen/genrsd8.c	10005	49b5018c2e80be9fcf92573ec795e81a14ac65db59c93f266d2b2875d9369439	free@5
+src/Libraries/2D/Source/Gen/genrsdbm.c	3293	88439330a7d8e77eb1f7680b45c7a585f0cc298a12321dc3bccd27e3b5f83eb5	free@5
+src/Libraries/2D/Source/Gen/genrsdtm.c	2164	65e3abbd14108ae205e0a92c3e9cd47e635726949863d2ac1ae785b5eb807185	free@5
+src/Libraries/2D/Source/Gen/genslin.c	2823	e86527978e15dac0a9c3aea3d0fb943b0cba314587d6700a07770654324736a9	free@5
+src/Libraries/2D/Source/Gen/gente.c	7715	d4e70a7eee229354760ed303387be61cf87738745291deafe5f419dabbd084ab	free@5
+src/Libraries/2D/Source/Gen/gente.h	1959	c69cc266ae6e145b585308de431f12b75b497411876ed4515d3ef7acf508cdd6	free@5
+src/Libraries/2D/Source/Gen/gentf.h	4181	9e262718fc9e22b3024fe15449f727461f7bf567404a5342736ce775da8c0a82	free@5
+src/Libraries/2D/Source/Gen/gentl8.c	3305	25541fa02f50a6fab736bf3a13e11bab408a0451f14af4c1db605c4211293227	free@5
+src/Libraries/2D/Source/Gen/gentm.c	9140	07ae5dcb1ac9d266123af6f35355d24fd0909cf546f446c2c9de53f1d7328636	free@5
+src/Libraries/2D/Source/Gen/genuclin.c	7100	375945bb3ef94ef7a72a6cdb023fd25b45120e180c9e48593efe547890a7ea03	free@5
+src/Libraries/2D/Source/Gen/genuhlin.c	1195	20dbcfaa5e36df1213d63126c3af68bffca9d1fb0ca4b14ec3b9b03f1df1a6af	free@5
+src/Libraries/2D/Source/Gen/genulin.c	5137	bf88d53aa84b0c1bcb859cf607f00cd5beb3edc8695c4d70d97f5d2deb3ed2e6	free@5 open@52
+src/Libraries/2D/Source/Gen/genuslin.c	5817	922c43ec81c341a820b5efa537e4ae6b40066901fee26210024d49e7e78e8946	free@5
+src/Libraries/2D/Source/Gen/genuvlin.c	1189	9ed901ed26756b153a9143bcbcf9618bb2c4ed65c6ff27f5b8c3ac6f5fbcb14d	free@5
+src/Libraries/2D/Source/Gen/genvcply.c	6344	d2963d8f3f2dc6df1db85fab7abc9738f86513a54adf4b8db9e3b2fec2c7ac2d	free@5
+src/Libraries/2D/Source/Gen/genvlin.c	2565	eeda0df1df61661bd06a9d4b7af041e89af28438d8bd738299e35fb482d09a8c	free@5
+src/Libraries/2D/Source/Gen/genvpoly.c	4053	118d06b1fb20dfe0b7b2ed1c749647dde78a3142b77a59786a1e4fc971b39a3d	free@5
+src/Libraries/2D/Source/Gen/genvrect.c	3255	d4c3352fcc7f4f8ffb7b51f77d6ed04ffa86c9a47c30f787e68675ad54c6abb8	free@5
+src/Libraries/2D/Source/Gen/genwclin.c	3948	d3b5f09ac15ab2f82aa16085045ad16bd31517f0f009eb1bbe33ca5da15532d9	free@5
+src/Libraries/2D/Source/Gen/genwlin.c	2855	2207bd9c50b0d13a451faa2962fa480cc3d89f5f2f6a6d8cb2fbd793804f040a	free@5
+src/Libraries/2D/Source/MacDev.c	4372	7eafb8bf7f88a2e4f0336858beea5bcd65a3ed8bc39d184e64f791e5e5fa0d7b	free@5
+src/Libraries/2D/Source/MacDev.h	1214	1483f701f40d83b3b41358e76aa3ce6b2337aed4c1a113324deb2c7a702206e5	#ifndef __MACDEV_H@31 free@5
+src/Libraries/2D/Source/RSD/RSDUnpack.c	4518	8dfc01a22fa82669c640e96b84bddf3b507eabfa18f39f0a47dba8bd265981da	free@5
+src/Libraries/2D/Source/RSD/rsd.h	4926	76c9fc29464a620af9d8aed9c7f8ad508b24b741e3cbe49cef97a105abaf5244	free@5
+src/Libraries/2D/Source/RSD/rsdcvt.c	4853	8376ae29ce06454a9d0686a96f96b1411b575c6161b12fdffef302aba352263d	free@5
+src/Libraries/2D/Source/RSD/rsdunpck.h	1726	2b23ec00d187d502690dc034dde00bb5664edad18ea77932a38f4d3875e7585d	#ifndef __RSDUNPCK_H@39 free@5
+src/Libraries/2D/Source/StateStk.c	2042	b5dca255f6050e112955d2a54e043ebfbb91cc2541effbe6560f46c36fc1e4b1	asm@20,29 free@5
+src/Libraries/2D/Source/bit.c	1190	f271406e08297240826b3d05cfbbe314fa0ba955b61d9200085c4a8d6898810b	free@5
+src/Libraries/2D/Source/bit.h	1028	423ee341f0326b4b7308180f54c1bb2495238f78492cf54a1dc3a5f97359b98b	#ifndef __BIT_H@33 free@5
+src/Libraries/2D/Source/bitmap.c	5254	3ed0e500c4d61d06a792a42aeb0ae76a9fe8ed3dbb6181c1a78be3d138f436c4	free@5,162 malloc@169
+src/Libraries/2D/Source/bitmap.h	3463	ae734f689041f5694c4d5b16f9c0b54dca84424a6db95e7a4a96229a7f99d7b5	#ifndef __BITMAP_H@81 free@5
+src/Libraries/2D/Source/blend.c	3500	ae7e2f27b1ba93e5d99283ac8174c23be81e7e07bb4803b4bc33ede3d28e9eb8	free@5,81 malloc@97
+src/Libraries/2D/Source/blend.h	968	8e693acc2bd0ca7de7ee511c59989b8324536b11c251ba47d6a44758108556a3	#ifndef __BLEND_H@31 free@5
+src/Libraries/2D/Source/blncon.h	1146	379f5309aa9cc55676a417a8925714a8cc5888e2ad9b8f5995f66bc0f8ed5ad7	#ifndef __BLNCON_H@35 free@5
+src/Libraries/2D/Source/blndat.h	1157	60057f4d865000282b538807c8bf2ff2d44e8be2ab6795003765c1443315e3ed	#ifndef __BLNDAT_H@35 free@5
+src/Libraries/2D/Source/blnfcn.h	1277	96017204f48d35d523af23d0a865682f6b0881c91d6a9461fb271fd00c23df81	#ifndef __BLNFCN_H@35 free@5,40
+src/Libraries/2D/Source/buffer.h	1199	1232785af6f697273619ff95b1747173f9ba47b263f45f3deae4b4ba243ba735	#ifdef GR_TEMP_USE_MEMSTACK@31 free@5
+src/Libraries/2D/Source/canvas.c	4391	68df60e1ad40d1acd38a906b5704698ff2fc4f67995f28ca71b362710e910475	#ifdef GR_DOUBLE_CANVAS@101 free@5,156,157,173 malloc@139,144,165
+src/Libraries/2D/Source/canvas.h	1824	ae7ab5b980278631a9ad095c7ae46d5b66452b102d8823ce0466ded5c4f97c7e	#ifndef __CANVAS_H@38 free@5
+src/Libraries/2D/Source/chain.h	2881	b4a1f9af77dabddec0aaa1a99a935ac3bf006f3d84d4968e651969c71925001d	#ifndef __CHAIN@61 free@5
+src/Libraries/2D/Source/close.c	1866	4059a2d3556395672b97475f6cf4d4ee9fc55241e061c2aa0437f2b70841b1da	free@5
+src/Libraries/2D/Source/close.h	1061	7cf15ee8bc4d3813643e13d2a3fac90d7aba744f4f4279d8f210c270b3da9f6b	#ifndef __CLOSE_H@35 free@5
+src/Libraries/2D/Source/cnvdat.h	1394	30ec59847550b943fc798083bc9301e4640c338811f775365636976fb4d93900	#ifndef __CNVDAT_H@35 free@5
+src/Libraries/2D/Source/cnvdrv.h	1445	aab56d7399049befa2f66292a40784349449f036ced585af52d63b651907c004	#ifndef __CNVDRV_H@41 free@5
+src/Libraries/2D/Source/cnvtab.c	1432	bdd0215da369307c370b4b11a4cf97b72a1e3fbe97e3d94a52d45cdb104b1019	free@5
+src/Libraries/2D/Source/cnvtab.h	1087	d9bd8b626b6e6219cfdf41e808bae7791593c8848fb8896969bde1a04654a331	#ifndef __CNVTAB_H@35 free@5
+src/Libraries/2D/Source/context.c	1543	23d50d5213eea5938dd102e34f3a9827a0f1453e508e129ec1c53ff2766ac01f	free@5
+src/Libraries/2D/Source/context.h	1053	eed30bb059f8fd7ce08124d682c157640e7dd850807a86712cb294d53be35b68	#ifndef __CONTEXT_H@35 free@5
+src/Libraries/2D/Source/ctxmac.h	6309	e239eaf7877cadf5d9fb3e8ca8dde795fa655e84c57589b0f4edd94376096b96	#ifndef __CTXMAC_H@30 free@5
+src/Libraries/2D/Source/detect.c	4868	f8f1e5198ce148f58c64a86b7a283cfef0c2c5beff876c86ea32f31aa4754e8c	#if 0@63 free@5
+src/Libraries/2D/Source/detect.h	1088	beb27b0cf334f06c328dec244ef1897dd22c269b51ff0dad844301224d4d7c0f	#ifndef __DETECT_H@35 free@5
+src/Libraries/2D/Source/devtab.c	1208	cf21d0e12806f9b04f12de9844694ef3a6149feccadb2560305a619fb25455b5	asm@19,28 free@5
+src/Libraries/2D/Source/devtab.h	1257	1018c5a0f370544f6f3226c33faac7cb2570bdfe647d6815b132104be75f9356	#ifndef __DEVTAB_H@38 free@5
+src/Libraries/2D/Source/fcntab.c	1522	b29cce2475e087bfbb06d976024503c982c3c047f91226a1c7fe52ac6162d3ac	free@5
+src/Libraries/2D/Source/fcntab.h	1062	a58a9968ac90bd57894022b048ddc8e783821f50ecd8891c2203bc98768de2e8	#ifndef __FCNTAB_H@30 free@5
+src/Libraries/2D/Source/fill.h	1723	8020a0f62a4b15cd276117d5560057d3295267b867baf695bc6672fe163903b0	#ifndef __FILL_H@55 free@5
+src/Libraries/2D/Source/icanvas.h	12534	60715231e18657b3fb7b707f58665c9441534846621352175a46e753c835670b	#ifndef __ICANVAS_H@116 free@5
+src/Libraries/2D/Source/idevice.h	1388	b447358dfb7e052ca0e4f07e7783f0500c492337608c63b7d02436daae962d5f	#ifndef __IDEVICE_H@35 free@5
+src/Libraries/2D/Source/ifcn.h	2651	b943bc5640fc464986f87839b12fd669f48c8a51c1a07db6872ef9fa144bc4cf	#ifndef __IFCN_H@36 free@5
+src/Libraries/2D/Source/init.c	1668	997f785e7d059db1a37facb51b1d604ee7886a9699367d36487ae600182bc48e	free@5
+src/Libraries/2D/Source/init_2D.h	1376	7115a48ccca4a237be905d3dafbe57c639e2ac83a47ae5128e74c2663e08e759	#ifndef __INIT_H@40 free@5
+src/Libraries/2D/Source/initint.h	1155	055a27830de5799bab26a7195bf4f5b110216bd07d83db2fbe259a92e7b16632	#ifndef __INITINT_H@38 free@5
+src/Libraries/2D/Source/line.h	1026	491ba684b5ba82f6ff57c47da5f27af6f3bf3d12a4b44314bdae1e5e561439a1	#ifndef __LINE_H@26 free@5
+src/Libraries/2D/Source/linfcn.h	4728	c6bf02107abeee9b9470adfc0a978d1d6ee3f1eb6ea369fa8d8b077c777e3570	#ifndef __LINFCN_H@27 free@6
+src/Libraries/2D/Source/lintab.c	9179	cf8922aaec6e9b67aaa3037c150979f6086e0e43c5ac879ed4f4119d84b881cf	#ifdef GR_DOUBLE_CANVAS@342 free@6
+src/Libraries/2D/Source/lintab.h	1536	6ec77bd146ec56f33728b90825fddb2a9cd6787f64d8a8b3bb729661101e7770	#ifndef __LINTAB_H@27 free@6
+src/Libraries/2D/Source/lintyp.h	2198	6fce69a131ee7ba23ea2e65c307e5b527f097f3c45e5a038307ee55d076421bc	#ifndef __LINTYP_H@26 free@5
+src/Libraries/2D/Source/mode.c	2213	8d1775b3bcc402374601ba19e317130bbd589631f5322d989d54e0f0c195594f	free@5
+src/Libraries/2D/Source/mode.h	2017	91c9e234fe71d862e87d5550ee6506f8dc4469a94f07e7ef560dbed5d2118164	#ifndef __MODE_H@40 free@5
+src/Libraries/2D/Source/pal.c	2649	c7fce5fc32e848890fb32ca5939084157a4e1d3f4420641b2d457ef422765d9d	free@5
+src/Libraries/2D/Source/pal.h	1426	ea8f4c2de6d65bc41b3e17f71a178306bb48d910845b7d7d717e6c9686b23245	#ifndef __PAL_H@42 free@5
+src/Libraries/2D/Source/permap.c	5091	14fbbf1eed338f64435f961a01e9e18c34b748232790d61dbbcbd81ca486e656	free@5
+src/Libraries/2D/Source/persetup.c	8174	cc21d1102b0e576a70dcd1fe15f6f9c81d530c4b3e960c5c02148ed7e1e2ea53	free@5
+src/Libraries/2D/Source/pertol.c	2977	b267e19a6f35012de39f49f9cbbc46acf6bb18f12c0cb8fb533a2687bb1a7a52	free@5
+src/Libraries/2D/Source/pertol.h	1524	a32a499fe3d3b2d98945dbc301cdd51c46b3b72c8bde1f537ab65e54b810d908	#ifndef __PERTOL_H@33 free@5
+src/Libraries/2D/Source/pertyp.h	2720	c6b9cd57cb40aae01809879e600894d5633a97c79ec7589a9669af159f5fc48e	#ifndef __PERTYP_H@43 free@5
+src/Libraries/2D/Source/pixfill.h	946	84b06116ae4627548120a64d7d92caa08e174bd3a520070cacba3287da4698ca	#ifndef __PIXFILL_H@26 free@5
+src/Libraries/2D/Source/pixtab.h	1430	d1ef695bd67efee1bef0c28c42b19ed8979b9c5d57d316602a964d8cc1af5458	#ifndef __PIXFILL_H@26 free@5
+src/Libraries/2D/Source/plytyp.h	1357	ff8a7142869593cfd1c3484dbf552847b5519dff22fb61b6ba6f0e1616a66041	#ifndef __PLYTYP@37 free@5
+src/Libraries/2D/Source/poly.h	1523	c7704d6fada01261e614921d08cebe877ad86c2cddb1325d1ce8ee9f04244d71	#ifndef __PLYCON@46 free@5
+src/Libraries/2D/Source/polyint.h	12883	5937a7d268b645a83e20a1be14add090e77aadc6100fae77c0432dbb23b7ab36	#ifndef __POLYINT_H@29 free@5
+src/Libraries/2D/Source/rgb.c	10191	d19dc4791a0fd542d7677c29c3b54f903e0d22ef72ba4b43e68f92203f361058	free@5,88,122,123 malloc@79,105,118
+src/Libraries/2D/Source/rgb.h	2434	3a4e4f86309a558b502b23b156221615629bcbb1bb401b5830efd3061bebf389	#ifndef __RGB_H@45 free@5
+src/Libraries/2D/Source/scrdat.h	1345	84965bec899f860d7532121df45bfc0a15efecf7191462e8d86b2be26169dece	#ifndef __SCRDAT_H@38 free@5
+src/Libraries/2D/Source/screen.c	3010	2e0728d55bac87fbdf1c974b9dd06fdefdc63c9bcb4d90389e8652e8ba43ef2a	free@5,67,92,96,98,99,100 malloc@63
+src/Libraries/2D/Source/screen.h	1264	762f89278c44bae7ae29f0f0655f57bc76e293f0c35a0cca6ba480795fb8c395	#ifndef __SCREEN_H@37 free@5
+src/Libraries/2D/Source/scrmac.h	1284	f34cb95c0e4c52951a6ffefff46e444a544f6e85e04c9683a4a37c7c40fc8444	#ifndef __SCRMAC_H@35 free@5
+src/Libraries/2D/Source/sscrn.c	1268	f41a642b870fb2f0544d72da9b573cd537ec21f3092cf110557c2b03f9a220cc	free@5
+src/Libraries/2D/Source/state.h	1684	31f5e3a86a16ad22ba0952756a496258e6553de6c83c4470ac213249d757b272	#ifndef STATE_H@43 free@5
+src/Libraries/2D/Source/status_2D.h	1064	6356fc9d9eb2d380f4c7530436c7bf145e4ed071083feffb8ccda80c46ad5620	free@5
+src/Libraries/2D/Source/string/chr.h	1160	436fbe18dd4684b1bdc025b059620ca4443d3bc0e3e56ba41c63b440422ddd7d	#ifndef CHAR_SOFTCR@37 #ifndef CHAR_SOFTSP@40 free@6
+src/Libraries/2D/Source/string/chrsiz.c	2466	81abdc309a17603f229bb00f91280e31f142d2722870c42ee84c1e1a3a94f773	free@6
+src/Libraries/2D/Source/string/genchr.c	2642	05e5aa76f39cc881b3f7a4ab81a50418166be65c4b9a1ca0a73bccb00b6ea73f	free@6
+src/Libraries/2D/Source/string/genstr.c	5866	c2a88821f0e4606b4711811a1afb1b0358c957d3514c2366cb511ef5583e7966	free@6
+src/Libraries/2D/Source/string/genuchr.c	2603	abe6e25e86c0f389cd0a45d3aa5275b820d6f383bcdb33bf9ca802d0f30be4c7	free@6
+src/Libraries/2D/Source/string/genustr.c	3069	2a6db47cfe7dc3f2824c951c54609a5c47ac1dbf441a231ab7f14af1a5948cf6	free@6
+src/Libraries/2D/Source/string/str.h	2003	2b6f513b0200b855a28bda01842fb0d90dfa0ff938d65e31f655e19e86073527	free@6
+src/Libraries/2D/Source/string/strnsiz.c	2597	da4871d5354bac7193bd870ead81e4d019d85538a06e2900bdb6d5ee3058c7e4	free@5
+src/Libraries/2D/Source/string/strscl.c	3385	5cb8df01449a3bf99bed97e9192864525b22cb1dbd9605440918bb95770d6e50	free@6
+src/Libraries/2D/Source/string/strsiz.c	2966	9ccc3e003274972c9fd7cd86326cf74bde0a29670512b44169d6a88a9632100e	free@6
+src/Libraries/2D/Source/string/struscl.c	3185	6f8e4423c8786f10ca6282cf6daa2bcf95f15bdef7dabdd80c27cbf00b98afa2	free@6
+src/Libraries/2D/Source/string/strwrap.c	5036	deca0e9e93070947f849350c3658b939ffad2f2b3fe726361e0aaf54533cdeb4	free@6
+src/Libraries/2D/Source/svgainit.c	1168	0cd100f2f65ba82f2ee9bb1cf70ff67258c966734e4b36f21e29647f9dd00868	free@5
+src/Libraries/2D/Source/tabdat.h	1266	037e11a92f02b29c246f8175c07ba8e2adfb415e90732f6c7a447ce86843de8f	#ifndef __TABDAT_H@38 free@5
+src/Libraries/2D/Source/tabdrv.h	1583	9196481c41239b2b7d6a17a259d69ed60329cb0922d1e333322b574018424931	#ifndef __TABDRV_H@38 free@5
+src/Libraries/2D/Source/tempbm.c	1165	a8f13f29bde9444df43e15ac31c50557519352a6ff3d673864e1d57999d28d3e	free@5
+src/Libraries/2D/Source/temptm.c	13387	1b06d6a2dac4315cf10153667ecde6b602bedabb57f5156de5831ef4508c79f6	free@5
+src/Libraries/2D/Source/tlucdat.c	1223	98e2ea51e37914ff8c90350c30f075cfc7fce0ce7a4a0c09d1ba79c852454040	free@5
+src/Libraries/2D/Source/tlucdat.h	1273	a7a789ccdfe8506cb7cf8eab3aa16114b5aad4963da75b5f731bc382b83b2896	#ifndef __SPNDAT@42 free@5
+src/Libraries/2D/Source/tluctab.c	6462	bda2746b0c5378c64530f4493a12a2a16e103e3c1f2a29504f87c268d8336d85	free@5
+src/Libraries/2D/Source/tluctab.h	3162	25063ece3b81fc3a869e15fedc233fbe5f526fdf7601430a9eb5e4468d85420d	#ifndef _TLUCTAB@49 free@5,66 malloc@65
+src/Libraries/2D/Source/tmapfcn.h	1489	6c43a7c956dac9ac8b52573b00685905744b65f01721c13501225785191356aa	#ifndef __TMAPFCN_H@31 free@5
+src/Libraries/2D/Source/tmapint.h	4202	de9648e9ef5eafbfc890b42090a03fadcd06366fcc43442b62cc1ca0bb93d856	#ifndef __TMAPINT_H@65 free@5
+src/Libraries/2D/Source/tmaps.h	1364	b9dd12c6d3fa5f6ebb0fc2830373844d6d0b1392820e01b5f1e4c4580d146a41	#ifndef __TMAPS_H@42 free@5
+src/Libraries/2D/Source/tmaptab.h	1177	a87042b59cef9980d323a9b9583fcfc8ddd19f59df5b036f448ef6841070d23c	#ifndef __TMAPTAB_H@32 free@5
+src/Libraries/2D/Source/valloc.c	1887	833425132b95b5a7872b71a49089b9ab0e03cdacb7cd03c4f612d09ac8d0dd39	#if 0@50 free@5
+src/Libraries/2D/Source/valloc.h	1240	843e577a056031baddd1408e3c4a7d4667c398db229ac832d9c87e2b09c510f6	#ifndef __VALLOC_H@37 free@5
+src/Libraries/2D/Source/vesa.h	1470	2e0dd25687e63238e8b1fc8fe5a87b926022141d9c6b0191031e8add596ed948	#ifndef __VESA_H@38 free@5
+src/Libraries/2D/Source/vtab.c	1359	d687f5a4d43213ef70124daee110dfa3de1994d514ce5dc9d5fd0ac7b7858ec4	free@5
+src/Libraries/2D/Source/vtab.h	1138	e6f4bfc625e402133db9283cc9800c3683940c22f6584d1c78678902d3be4cac	#ifndef __VTAB_H@38 free@5
+src/Libraries/2D/Source/wire.h	1463	4e10f3033d5d64527f48452263eaa05d6ba4693b4d0f8836abfe1c6c3e8689da	#ifndef __WIRE_H@40 free@5
+src/Libraries/3D/Source/3d.h	42301	c86354afcb463e6f98087bee976f0eaaeaa018c3820126e70d4a1179eee42e36	#if 0               // #ifdef __cplusplus@308 #if 0 // #ifdef __cplusplus@292 #if 0 // MLA #ifdef __cplusplus@257 #ifndef __3D_H@148 asm@967 free@5,301,438,510,511
+src/Libraries/3D/Source/3dinterp.h	2127	816714f5efaf61842bcedc69ae938f36c2d34f29dfa2e69f25416d245870b56e	free@5
+src/Libraries/3D/Source/Bitmap.c	13141	975ac392ae1a1d53237183f4702e95f28b9a9163f722bb7aa0aeee226186236b	#ifdef stereo_on@188 asm@20,27 free@5 opengl_bitmap@398,399,411,412
+src/Libraries/3D/Source/GlobalV.c	7012	6a5bcdf6c03977d3ffabb872c38fb2cf4c5874c19cc98f5e3be7e0b369f37b45	asm@20,27 free@5,52
+src/Libraries/3D/Source/GlobalV.h	6291	2808be7dd9f53919ec5ec91119904e93912575ddd8b0988f7af20cfb25314ea5	asm@27 free@5,52
+src/Libraries/3D/Source/alloc.c	8641	6e4d29428cf3fc0a9c468aef56f15eb3d5bfe41b227c4817d8563090d07cab84	#ifdef stereo_on@51,214,234 #ifdef stereo_on // ; if stereo mode multiply by 2 at last moment@137 free@5,195,209,232,269,270,276,277 malloc@142
+src/Libraries/3D/Source/clip.c	16912	82f0b87d6e547628497e90efa8b163637b92f0c6d287fa2d33a28fdcc4b64210	free@5
+src/Libraries/3D/Source/detail.c	1179	ca2db85f4f9ca2067fd58bddbf23c2337cc6111d5d67d5de8716082c934da2b0	free@5
+src/Libraries/3D/Source/fauxrend.h	3347	54f8e57b6266042a32caf4f2e7068e3cb30828f28c7ca4e0fa6c388ca79ecf95	#ifdef __FAUXREND_SRC@65 #ifndef __FAUXREND_H@19 free@5,99
+src/Libraries/3D/Source/fov.c	3174	9895d7ffb2fc71a67b3ab617832f5a0faa4b28e2078ed710f703fb0f7f70a4a7	asm@20,27 free@5
+src/Libraries/3D/Source/instance.c	12243	1eed4f1148765db800fc8b0ea35513a357e22a47971ab1d0a3270cd526d1d325	asm@20,27 free@5
+src/Libraries/3D/Source/interp.c	20197	5035e6a0d9c6d529231325e07ec824b10d41768d358c0db04cfdc55f26747ef5	asm@20,27 free@5,218,253
+src/Libraries/3D/Source/light.c	14820	33a67c7a833986c3b8daa8e1a1c7f0011985d39d5e59be9a38e8c497474b2987	asm@20 free@5
+src/Libraries/3D/Source/matrix.c	16085	03a7a5c61b0c76ed04fab8f98b0d49e301eaad87fb178a8708106b1d40cb0873	#ifdef stereo_on@307 asm@27 free@5
+src/Libraries/3D/Source/points.c	21548	0009835d85ac72a4ba309b2af7d97c679e7ee8bbb1cc6bd2cfe85e72af6ca51a	#ifdef stereo_on@102,204 asm@20 free@5
+src/Libraries/3D/Source/polygon.c	14842	e53c3cb00bcc51e4da0f7ada11866d34343447f0419bc986a8b4a9b749521f8d	#ifdef stereo_on@129,162,217 asm@20 free@5 opengl_draw_poly@204,205
+src/Libraries/3D/Source/slew.c	2084	2276245b46e39feeebfd3858724ad2b347d23d937c5212ef4676f3c29c45fb67	asm@20,27 free@5
+src/Libraries/3D/Source/tmap.c	21688	ec047643dac716a83b3f89331856fecb5e5c7acd71738795b1e4ee1a758b92c1	#ifdef stereo_on@382 asm@19,26 free@5
+src/Libraries/3D/Source/vector.c	4706	8698b617cdcc9a8cd357ee5398b0897c83f0596d1f8396cd2ece3a641a04c9ba	asm@20,27 free@5
+src/Libraries/AFILE/Source/afile.c	18376	d5f8536ec5a9fba88bd9b8383453a1efa9323933add40a6179c287746db0af2c	fopen@456 free@5,370,372,374 malloc@152,213,278,532 open@106,163,427,458
+src/Libraries/AFILE/Source/afile.h	4796	c883748cd88cd3ade19367b0be1e7f165afd6b0262f66ccb265322fe619c0650	#ifndef STDIO_H@35 #ifndef __2D_H@38 #ifndef __AFILE_H@32 #ifndef __FIX_H@44 free@5
+src/Libraries/AFILE/Source/amov.c	16231	272ae5dd46388347ff3b7229702dda01f576c0447a8bd7f63393e96b9b6930a4	calloc@420,422 fopen@431,534 fread@543,547 free@5,136,226,242,254,258,367,398,399,401,402,553,555 fwrite@469,472,538,539,544,548 malloc@130,157,215,243,249,255,350 open@433 unlink@557
+src/Libraries/AFILE/Source/circbuff.h	1710	2ae6bc54505e1696fa649e9e168c2e10a48950039707678385f9ea4834b59285	#ifndef __CIRCBUFF_H@33 #ifndef __TYPES_H@36 free@5
+src/Libraries/AFILE/Source/compose.c	9934	28758e1bf4b512c3e6d29d31fb6b33c6a4d52d057094521bd3a26cef5de7ad8c	free@5,359 malloc@69
+src/Libraries/AFILE/Source/compose.h	2326	99316d4dea72c1a2f21656e480a805675dfde6db0ad914894ee8d289157e6c6b	#ifndef __2D_H@42 #ifndef __COMPOSEW_H@39 free@5
+src/Libraries/AFILE/Source/draw4x4.cpp	11408	162c79bec6266da6a0be3932a72d8aa9acefcd25f649d25e4c3e07728bb62921	free@6
+src/Libraries/AFILE/Source/draw4x4.h	1097	f911d4f99a3a685fe92cb914e2362a96e3f0dd798c54161c870e2561806d46eb	#ifdef __cplusplus@27,34 #ifndef __DRAW4X4_H@24 free@6
+src/Libraries/AFILE/Source/huff.h	4447	25a2428b7da10ad15a6162ae1746dc96b78ed484405f51c70f761eaa372cf47e	#ifdef __cplusplus@88,95 #ifndef __HUFF_H@31 free@6
+src/Libraries/AFILE/Source/huffde.cpp	2355	d631be39f0c3cee707bd26e00510bbd064ee05dad909dc1f42f8737b39f510d8	free@6
+src/Libraries/AFILE/Source/movie.c	1127	9e7bbbcf03c50a8b56b2ea9edd84e860c7626246fb9e6dc6d7efdcd782f9d261	free@5 malloc@30,31
+src/Libraries/AFILE/Source/movie.h	8576	348d689d39cc0e0fac52161e67e2119cb0228f6f32e636dc7e83962053d62436	#ifndef AIL_H@45 #ifndef SAMPRATE_11KHZ // also appear in voc.h@119 #ifndef __2D_H@32 #ifndef __CIRCBUFF_H@38 #ifndef __FIX_H@29 #ifndef __MOVIE_H@26 #ifndef __RES_H@35 __attribute__@65 free@5
+src/Libraries/CMakeLists.txt	8686	831d26d309f27653c0735f576aa4940101619b4700e418a99c753fc851baf688	-
+src/Libraries/DSTRUCT/Source/array.c	2772	2866713de144efb7e551a90964e2fa02b7cd95ca2eb878b3a751391bee0b772d	free@5,31,61,62,102,103 malloc@31,43,45,55,58
+src/Libraries/DSTRUCT/Source/array.h	2409	46bc2c25694aafd95e65001a93c6a841912bfcca76d1052626bf219ca8dfa593	#ifndef __ARRAY_H@19 free@5,69,70,78
+src/Libraries/DSTRUCT/Source/hash.c	7253	e989b09188359895e5e3de26530911a31928aaeb0c29ba70de54141e91ac7566	free@5,186,202,203,287,288 malloc@117,120,128,130,181,183
+src/Libraries/DSTRUCT/Source/hash.h	3313	16620b31782c402f329f9539c516c9931d528c8355364453019b9b4408340002	#ifndef _HASH_H@19 free@5,111
+src/Libraries/DSTRUCT/Source/pqueue.c	5553	3a58f4ce490b77abdfaddde2da30cd4c07ffe8fd94b22f301c783a313c493407	fread@220,228 free@5,150,235 fwrite@207,212 malloc@142,147,151,222 realloc@171
+src/Libraries/DSTRUCT/Source/pqueue.h	2794	bc800bedec8d9d65854bb5908890875ce7e5d8b8ef3b5bec5832d55717fdf084	#ifndef __PQUEUE_H@19 free@5
+src/Libraries/DSTRUCT/Source/rect.c	4914	0481665dfb3703c10412d7ca854540f2f940fbacd6c08be0d68d396200bc7223	free@5
+src/Libraries/DSTRUCT/Source/rect.h	5174	2bfea82e5cfd0b42bf5aae8d4b74d7618b3803aa73318c8b4eede3f4d94463ff	#ifndef RECT_H@49 free@5
+src/Libraries/DSTRUCT/Source/slist.h	2268	619b2fa85aadcc075dd4950d268878970dab0484b6443d093a67e19859b5252a	#ifndef SLIST_H@29 free@5
+src/Libraries/EDMS/Source/MODELS/d_f_2.cc	9397	467d436d376e70098a9db88f84075b5bcda70fe05775bb1aa124261b41606ebd	free@5
+src/Libraries/EDMS/Source/MODELS/d_f_face.cc	10223	d6d2a033f8ee461518578ab305ce07bb57e8a6ea5b47afac5e78de0bae6f0b50	free@5
+src/Libraries/EDMS/Source/MODELS/d_frame.cc	12699	e0922dac1ced79b9af09e6af46b927d58129b339cea8326077acae8b92f3b74d	free@5
+src/Libraries/EDMS/Source/MODELS/d_frame.h	945	55a1f533d9a12ed965beea2e199b1d3a0ce44b0d11e6893a36d995143db83c19	free@5
+src/Libraries/EDMS/Source/MODELS/ftl.cc	15504	53bc093548e568bc0aefaf9a2bbd64fe66d504e6d2cbbd75eadf22383b231786	#ifdef NOT@137 free@5
+src/Libraries/EDMS/Source/MODELS/ftl.h	927	5574bb11ae54068dd41f0d8150387d72cf3a9591e08a03901fbfffcd14b57f6f	free@5
+src/Libraries/EDMS/Source/MODELS/ftlface.cc	2770	31378bbff66ed8cf23039248fce83e05de6340511bdd77d44821cb8b3908d53b	free@5
+src/Libraries/EDMS/Source/MODELS/pelface.cc	10720	66f5e674bdaceed9851a93765233b1c526ea577be97fd69cb2f5777773f15373	#ifdef EDMS_SHIPPABLE@147 free@5
+src/Libraries/EDMS/Source/MODELS/pelvis.cc	30204	1d07602f0ea1a5a07ec5e2d578b9ccc4c61a1593400a4a7516ec25e4e743f6c5	free@5
+src/Libraries/EDMS/Source/MODELS/pelvis.h	967	2135dc30e88a3e3a70c4e20d545a805fdfceb60ac64b704ce5923d029dec5e74	free@5
+src/Libraries/EDMS/Source/MODELS/robot.cc	20838	1c70d091b5c986b54b51c819057f58a3876a8877ae2dc01d0426f5345aa19f8a	#ifdef EDMS_SHIPPABLE@356,383 free@5
+src/Libraries/EDMS/Source/MODELS/robot.h	1069	deb69ae50c1486339a53b47a60561597a5d8c0bd1b54015a8b0459d9d5b3a4bc	free@5
+src/Libraries/EDMS/Source/collide.cc	8410	0ba5866f9d8e5e7cc462cce5e5ff7345b83bd30b16995ecf6bfdd1544e8642e9	#ifdef DEBUGGING@227 #ifdef NOPE@212 free@5
+src/Libraries/EDMS/Source/edms.h	11230	e5296a24b3083def70902cc9a16bc2561afc0cbae43266eb7c1b5e9682b21e33	#ifdef __cplusplus@57,67 #ifndef __EDMS_H@29 free@5
+src/Libraries/EDMS/Source/edms_chk.h	1584	673b294e6b686f862621c8b5982fae6c7aae1caf3a2f04e164094e37407dca6c	#ifdef ROBOT_DO_SL@50 #ifdef SOLITON_DO_SL@58 #ifdef SOLITON_FRAME_CNT@34 #ifndef __SOLITON_SRC@35 free@5
+src/Libraries/EDMS/Source/edms_int.h	6973	e2795b17410d9fd4dfbe111e7b58239e0981ae9864967658cc7a272c539439cf	#ifndef __EDMS_INT_H@26 free@5
+src/Libraries/EDMS/Source/edms_mod.h	1858	0afd9928309f67c6d8f29648e1228466fc7873294798216c7ecfc3fd585f706b	free@5
+src/Libraries/EDMS/Source/externs.h	4515	bb1edead8c3c28eb86914b598dedfd475841b6959bf68314ce9df62a2c8c2384	#ifndef __EXTERNS_H@53 free@5
+src/Libraries/EDMS/Source/globals.cc	1091	4784190663b8f6fc97ed7a8669d5d265c225d70d92e7589bfa5cc9834bcb9d9a	free@5
+src/Libraries/EDMS/Source/idof.h	5393	0e7974f4dfc74df8fa6ffeb18debb5587f0ab82098ccc6239edcc7a630744949	free@5
+src/Libraries/EDMS/Source/interfac.cc	24264	ba611993fef091c66b3804fc50454db78c6c53a8e80e2419454e1dc43be1772e	#ifdef EDMS_SHIPPABLE@32,237,427,458,481,571,594 free@5,306
+src/Libraries/EDMS/Source/intrsect.cc	9662	326241991793cb66f8ef5620b73bd73e8845f86369935a3aeb458c98b74883d7	free@5
+src/Libraries/EDMS/Source/phy_tool.cc	12067	43c4f29907f4bc3e167e975e441481118ebddb4bb570acdbadc57d69ad5f1343	#ifdef EDMS_SHIPPABLE@168 free@5,101
+src/Libraries/EDMS/Source/physhand.h	982	6163f1fe9b34fe4d7e26869559a3af0f15ee0ae17514cc92d266e4974c6c8933	#ifndef __PHYSHAND_H@26 free@5
+src/Libraries/EDMS/Source/soliton.cc	29203	02033beda03f2e853ae90a98dbec509cf3f860997a513a17eb43dd84d4c9123c	free@5
+src/Libraries/EDMS/Source/ss_flet.h	3891	30641b855361d015db79cbfd80376951f3f0faa067a5282f87d689c237ea323c	#if !defined(SS_FLET_H)@26 #if defined(__cplusplus)@29,138 free@5
+src/Libraries/FIX/Source/MakeTables.c	6784	109d67737f3e8d7477203501c483e5c159505e9385119da449da749a39a913a0	free@5
+src/Libraries/FIX/Source/f_exp.c	1602	aa7e8a721a4f41da01549ffc2501a9505bb6fa1cfb8248eaf82539c5480a196c	free@5
+src/Libraries/FIX/Source/fix.c	16088	cc49b6144ecbe8b5148c0d1f18e5b0c2571c078a6a687b033bdab597cdb50e27	#ifdef NO_NEED@455 asm@70 free@5
+src/Libraries/FIX/Source/fix.h	12232	1bd6c1df71455b2c7ca0c01aec072e2193fde98502efaef2ffbd993d15890018	#if defined(__cplusplus)@169,349 #ifndef __FIX_H@160 asm@148 free@5
+src/Libraries/FIX/Source/fix_pow.c	1454	67b2f34c836db092403c8db4604843bcf13f60e44aab0ed62af2fafe96ebef5f	free@5
+src/Libraries/FIX/Source/fix_sqrt.c	1886	ef1f49114864be3b03c1a03e3080b744932592d18a7dec57578fd2a680535f51	asm@24 free@5
+src/Libraries/FIX/Source/trigtab.h	868	baa11aae93822049403e5e747a140d37c5aab74a018239ebb883abb2845fdcfa	free@5
+src/Libraries/FIXPP/Source/fixpp.cpp	4715	442b01ccba6d58e3fd6a8df117d8b3d3e028923c44414ecf80b2e1edebde202d	#ifdef FIXDEBUG@26 free@5
+src/Libraries/FIXPP/Source/fixpp.h	15221	5550192939790cd3dad715c2bf4257652a89491af2866d021720aebfef586d58	#ifdef BADMIX@543 #ifdef FIXDEBUG@58,196,696 #ifdef FIXPOINT_SHIFTUP@43 #ifndef __FIXPP_H@29 free@5
+src/Libraries/H/2dres.h	4942	7d3cca1ef9443950015652c63be432dd5b9c24aede4712ebba2fe12b59a179d4	#ifndef _2DRES_H@45 free@5
+src/Libraries/H/error.h	2442	0d28449f205a344891a54fdc2acb381b2de0a5a28292e87fffa7888f9e5d0b5d	#ifndef __ERROR_H@51 free@5
+src/Libraries/H/keydefs.h	1424	769dcd494cda0143cd27d628a3c516e10ff8980dbc574cf63496b40eea5a181a	free@5
+src/Libraries/H/lg_types.h	1657	f3336e34d7e70e73bed61fd2d473b5fac5383be842c6c4e93ad7bb114ebfd06c	#ifndef FALSE@61 #ifndef NULL@53 #ifndef TRUE@57 #ifndef _H2INC		//don't redefine byte in assembly header@38 #ifndef __TYPES_H@35 free@5
+src/Libraries/H/types.inc	1569	17c802a07d2a1df133b702c7be493659d86e3d37a1710fa844a1626d643bd9ef	free@4
+src/Libraries/INPUT/Source/kb.h	4518	7005e0871cb3c5bb7bc38665496bc2c1b8dc363827d4928beb17b60c7cf08a92	#ifdef __INLINE_FUNCTIONS__@66 #ifndef __KBS_H@33 #ifndef __KB_H@20 free@6 kb_clear_state@81 kb_close@73 kb_code@80,81,82 kb_cook@135 kb_flush@79,88 kb_flush_bios@59,87,88 kb_generate@86 kb_get_cooked@56,89 kb_get_flags@84 kb_get_state@80 kb_init@72 kb_look_next@78 kb_next@77 kb_set_flags@85 kb_set_signal@83 kb_set_state@82 kb_shutdown@73,75 kb_startup@72,74 kb_state@67,69
+src/Libraries/INPUT/Source/kbcook.c	5508	68798debceaa217b1d69ae42e039f632e44c738a9b868fa194adab424d7eb5a9	free@6 kb_cook@43,160 kb_get_cooked@155 kb_next@157 kb_set_leds@132
+src/Libraries/INPUT/Source/kbcook.h	3152	29bf8b28f57957de5e0128a98c96b18cd6ea4a302fc0f27804e0b9126f55dd08	#ifdef DEBUG_ON@48 #ifndef __KBCOOK_H@31 free@6 kb_cnv_table@46,49,51 kb_cook@81 kb_isalnum@87 kb_isalpha@88 kb_iscntrl@89 kb_isdigit@90 kb_isgraph@91 kb_islower@92 kb_isprint@93 kb_ispunct@94 kb_isspace@95 kb_isupper@96 kb_isxdigit@97 kb_tolower@98 kb_toupper@99
+src/Libraries/INPUT/Source/mouse.c	23893	1460e7c6aa7db1a127a59dd9d4ac8d6a551b8f9a21ef0dfa467d3d2137809828	#if 0@397,423 #if __profile__@130,222 #ifndef __powerc@332 SDL@46 SDL_BUTTON@401,403,660,664 SDL_BUTTON_LEFT@401,660 SDL_BUTTON_RIGHT@403,664 SDL_GetMouseState@655 free@6 mouse_add_velocity@748 mouse_callfunc@88,91,520 mouse_check_btn@391,398,411 mouse_constrain_xy@360,556,558,561,564 mouse_event@175,430,485 mouse_extremes@681,683,695 mouse_generate@482,485,491,497 mouse_get_rate@607,609 mouse_get_time@636,640 mouse_get_velocity@753 mouse_get_xy@407 mouse_init@258,266,271,286 mouse_installed@93,240,277,281,285,323,405,562,588 mouse_look_next@416,424,425,465,470 mouse_put_xy@361,384 mouse_set_callback@515,520,521,526,531 mouse_set_lefty@703,715 mouse_set_rate@359,582,584,587,590 mouse_set_screensize@316,342,343 mouse_set_timestamp_register@625,628 mouse_set_velocity@739,750 mouse_set_velocity_range@728,730 mouse_shutdown@227,231,235,319 mouse_state@55,128,267,651,655,660,664 mouse_ticks@96,374,630 mouse_unset_callback@539,542,543,545 mouse_x@652,655,656 mouse_y@653,655,657 pump_events@141,142,143
+src/Libraries/INPUT/Source/mouse.h	4621	4904e004cad16478f850075ed44221e16c1baf06e0f690465236112182121660	#ifndef MOUSE_H@59 free@6 mouse_callfunc@93,137 mouse_check_btn@122 mouse_constrain_xy@143 mouse_extremes@39,156 mouse_flush@131 mouse_generate@134 mouse_get_rate@149 mouse_get_time@113 mouse_get_xy@116 mouse_init@48,104 mouse_look_next@125 mouse_next@128 mouse_put_xy@119 mouse_set_callback@137 mouse_set_lefty@159 mouse_set_rate@146 mouse_set_screensize@153 mouse_set_timestamp_register@110 mouse_shutdown@107 mouse_unset_callback@140
+src/Libraries/INPUT/Source/sdl_events.c	31622	2375ac643c370dbf6a4a067568dfb8ec6fd57f5659c52308060d6d2bacd5678c	#if 0@829,867 SDL@22,30 SDLK_@256 SDLK_0@155 SDLK_1@133 SDLK_2@135 SDLK_3@137 SDLK_4@139 SDLK_5@143 SDLK_6@141 SDLK_7@149 SDLK_8@153 SDLK_9@147 SDLK_BACKQUOTE@191 SDLK_BACKSLASH@179 SDLK_BACKSPACE@239 SDLK_CAPSLOCK@249 SDLK_COMMA@181 SDLK_DELETE@237 SDLK_DOWN@319 SDLK_END@307,581 SDLK_EQUALS@145 SDLK_ESCAPE@241 SDLK_F1@313,515 SDLK_F10@291,542 SDLK_F11@283,545 SDLK_F12@293,548 SDLK_F13@285 SDLK_F14@289 SDLK_F15@295 SDLK_F16@287 SDLK_F17@257 SDLK_F18@265 SDLK_F19@267 SDLK_F2@309,518 SDLK_F20@269 SDLK_F3@277,521 SDLK_F4@305,524 SDLK_F5@271,527 SDLK_F6@273,530 SDLK_F7@275,533 SDLK_F8@279,536 SDLK_F9@281,539 SDLK_HELP@297 SDLK_HOME@299,572 SDLK_INSERT@303,578 SDLK_KP_0@209,569 SDLK_KP_1@211 SDLK_KP_2@213 SDLK_KP_3@215 SDLK_KP_4@217 SDLK_KP_5@219 SDLK_KP_6@221 SDLK_KP_7@223 SDLK_KP_8@225 SDLK_KP_9@227 SDLK_KP_CLEAR@199 SDLK_KP_DIVIDE@201,551 SDLK_KP_ENTER@203,563 SDLK_KP_EQUALS@207 SDLK_KP_MINUS@205,557 SDLK_KP_MULTIPLY@195,554 SDLK_KP_PERIOD@193,566 SDLK_KP_PLUS@197,560 SDLK_LALT@250 SDLK_LCTRL@251 SDLK_LEFT@315 SDLK_LEFTBRACKET@163 SDLK_LGUI@246 SDLK_LSHIFT@248,625 SDLK_MINUS@151 SDLK_MUTE@263 SDLK_PAGEDOWN@311,584 SDLK_PAGEUP@301,575 SDLK_PERIOD@189 SDLK_QUOTE@173 SDLK_RALT@253 SDLK_RCTRL@254 SDLK_RETURN@231,600 SDLK_RGUI@247 SDLK_RIGHT@317 SDLK_RIGHTBRACKET@157 SDLK_RSHIFT@252,625 SDLK_SEMICOLON@177 SDLK_SLASH@183 SDLK_SPACE@235 SDLK_TAB@233 SDLK_UP@321 SDLK_VOLUMEDOWN@261 SDLK_VOLUMEUP@259 SDLK_a@99 SDLK_b@119 SDLK_c@115 SDLK_d@103 SDLK_e@125 SDLK_f@105 SDLK_g@109 SDLK_h@107 SDLK_i@165 SDLK_j@171 SDLK_k@175 SDLK_l@169 SDLK_m@187 SDLK_n@185 SDLK_o@159 SDLK_p@167 SDLK_q@121 SDLK_r@127 SDLK_s@101 SDLK_t@131 SDLK_u@161 SDLK_v@117 SDLK_w@123 SDLK_x@113 SDLK_y@129 SDLK_z@111 SDLKeycodeLookup@504 SDL_BUTTON_LEFT@683 SDL_BUTTON_LMASK@722 SDL_BUTTON_MIDDLE@693 SDL_BUTTON_RIGHT@688 SDL_BUTTON_RMASK@724 SDL_DISABLE@374,769 SDL_ENABLE@374,775,965 SDL_Event@483 SDL_FALSE@774 SDL_FlushEvents@894 SDL_GetModState@700 SDL_GetRelativeMouseMode@712,773 SDL_GetRelativeMouseState@968 SDL_GetWindowFlags@42,356 SDL_GetWindowSize@338 SDL_KEYDOWN@495,894 SDL_KEYUP@494,894 SDL_Keycode@89 SDL_MOUSEBUTTONDOWN@671 SDL_MOUSEBUTTONUP@672 SDL_MOUSEMOTION@710 SDL_MOUSEWHEEL@739 SDL_PRESSED@599,628,673 SDL_PollEvent@485 SDL_QUERY@965 SDL_QUIT@487 SDL_RenderGetLogicalSize@341,958 SDL_Renderer@34 SDL_SetRelativeMouseMode@732,763,774 SDL_SetWindowFullscreen@40 SDL_SetWindowPosition@43 SDL_ShowCursor@374,769,775,965 SDL_TEXTINPUT@636 SDL_TRUE@712,732,764 SDL_WINDOWEVENT@751 SDL_WINDOWEVENT_FOCUS_GAINED@762 SDL_WINDOWEVENT_FOCUS_LOST@772 SDL_WINDOWEVENT_MOVED@758 SDL_WINDOWEVENT_RESIZED@759 SDL_WINDOWEVENT_SIZE_CHANGED@753 SDL_WINDOWPOS_CENTERED@43 SDL_WINDOW_FULLSCREEN_DESKTOP@40 SDL_WINDOW_INPUT_FOCUS@356 SDL_WINDOW_MAXIMIZED@42 SDL_Window@33 SDL_bool@381 free@6 kb_flush@890 kb_get_flags@812,855 kb_look_next@820,821,852 kb_next@52,819 kb_set_flags@814 kb_shutdown@807 kb_startup@798 kb_state@903 mouse_flush@940,942 mouse_get_time@704,726,746 mouse_get_xy@949 mouse_next@68,919,928 mouse_put_xy@977 opengl_resize@755 pump_events@47,52,68,482,858
+src/Libraries/INPUT/Source/sdl_events.h	823	09ff8dc011eb1ccc2e4617b21350f8b3d118afafaf52a4706d19801bf2c0ecb5	#ifndef SDL_EVENT_H@20 SDL@23 SDL_EVENT_H@21 free@5 pump_events@24
+src/Libraries/LG/Source/LOG/LICENSE	1047	235ac8c3e43c67ced4a89fad8af65dc9f92a7627e5ce3e0016627b7505ead0ae	free@3
+src/Libraries/LG/Source/LOG/README.md	2092	9bc8af474164f9f90dcafb69dd799ed090f1aebfb8c72bf1fe5102f46c942b51	free@69
+src/Libraries/LG/Source/LOG/src/log.c	3061	8e2fc0739a7b8f46a5b0604b0165c296c781d3dd2241eb6ca0c4021a2f470457	#ifdef LOG_USE_COLOR@44,107 free@4
+src/Libraries/LG/Source/LOG/src/log.h	1093	697e0fe0f8edfa726ee687c745f3993f335f1d4c7b8e76edd2de1146800baec2	#ifndef LOG_H@8 free@4
+src/Libraries/LG/Source/dbg.h	12871	c326a56eb83b4d6edd206bc99b87bf5dee0b0fab2e50b2e2a9b7808a15488564	#ifdef DBG_ON@142,200 #ifdef SPEW_ON@132,248,275 #ifdef WARN_ON@265 #ifdef _H2INC						//include assembly macros@386 #ifdef __cplusplus@284,337 asm@60 free@5
+src/Libraries/LG/Source/lg.h	2958	8edad7428b1f27ecab44cb4cfc55f0345900dd9c7d1855b86b3d9f29cb34c498	#ifndef __TYPES_H@32 USE_PFIELD@81 USE_STEALTH@80 free@5
+src/Libraries/LG/Source/memall.c	10482	87fcfcad88b4e776a0acf1766941c81fa310854b744d955276eb44b789af6386	#ifdef DBG_ON@180 free@5,23,46,74,82,102,121,326 malloc@23,46,74,80,315,345 realloc@23,46,66,74,81,103,122,293,372,377
+src/Libraries/LG/Source/memall.h	5883	bd4b6df452b09abee95c95a60c47d047921f1697a0917abc5f3ad873f5b5f9e4	#ifdef DBG_ON@96 #ifdef _H2INC					//if translating, include assembly macros@119 #ifndef MEMALL_H@73 asm@50 free@5,40,152,166,173 malloc@40,77 realloc@40
+src/Libraries/LG/Source/stack.c	2733	c9b955e798c21b01b8e8f0ca710944d47cee97258f77002c29d6209a3605fd3c	free@5,90 realloc@81
+src/Libraries/LG/Source/tmpalloc.c	4628	712b5a4652b1abfb7680943021820b8a396e6789b32e8ebf36dc85684f423273	#ifdef DBG_ON@114 free@5,85,86,108 malloc@61
+src/Libraries/LG/Source/tmpalloc.h	1974	81a79ea53b03006a607a67ffcc09da21d12d1f758f8eb1a045ab4168f3fac615	#ifdef DBG_ON@37 free@5
+src/Libraries/PALETTE/Source/palette.c	18488	119308689f488c87f7fe2bfe121e30d80b2a605d78f72b6a4fb37fb1066ca773	#ifdef REAL_PAL_SWAP_SHAD@586 #ifndef REAL_PAL_SWAP_SHAD@60 free@5,527,532 malloc@494,511
+src/Libraries/PALETTE/Source/palette.h	4108	1c30dd9972ecf18e450918f042307d1353d9b7762ad256529aef96faefb589dc	#ifndef __PALETTE_H@19 free@5
+src/Libraries/RES/Source/caseless.c	8204	0cfec2f77eb187d3ebd4c644299736b9b379ece142d56d87d6d0f7d38bcf289d	#ifdef _WIN32@113 #ifdef __APPLE__@26,251 #ifndef PATH_MAX@30 #ifndef _WIN32@73 #ifndef _WIN32 // not windows@262 SDL@27 SDL_GetPrefPath@253 _WIN32@101 fopen@20,257,259,268 free@5 malloc@254 opendir@79
+src/Libraries/RES/Source/lzw.c	26759	cd6b525d529470b82395b939673eb1aafe0f6531e7a87cbb447fec9d8e86bae3	#ifdef DBG_ON@700,708 #ifndef __LZW_H@132 fopen@35,580,636 fread@571 free@5,47,241 fwrite@621,628 malloc@48,223 open@34,557,610
+src/Libraries/RES/Source/lzw.h	15836	bb75d7bb20d22a2fa835d6e08102b1f0680fae2b1d7bc8382d8968530f5c2b93	#if LZW_BITS <= 12@76 #if LZW_BITS == 13           /* than 2**BITS.                        */@73 #if LZW_BITS == 14@70 #ifdef OPTIMIZED_LZW_EXPAND_FD2BUFF@252 #ifndef __LZW_H@44 free@5,64
+src/Libraries/RES/Source/refacc.c	13371	60ec4de656b27580778ea957818a035b39caa33dfb594af49700aea4c654f639	fread@204,249,289,370 free@5,109,180,210,338,340,341 malloc@38,201,250,311,316
+src/Libraries/RES/Source/res.c	6287	78aebdd690060c861732c73a09bbe85edaff13475a72f035db50e030c10e45db	calloc@82 free@5,125 open@116 realloc@159
+src/Libraries/RES/Source/res.h	14893	a313c8072abd65b7d7ac2d10fe9013850fd9694d7371cffab113f0828c95bf3b	#ifndef __RESTYPES_H@76 #ifndef __RES_H@58 fopen@387 free@5,143 open@218,255,256,257,258,355
+src/Libraries/RES/Source/res_.h	3571	3a2746d72147308f917a1a8febbdeda6463e57e3006cecc53e7f29246353bd89	#ifndef __RES_H@35 #ifndef __RES__H@32 free@5
+src/Libraries/RES/Source/resacc.c	11928	726bec9641efffb834f10c81dda32d09ded9f61e109cc3cd798c8d9f9ed5a8a8	free@5,44,244,309,311,314,367,391 malloc@65,128,301 open@286
+src/Libraries/RES/Source/resbuild.c	11180	611a849012d3e6ff428e721a8bef2003c4e478311caba74d20fa56557f47c709	#if defined(_MSC_VER)@35 #ifndef _MSC_VER@311 fread@335 free@5,177,195,197,343 fwrite@162,175,183,189,337 malloc@169,330 open@68,82,111,236,248,264 realloc@125
+src/Libraries/RES/Source/resfile.c	14658	247b5e296af0e9ae6395bc32f1ae741fe1570495bf3a8b306b64f26fadb04a10	fread@134,192,292,371,395,404 free@5,98,111,115,239,240,252 fwrite@465,486 malloc@165,400,443 open@99,119,144,150,179,197,210,217,457,476
+src/Libraries/RES/Source/resformat.c	5053	8a45e587b7ddabf5366e7d7733d3ccac8356fb37e3d5a0b144aefb710664b65c	free@5
+src/Libraries/RES/Source/resformat.h	3733	df813ef8b00cc6185b0ad4a5b432f793f44325d5c300db7eeaba94beebc8a20e	#if !defined(RESFORMAT_H)@19 free@5,59,60,64,66,80
+src/Libraries/RES/Source/resload.c	4574	07eb2a71e11599b9e0d82264f662cd4f436957afea66289161afa976606fb90c	fread@155,158,167 free@5,107 malloc@93
+src/Libraries/RES/Source/resmake.c	8284	a8edd89499644bdcb8a4bdbeb98715a3bb112bc1034e1d9583c07db5d11fccd5	#if 0 // not used by game code@88 free@5,233 malloc@106 realloc@166,175,194
+src/Libraries/RES/Source/restypes.c	2397	7d0e066413bf83b4e2de7fcf2d1cfdcefb03098fb70ed31f67ca63ba8974240d	free@5
+src/Libraries/RES/Source/restypes.h	3363	07d91c7b619fb83a02ca09e169345380ab796e9634313940b1e16e57dae1c995	#ifndef __RESTYPES_H@65 free@5
+src/Libraries/RND/Source/rnd.c	8348	cdc61d0826f1a9a47b9b9f44a253c429438e30cc6b8bc056590c275c24a12618	free@5 malloc@254
+src/Libraries/RND/Source/rnd.h	2833	b491f1b4853b984b3db5c065ef66a40c717aa74a282a9659764e73736efdfc3e	#ifndef RND_H@32 free@5
+src/Libraries/SND/Source/lgsndx.h	5662	942a49741b0e97e8ac78250287eea8b7809ea59f023ae4d2418cc81b51181270	#ifndef __LGSNDX_H@28 SDL@36 SDL2@36 SDL_mixer@31 free@5
+src/Libraries/UI/Source/curdat.h	1375	bce1a219c3b6f0b8b9dacdb5c2ec31751dfcf2b1225ca10526943098c85859c0	free@5
+src/Libraries/UI/Source/curdrw.c	4548	f639ce569d0ca55ce529a1a6f0a478577aaa0f31c13f94a638a328e26d943913	#ifndef NO_DUMMIES@58,111 free@5
+src/Libraries/UI/Source/cursors.c	20100	1502fdab7fd44da94a5a26b6f0b56e649007111d491d335686edf31217bb92ef	#ifndef FREEZE_ON_HIDE@688,743 free@5,188,231,248,295,433,582,583,671 malloc@193,228,291,360,395,406,668 mouse_constrain_xy@425 mouse_get_xy@726 mouse_set_callback@404 mouse_set_screensize@424 mouse_unset_callback@434
+src/Libraries/UI/Source/cursors.h	7935	04dfdd3fba84f8b2c1349b9aa5eef1a9b9b5e429f48a7146bb7d5b1c6659fd4c	#ifndef __CURSORS_H@19 free@5
+src/Libraries/UI/Source/curtyp.h	1036	4307c5191744463100b9ca07ad5c4d0926ec8e0e1e2ed972f5b010acd673ef36	free@5
+src/Libraries/UI/Source/event.c	28126	3ff66953edaf11d84af782cad0af7e642bd655adc4a8603f15c9175ae00aad9f	#if 0@734 #ifdef BURN_QUEUE@812 SDL@21 SDL_GetModState@632 free@5,346,1025 kb_clear_state@770,873 kb_close@1015 kb_cook@827,862,947,965 kb_init@997 kb_next@535,847,940,948,960 malloc@99,198,343,1001 mouse_data@432,433,435,555,556,572,574,588,616,635,644,646,647,653,657,658,663,670,783,784,785,896,897,898 mouse_flush@941 mouse_get_time@784,912,915,921 mouse_get_xy@538,781,841 mouse_init@996 mouse_next@548,549,881,885,972 mouse_shutdown@1014 uiPoll@799,851,861
+src/Libraries/UI/Source/event.h	9589	2f16d5e698177dd134ece19adc20e4195f0d9ec48044b9e94922c2f014016582	#ifndef _EVENT_H@19 free@5 joystick@58,61,62,63 joystick_data@85 mouse_data@84 uiPoll@209,214,226,237
+src/Libraries/UI/Source/hotkey.c	6537	a814bee84e40e487966031f8f29f08b209c67c818dec300670615f4df0f45a53	#ifdef GODDAMN_THIS_MESS_IS_IMPOSSIBLE@230 #ifdef HOTKEY_HELP@24,55,84,94,146,162,203 #ifndef NO_DUMMIES@198,214 free@5,147,163,210 hotkey_add@53 hotkey_add_help@56,59 hotkey_callback@53,59,95,130 hotkey_dispatch@173 hotkey_entry@37,43,50,62,97,101,132,136,175,179,201,234,239 hotkey_equ_func@41,50 hotkey_hash_func@35,50 hotkey_help_text@95 hotkey_init@48 hotkey_link@65,75,80,100,104,135,139,178,182,205,235,241 hotkey_list@231 hotkey_list_clear@256 hotkey_remove@130 hotkey_shutdown@221 hotkey_table@50,67,72,74,101,136,179,223,224,238 malloc@85
+src/Libraries/UI/Source/hotkey.h	3797	f0f9485f57f9cec47cb1c0fac06b224b791f4d1629121254b44ae3c8cbeefbe4	#ifdef GODDAMN_THIS_MESS_IS_IMPOSSIBLE@133 #ifdef HOTKEY_HELP@89,112 #ifdef __HOTKEY_SRC@97 #ifndef __HOTKEY_H@19 free@5 hotkey_add@108,114 hotkey_add_help@113 hotkey_callback@77,90,108,113,117,122 hotkey_dispatch@126 hotkey_entry@84 hotkey_help_text@117 hotkey_init@105 hotkey_link@95 hotkey_list@134 hotkey_list_clear@140 hotkey_remove@122 hotkey_shutdown@130 hotkey_table@98,100
+src/Libraries/UI/Source/region.c	26765	17d815da85483d1a612102089e8c724cbe44c72d753b9f5784b53ae02e7b7ed9	#ifdef UI_LINKED@488,509,940 free@5,189,190
+src/Libraries/UI/Source/region.h	8345	1af0a2a27b198ef6b7593d56cce7d608ab37e0b935fcee4d9cb4237628f638b3	#ifndef __REGION_H@21 free@5
+src/Libraries/UI/Source/resgadg.h	1512	0226fb62c7199695612f426355b28e9eaf03c9168204a66bfcf188847fef4af7	free@5
+src/Libraries/UI/Source/slab.c	2214	678300bfe8304b501448e0822362dfb38646f009495c934251c4c9d03c5665b1	free@5
+src/Libraries/UI/Source/slab.h	2504	2d61eea6fb6377e5adddefbc5a6588025531e4d276c1848b9ee6a463476cb13a	#ifndef __SLAB_H@19 free@5 uiPoll@51
+src/Libraries/UI/Source/vmouse.c	1807	728b81b9c070438d05b1c8ca58e51d3840396e59be149ac2b0188843e88deb99	free@5 mouse_constrain_xy@54,64 mouse_get_xy@38 mouse_put_xy@47
+src/Libraries/UI/Source/vmouse.h	965	f9925ff7f2c834f1a99fff1ef979fdadde77fbca4d32463ea0b34a65bdd1a470	free@5
+src/Libraries/VOX/Source/vox.h	1873	00c8f63c3043f6c0c46572c00e25d23c2fcc3167a1b5562211a40240fa10f4a5	#ifndef __VOX_H@19 free@5
+src/Libraries/VOX/Source/vox2d.c	5596	360c9eac452e4162d5018fcd25a4fdd92b1cf0aa86da17082bdc9587e101382d	#ifdef DBG_ON@60,89,137,169,181 free@5
+src/Libraries/VOX/Source/vox3d.c	8556	fd3d20ae02077fdf8bdccdf90f3c1df175b1ba0df3ff677449b29e6ac80dc72c	#ifdef BBOX@97,191,198 #ifdef BMAPS@145 #ifdef CIRCLES@139 #ifdef STATS@182 free@5
+src/Libraries/VOX/Source/voxinit.c	2108	17eda50e9eb5024be3c6360f85cf4f0daf43413f8fb9232c1e1a53b61c324be4	#ifdef DBG_ON@45,60 free@5,70 malloc@57
+src/Libraries/adlmidi/adldata.cpp	531598	396f26c4f60f0e7b0827b9b8c07c3140c13eed2005c1819a4b18b89feff67761	-
+src/Libraries/adlmidi/adldata.hh	3701	9da80500640bd01b3e25f6ce5373711d691805268f29b5039e7e50793a174dbf	#ifdef DISABLE_EMBEDDED_BANKS@111 #ifndef ADLDATA_H@24 #ifndef DISABLE_EMBEDDED_BANKS@94 free@2,10
+src/Libraries/adlmidi/adlmidi.cpp	46634	587e514c334fd8bdfd8f8125e9fb193c0d2b8405fc3a052313e715618643129c	#   ifndef __WATCOMC__@961 #if !defined(ADLMIDI_DISABLE_MIDI_SEQUENCER) && !defined(ADLMIDI_HW_OPL)@1167 #if !defined(ADLMIDI_ENABLE_HQ_RESAMPLER)@644 #if defined(ADLMIDI_DISABLE_MIDI_SEQUENCER) || defined(ADLMIDI_HW_OPL)@1158 #ifdef ADLMIDI_HW_OPL@26,112,1266 #ifdef DISABLE_EMBEDDED_BANKS@142,335 #ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER@451,536,564,691,706,721,736,751,770,785,813,829,844,859,877,893,922,953,1337,1354,1369,1384 #ifndef ADLMIDI_HW_OPL@595,959 #ifndef DISABLE_EMBEDDED_BANKS@175,184 free@2,10,66,83 malloc@56
+src/Libraries/adlmidi/adlmidi_bankmap.h	3712	f3b8172e4994ec39ba40a01be806bb52033007bff74a36710087827a88ed59b3	#ifdef _MSC_VER@97 #ifndef ADLMIDI_BANKMAP_H@24 free@2,10
+src/Libraries/adlmidi/adlmidi_bankmap.tcc	7037	2f52d62dcc9561ac15a5ab9482469b4ddc3249206582038a4d36d96f64fa736a	free@2,10
+src/Libraries/adlmidi/adlmidi_load.cpp	14424	e0e9c1fc74eea0c758a7b07fa5d58cea03d35a846dc8ec2a9a059a3e3d7a4e65	#ifdef DISABLE_EMBEDDED_BANKS@263 #ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER@259 free@2,10,190 malloc@179
+src/Libraries/adlmidi/adlmidi_midiplay.cpp	68943	249993ce93cf2fa6a982d31acc11324baf53c2baf09b533c96660e4e3f5dd190	#   if 1@1628 #if !((!defined(__WIN32__) || defined(__CYGWIN__)) && !defined(__DJGPP__))@1989 #if !defined(ADLMIDI_AUDIO_TICK_HANDLER)@229 #if !defined(ADLMIDI_SKIP_ROLAND_CHECKSUM)@866 #if 0@1626,1916 #if defined(ADLMIDI_AUDIO_TICK_HANDLER)@126,1029 #ifndef ADLMIDI_DISABLE_CPP_EXTRAS@1776 #ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER@154 #ifndef DISABLE_EMBEDDED_BANKS@170,1790,1808,1824,1843,1900,1910,1963 #ifndef __WATCOMC__@381 free@2,10,2024
+src/Libraries/adlmidi/adlmidi_opl3.cpp	17940	32c5cf1eed0b724638258cef7ff9e6753665b0db220a419d85099873cd587203	#   if defined(ADLMIDI_AUDIO_TICK_HANDLER)@571 #   if defined(ADLMIDI_DISABLE_NUKED_EMULATOR) && defined(ADLMIDI_DISABLE_DOSBOX_EMULATOR)@29 #   ifndef ADLMIDI_DISABLE_DOSBOX_EMULATOR@40 #   ifndef ADLMIDI_DISABLE_NUKED_EMULATOR@34 #if !defined(ADLMIDI_AUDIO_TICK_HANDLER)@511 #ifdef ADLMIDI_HW_OPL@26,164,190 #ifdef DISABLE_EMBEDDED_BANKS@128 #ifdef __DJGPP__@169 #ifdef __WATCOMC__@176 #ifndef ADLMIDI_DISABLE_DOSBOX_EMULATOR@560 #ifndef ADLMIDI_DISABLE_NUKED_EMULATOR@552 #ifndef ADLMIDI_HW_OPL@494,505,518,547 #ifndef DISABLE_EMBEDDED_BANKS@137 free@2,10
+src/Libraries/adlmidi/adlmidi_private.cpp	3746	e75d8f58ea166629d2bff835a42ea3707fea66620050d2fe3f7c5a0c99cfd8b3	#if defined(ADLMIDI_AUDIO_TICK_HANDLER)@30 #ifndef DISABLE_EMBEDDED_BANKS@43,65 free@2,10
+src/Libraries/adlmidi/adlmidi_private.hpp	41683	e3c274bfd1ce0c9f19621b2b6f5fa1a8c009560aec19be97a628dba2d16be5aa	#       ifdef _WIN64@47,54 #   elif defined (LIBADLMIDI_VISIBILITY)@31 #   if defined (_WIN32) && defined(ADLMIDI_BUILD_DLL)@29 #   ifdef _MSC_VER@46 #if defined(ADLMIDI_AUDIO_TICK_HANDLER)@1012,1237,1458 #if defined(_WIN32) && !defined(__WATCOMC__)@43 #if defined(__DJGPP__) || (defined(__WATCOMC__) && (defined(__DOS__) || defined(__DOS4G__) || defined(__DOS4GNZ__)))@63 #if defined(__WATCOMC__)@95 #ifdef _WIN32@39 #ifdef __DJGPP__@66 #ifndef ADLMIDI_DISABLE_CPP_EXTRAS@149 #ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER@134,909,1063 #ifndef ADLMIDI_EXPORT@28 #ifndef ADLMIDI_HW_OPL@141,231,439 #ifndef ADLMIDI_PRIVATE_HPP@24 #ifndef INT16_MAX@125 #ifndef INT16_MIN@116 #ifndef INT32_MAX@128 #ifndef INT32_MIN@119 #ifndef INT8_MAX@122 #ifndef INT8_MIN@113 #ifndef _WIN32@103 __attribute__@32 free@2,10
+src/Libraries/adlmidi/adlmidi_ptr.hpp	4786	9ce5f0adf7e5538e245930efcaae6311e54b0155526bc655515cf65901aea7db	#ifndef ADLMIDI_PTR_HPP_THING@24 free@2,10,46
+src/Libraries/adlmidi/adlmidi_sequencer.cpp	5222	cb23fc4ef4145ffaee2a52c37b066b4f3aac1bff0511b79f24a3b27c679336d8	#if !defined(ADLMIDI_AUDIO_TICK_HANDLER)@144 #ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER@24 free@2,10
+src/Libraries/adlmidi/adlmidi_xmi2mid.hpp	35115	cf932603ee497ec93512800ee4aee886c0dad4c026d0636b61b78afd79b659c1	#ifdef __DJGPP__@33 calloc@561,567,578,589,1112,1113 free@9,531,538,540,553,554 malloc@506,774 realloc@139
+src/Libraries/adlmidi/chips/dosbox/dbopl.cpp	43816	7082e518165a1eeead447fc22d796f3c64c34f14d83e08e76a88164bcd205568	#elif ( DBOPL_WAVE == WAVE_TABLELOG )@602 #elif ( DBOPL_WAVE == WAVE_TABLEMUL )@600 #elif defined(_MSC_VER)@44 #if !defined (__c2__) && defined(__has_builtin)@55 #if !defined(GCC_LIKELY)@64 #if !defined(__clang__)@51 #if ( DBOPL_WAVE == WAVE_HANDLER )@163,236,539,598,1408 #if ( DBOPL_WAVE == WAVE_HANDLER ) || ( DBOPL_WAVE == WAVE_TABLELOG )@159,1398 #if ( DBOPL_WAVE == WAVE_TABLELOG )@1435 #if ( DBOPL_WAVE == WAVE_TABLEMUL )@198,1415 #if ( DBOPL_WAVE > WAVE_HANDLER )@168,577 #if (( DBOPL_WAVE == WAVE_TABLELOG ) || ( DBOPL_WAVE == WAVE_TABLEMUL ))@1452 #if (DBOPL_WAVE == WAVE_TABLEMUL )@102 #if 0@245,1520 #if ENV_EXTRA > 3@123 #if __has_builtin(__builtin_expect)@56 #if defined(__GNUC__)@50 #if defined(__GNUC__) && __GNUC__ > 3@42 #ifdef WAVE_PRECISION@365,374,1286 #ifndef PI@69 #ifndef WAVE_PRECISION@81 __attribute__@43 free@4
+src/Libraries/adlmidi/chips/dosbox/dbopl.h	7899	94890405c7e2844964869f984665c794af659581ad749d950e0396dbb2c7c19c	#elif defined(_MSC_VER)@25 #if (DBOPL_WAVE == WAVE_HANDLER)@58,107 #if defined(__GNUC__) && defined(__i386__)@23 __attribute__@24 free@4
+src/Libraries/adlmidi/chips/dosbox_opl3.cpp	2154	06491107d63be1cc7d65ad64a40ea638acf36b6e1247abfb629db10491403596	free@6
+src/Libraries/adlmidi/chips/dosbox_opl3.h	1481	26e4979cb74b104725a4bc4485d52d7e3e51611c04db7b84aa01a4c9e0ee6697	#ifndef DOSBOX_OPL3_H@21 free@6
+src/Libraries/adlmidi/chips/nuked/nukedopl3.c	39041	c1229d9cad399c99b4f261a9f54fa33552392305d65754f5b3e9ed635d246355	free@4
+src/Libraries/adlmidi/chips/nuked/nukedopl3.h	4176	add52c5355fd43c481424265ac64d61db023cd18dd70f169720828715f48029d	#ifdef __cplusplus@37,159 #ifndef OPL_OPL3_H@32 free@4
+src/Libraries/adlmidi/chips/nuked/nukedopl3_174.c	41076	0dd051f611e9aa81a137c7fc212e83956080a99fad2ac2dc08cac698b698e69c	free@4
+src/Libraries/adlmidi/chips/nuked/nukedopl3_174.h	3897	7108f397bbc5b16b0fb3f0b96c0469ab429df920d6def9a1a95557126dbb1d11	#ifdef __cplusplus@36,150 #ifndef OPL_OPL3_H@30 free@4
+src/Libraries/adlmidi/chips/nuked_opl3.cpp	1949	c0140bc23ba341b6946186c95ea1227522e29e3de3f33ef2865d59752de6953e	free@6
+src/Libraries/adlmidi/chips/nuked_opl3.h	1450	82a5297c3df2e5cc741fc46d849dca0576195578663bf0ee2d744d868deb304f	#ifndef NUKED_OPL3_H@21 free@6
+src/Libraries/adlmidi/chips/nuked_opl3_v174.cpp	2000	28845a53a47e6bc5ab3ded805ad40afb0c90eed21aa3f464ae3f18bdc0be776c	free@6
+src/Libraries/adlmidi/chips/nuked_opl3_v174.h	1475	638d0b403dd0efe9dc9e8c28c35af622a2a6413fde7107f2a175aab486c03a8c	#ifndef NUKED_OPL3174_H@21 free@6
+src/Libraries/adlmidi/chips/opl_chip_base.h	4714	dc63ccf3aa007850285b5ce575bcb363aa12cb7cb51b22398e57e54521841dff	#if !defined(_MSC_VER) && (__cplusplus <= 199711L)@25 #if defined(ADLMIDI_AUDIO_TICK_HANDLER)@34,55,90,103 #if defined(ADLMIDI_ENABLE_HQ_RESAMPLER)@30,110 #ifndef ONP_CHIP_BASE_H@19 free@4
+src/Libraries/adlmidi/chips/opl_chip_base.tcc	7729	73537d50582d9840a3ce0ee28104c3b13d73ab29fc6090f5eae1c9fc0becb79c	#elif !defined(LIKELY)@10 #elif !defined(UNLIKELY)@16 #if !defined(LIKELY) && defined(__GNUC__)@8 #if !defined(UNLIKELY) && defined(__GNUC__)@14 #if defined(ADLMIDI_AUDIO_TICK_HANDLER)@38,76,175 #if defined(ADLMIDI_ENABLE_HQ_RESAMPLER)@4,43,52,184,197,206
+src/Libraries/adlmidi/cvt_mus2mid.hpp	14932	d4a968f4cec249abd71e449623b1a7755e24d7b2b4441547e78ff904a2a36f32	#if 0 /* older units: */@40 #ifdef __DJGPP__@29 calloc@271 free@8,454 realloc@143
+src/Libraries/adlmidi/cvt_xmi2mid.hpp	38384	f938a01bc6d299c36bbfea600f3206e8e9d9d58dfd481a4fc97e006a9f74d8d5	#if 1@60 #ifdef __DJGPP__@33 calloc@585,591,602,613,1218,1219 free@9,555,562,564,577,578 malloc@530,807,843 realloc@163
+src/Libraries/adlmidi/file_reader.hpp	7833	636ad2067feed4fb8412857af042621cb6bf74709a83d3524d068024cf02ba07	#if !defined(_WIN32) || defined(__WATCOMC__)@96 #ifdef _WIN32@33 #ifndef FILE_AND_MEM_READER_HHHH@26 fopen@30,97 fread@30,183 free@6
+src/Libraries/adlmidi/fraction.hpp	6249	663855cbdea78ba8cfe0509db2f83176d0628a08eb878433eded1014b7261709	#if 1@19 #ifdef _MSC_VER@86,118 #ifndef bqw_fraction_h@1
+src/Libraries/adlmidi/include/adlmidi.h	39648	2693a6954a78b70ecc95df05fb4531f479165fb862933038521474260232cff2	#elif defined(_MSC_VER)@62 #if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L)@45 #ifdef __GNUC__@60 #ifdef __cplusplus@27,1146 #ifndef ADLMIDI_H@24 __attribute__@61 free@2,10,1134
+src/Libraries/adlmidi/include/adlmidi.hpp	1670	99ad0782c28354f18b51b8816d82a1a90441efdf60fd0081e95cc16f0e58b1d2	#ifndef ADLMIDI_HPP@24 free@2,10
+src/Libraries/adlmidi/midi_sequencer.h	5106	4afd521a3a99b867ba008f104032cc8309295caf330f48c34dde76d7cc976a91	#ifdef __cplusplus@29,130 #ifndef BISQUIT_AND_WOHLSTANDS_MIDI_SEQUENCER_HHHH@26 free@6
+src/Libraries/adlmidi/midi_sequencer.hpp	19218	1eac5e7b44baa7fe9f352d6d0ce8c7fdf5d1a39f63597c6229ce0ac9f2632e32	#ifndef BISQUIT_AND_WOHLSTANDS_MIDI_SEQUENCER_HHHHPPP@26 free@6 open@556
+src/Libraries/adlmidi/midi_sequencer_impl.hpp	74175	cd51062184d46dd2e19e795a9bc069611fa57a9e40c009bdf185a8c8bf460c8c	#       ifdef _WIN64@37,43 #   ifdef _MSC_VER@36 #if 0@1442 #if 0 /* Print all tempo events */@1152 #if 1 //Use this to record WAVEs for comparison before/after implementing of this@777 #if defined(_WIN32) && !defined(__WATCOMC__)@35 #ifdef DEBUG_TIME_CALCULATION@653,661,709,754,910,968,984 #ifdef ENABLE_BEGIN_SILENCE_SKIPPING@930,1012,1622 #ifndef BWMIDI_DISABLE_MUS_SUPPORT@51,1844 #ifndef BWMIDI_DISABLE_XMI_SUPPORT@55,1886 #ifndef _WIN32@1802 free@6,1783,1872,1920 malloc@1850,1899
+src/Libraries/adlmidi/wopl/wopl_file.c	16326	9376321c090b4ba2118bdb98edca576c256cc40c381548b3827828b603764aa6	calloc@85,90,91 free@6,100,102,103
+src/Libraries/adlmidi/wopl/wopl_file.h	9644	d507bd90bbc559643b28fba9cb4f25f271ae90fcf9d09fef0a8b8d9d5829a378	#if !defined(__STDC_VERSION__) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ < 199901L)) \@35 #ifdef __cplusplus@31,289 #ifndef WOPL_FILE_H@25 free@6
+src/MacSrc/InitMac.c	1492	a1aeb4f1a1aa068cef3ef6e70b6b678ee816f3e595448226b9dec91578fe3d8e	SDL@26 free@7
+src/MacSrc/InitMac.h	1385	80130a24e4c42bb70f0cc6e52cf19022eb8e7b71c1dd9e8aafbe22310dae757b	free@7
+src/MacSrc/MacTune.c	14756	188ff0179248e2968cad76ed20a9453fa88459c897891315fab7aa8d96a40fb6	#ifndef __powerc@106 free@5 open@94,321,326
+src/MacSrc/MacTune.h	2632	55be93f6f1707ad6219ea9010df12b831c90a5c439943307aaea957651e8ca29	free@5
+src/MacSrc/Modding.c	3785	593d2a366ec7ac11a30f0a44dc8d66d68f0f526e2d69c05edf9d4c5756f0f4cf	#ifdef _WIN32@122 free@5,131 malloc@43,54,117 opendir@109
+src/MacSrc/Modding.h	1391	1f74ec47de8351d94436e1fc18c0dfc886b9020450361c33743722abc1c14d72	#ifndef __MODDING_H@20 free@5
+src/MacSrc/OpenGL.cc	30991	4ec0ca6076e8c018c58fc89fcd61c234f8b03a8165561974252a48028f8afb6c	#ifdef USE_OPENGL@1 #ifdef _WIN32@6,312 #ifdef __APPLE__@12,187 SDL@8,19,86 SDL_AllocPalette@341,342 SDL_BLENDMODE_BLEND@512 SDL_BlitSurface@679,693 SDL_Color@878 SDL_ConvertSurfaceFormat@635 SDL_CreateRGBSurfaceFrom@629,631 SDL_CreateTextureFromSurface@511 SDL_DestroyTexture@515 SDL_FreeSurface@606,607,647,648 SDL_GLContext@80 SDL_GL_CreateContext@306 SDL_GL_GetCurrentContext@299 SDL_GL_MakeCurrent@348,400,427,459,546,566,601,737,776,834,912,944 SDL_GL_SHARE_WITH_CURRENT_CONTEXT@305 SDL_GL_SetAttribute@305 SDL_GetBasePath@189,193 SDL_GetRendererOutputSize@447 SDL_GetWindowSize@337,450 SDL_PIXELFORMAT_RGBA32@635 SDL_Palette@39,83,84,407 SDL_RenderCopy@514 SDL_RenderGetLogicalSize@351,434,549 SDL_RenderPresent@518 SDL_Renderer@38 SDL_SetPaletteColors@409 SDL_SetSurfacePalette@619,621,678 SDL_SetTextureBlendMode@512 SDL_Surface@46,47,456,617,625,635 SDL_Texture@511 SDL_memmove@687,689 SDL_opengl@20 USE_OPENGL@981 fopen@198 free@604 glAlphaFunc@322 glAttachShader@233,234 glBegin@485,755,803,891,932 glBindFramebuffer@260,278,286,289 glBindRenderbuffer@263,279,287,290 glBindTexture@162,268 glBlendFunc@321 glCheckFramebufferStatus@272 glClear@460,558 glClearStencil@557 glCompileShader@169 glCreateProgram@232 glCreateShader@167 glDeleteTextures@608 glDisable@153,559 glEnable@151,317,318,319,320,555,906 glEnd@498,761,816,900,936 glFlush@501 glFramebufferRenderbuffer@265 glFramebufferTexture2D@270 glGenFramebuffers@259 glGenRenderbuffers@262 glGenTextures@267,328,572 glGetAttribLocation@243,244,245 glGetError@506 glGetShaderInfoLog@175 glGetShaderiv@172 glGetUniformLocation@239,240,241,242 glLinkProgram@235 glPixelStorei@568,702 glPointSize@914 glRenderbufferStorage@264 glScissor@556 glShaderSource@168 glStencilFunc@908,922 glStencilOp@907,921 glTexImage2D@269,574,582,703 glTexParameteri@482,483,743,744,746,747,787,788,790,791,882,883,885,886,926,927,929,930 glUniform1i@475,503,801,818 glUniformMatrix4fv@247,248,477,478,752,753,783,784,837,838,917,918 glUseProgram@236,471,740,779,836,916 glVertex3f@488,491,494,497,726,806,809,812,815,967 glVertexAttrib1f@487,490,493,496,725,805,808,811,814,966 glVertexAttrib2f@486,489,492,495,724,804,807,810,813 glVertexAttrib4f@824 glViewport@291,466,552 open@200 opengl_begin_sensaround@972 opengl_begin_stars@911 opengl_bitmap@770 opengl_cache_texture@565,644 opengl_cache_wall_texture@652 opengl_change_palette@384 opengl_clear_texture_cache@595 opengl_draw_poly@828 opengl_draw_star@943 opengl_draw_tmap@729 opengl_enabled@98,389,395,975,979 opengl_end_frame@399 opengl_end_sensaround@979 opengl_end_stars@935 opengl_get_texture@587,654,666 opengl_light_tmap@729,731 opengl_resize@338,347 opengl_set_stencil@562,905,939 opengl_set_viewport@542 opengl_start_frame@426 opengl_swap_and_restore@456
+src/MacSrc/OpenGL.h	2431	b753db39ad8fba9cb105f7d3a607b1f43a2891d5207aa5f76b0e850e0dc18d43	#ifdef USE_OPENGL@11 #ifdef __cplusplus@4,69 #ifndef __MACSRC_OPENGL_H@1 SDL@9 SDL_Surface@22,50 opengl_begin_sensaround@36,64 opengl_begin_stars@31,59 opengl_bitmap@28,56 opengl_cache_wall_texture@14,42 opengl_change_palette@23,51 opengl_clear_texture_cache@15,43 opengl_draw_poly@29,57 opengl_draw_star@30,58 opengl_draw_tmap@26,54 opengl_end_frame@35,63 opengl_end_sensaround@37,65 opengl_end_stars@32,60 opengl_light_tmap@27,55 opengl_resize@20,48 opengl_set_stencil@33,61 opengl_set_viewport@25,53 opengl_start_frame@34,62 opengl_swap_and_restore@22,50
+src/MacSrc/Prefs.c	47255	d188a5e7f9afa19527d621a0c8cd22b5b8f7e6356e9b65a8e4ae3f1da6e9c077	#ifdef AUDIOLOGS@481,530 #ifdef USE_FLUIDSYNTH@101 SDL_GetPrefPath@139,612 SDL_free@141,614 fopen@134,164,259,607,638,933,1143,1150 free@5 hotkey_add@620,705,731,736 hotkey_callback@522 hotkey_init@628 open@166,261,1149
+src/MacSrc/Prefs.h	2489	4d757625cc99184600dcf4fa7bd9ef15ee20731b131a3a1b3ae12cee3b1d8656	#ifdef USE_FLUIDSYNTH@82 USE_FLUIDSYNTH@84 free@5
+src/MacSrc/SDLSound.c	5967	2bbea15d5cd50df87b73b53b9e2032f40ea37990b0c56924b48e1efe164afff5	#ifdef USE_SDL_MIXER@6 Mix_AllocateChannels@48 Mix_Chunk@10,65 Mix_CloseAudio@55 Mix_FreeChunk@75,80,92 Mix_HaltChannel@90 Mix_HookMusic@50 Mix_Init@40 Mix_LoadWAV_RW@65 Mix_OpenAudio@44 Mix_PlayChannel@72 Mix_Playing@97,118 Mix_SetPanning@126 Mix_Volume@122 Mix_VolumeMusic@51 SDL@34,180 SDL_AudioDeviceID@30 SDL_AudioSpec@22 SDL_AudioStream@12 SDL_AudioStreamClear@109 SDL_CloseAudio@56 SDL_GetError@34 SDL_OpenAudioDevice@31 SDL_RWFromConstMem@65 SDL_mixer@8 fread@164,165,166,167 open@34,45
+src/MacSrc/Shock.c	10366	94527fca1bf8654da68cc30a96ef080b283e8c3ce07bac3047c5c428269481b8	#ifdef _WIN32@33,107,121 SDL@39 SDLDraw@288,344 SDL_AllocPalette@266 SDL_AudioDeviceID@67 SDL_Color@293 SDL_CreateRenderer@281 SDL_CreateTextureFromSurface@359 SDL_CreateWindow@261 SDL_DISABLE@275 SDL_DestroyTexture@364 SDL_FALSE@378,384 SDL_GL_ALPHA_SIZE@243 SDL_GL_BLUE_SIZE@239 SDL_GL_BUFFER_SIZE@244 SDL_GL_CONTEXT_MAJOR_VERSION@235 SDL_GL_CONTEXT_MINOR_VERSION@236 SDL_GL_CONTEXT_PROFILE_CORE@234 SDL_GL_CONTEXT_PROFILE_MASK@234 SDL_GL_DEPTH_SIZE@240 SDL_GL_DOUBLEBUFFER@242 SDL_GL_GREEN_SIZE@238 SDL_GL_RED_SIZE@237 SDL_GL_STENCIL_SIZE@241 SDL_GL_SetAttribute@234,235,236,237,238,239,240,241,242,243,244 SDL_GetRelativeMouseMode@377 SDL_GetWindowSize@381 SDL_HINT_NO_SIGNAL_HANDLERS@227 SDL_HINT_RENDER_DRIVER@228 SDL_INIT_AUDIO@229 SDL_INIT_TIMER@229 SDL_INIT_VIDEO@229 SDL_Init@229 SDL_Palette@64 SDL_Quit@277 SDL_RENDERER_PRESENTVSYNC@281 SDL_RaiseWindow@279 SDL_Rect@362 SDL_RenderClear@358 SDL_RenderCopy@363 SDL_RenderPresent@367 SDL_RenderSetLogicalSize@282 SDL_Renderer@65 SDL_SetHint@227,228 SDL_SetPaletteColors@336 SDL_SetRelativeMouseMode@378,384 SDL_SetSurfacePalette@337,338 SDL_ShowCursor@275 SDL_ShowWindow@290 SDL_TRUE@377,384 SDL_Texture@359 SDL_WINDOWPOS_CENTERED@261 SDL_WINDOW_ALLOW_HIGHDPI@262 SDL_WINDOW_HIDDEN@262 SDL_WINDOW_OPENGL@262 SDL_WINDOW_RESIZABLE@262 SDL_WarpMouseInWindow@382 SDL_Window@63 chdir@35,135 free@5 opengl_change_palette@341 opengl_swap_and_restore@350
+src/MacSrc/Shock.h	1779	9b7dab9de71d6267517d92dcaba98bfb1a6df4210274312ae644ef2f8f05ed12	SDL@28 SDLDraw@37 SDL_Renderer@54 SDL_Window@55 chdir@42 free@6
+src/MacSrc/ShockBitmap.c	2718	6e047633d7a0bacfcc123820ffc8d4c34fcfc590b795c83a70021ecc5cb59984	SDL@74,80 SDL_CreateRGBSurface@72,78 SDL_FreeSurface@66,69 SDL_RenderClear@43 SDL_RenderSetLogicalSize@51 SDL_SetWindowFullscreen@46 SDL_SetWindowPosition@49 SDL_SetWindowSize@48 SDL_Surface@34,35 SDL_WINDOWPOS_CENTERED@49 SDL_WINDOW_FULLSCREEN_DESKTOP@46 free@7
+src/MacSrc/ShockBitmap.h	1162	72561f4f79bd37a6631e9c848e0061586a0726f2d4dc552ac68f0c14187fe044	SDL@23 SDL_Surface@28,30 free@7
+src/MacSrc/Xmi.c	26092	4e607e5d72a3b5ee8345a321c2297e0c5953fbefcda99ffcf057e5af8eb2db29	#ifdef USE_FLUIDSYNTH@735,787 SDL@1 SDL_AtomicGet@478,554,576,592,622,653,659,662,667,684,708,884 SDL_AtomicSet@470,471,508,551,569,572,573,588,589,643,651,665,696,700,701,831 SDL_CreateMutex@692 SDL_CreateThread@704 SDL_Delay@596,623,654,663,668,709,829,833 SDL_DestroyMutex@847 SDL_DetachThread@705 SDL_GetTicks@480,562,586 SDL_LockMutex@28,431,510,519,677,715,775,808,836,853,863,876 SDL_Thread@688 SDL_UnlockMutex@31,37,435,517,545,681,766,801,815,818,843,857,867,888 SDL_atomic_t@18,19,20 SDL_memset@35 SDL_mutex@23 fread@157 free@49,50,56,60,64,158,169,186,221,230,243,420,426,625,631 malloc@73,88,105,121,156,250,251,252,395
+src/MacSrc/Xmi.h	1512	df211d43c5bf8b99a0b0105e605f08c9a78ac696b2349a1f297fd651bcfdf326	SDL_atomic_t@48,49,50
+src/MusicSrc/MusicDevice.c	41050	24744a26b295bdc9048902528bd1c6609ddfa74389c5912740d329e4a25ca9c6	# if defined(USE_ALSA)@14 # ifndef WIN32_LEAN_AND_MEAN@6 #elif defined(USE_ALSA)@366,431,476,596,666,691,716,741,767,792,816,840,905,996 #if FLUIDSYNTH_VERSION_MAJOR >= 2@1133 #if WIN32@1233 #if defined(WIN32) || defined(USE_ALSA)@628 #ifdef USE_FLUIDSYNTH@1010,1334 #ifdef WIN32@4,364,405,458,586,658,684,709,734,759,784,809,837,892,994,1187 #ifdef __APPLE__@21,1031,1199,1259 SDL@22 SDL_GetBasePath@1033,1201,1261 USE_FLUIDSYNTH@1316 connect@557,565 free@48,216,612,1083 malloc@156,332,976,1295 open@455,468,471,484,848,916 opendir@1203,1205,1263,1265
+src/MusicSrc/MusicDevice.h	1674	28e8594d2c4c3f806aedc7728b107e47bd83b88e935c51c737d338db0e3d208f	#ifdef USE_FLUIDSYNTH@10 open@37
+src/Shock Build Notes	392	7272cff062c149cdf2c17622aa16e472d4ecbefbc1d3775ed0e5cea0d1bfa411	open@4,6

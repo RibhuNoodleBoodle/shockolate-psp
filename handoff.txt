@@ -1,0 +1,11 @@
+Shockolate PSP • preserve game behavior, use native GE and PSP input.
+main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
+Current M01 Desktop baseline, pending explicit implementation authorization.
+Planning complete. No port code. Files added: PORTING_OBJECTIVES.md, PORTING_ARCHITECTURE.md, PORTING_RULES.md, MILESTONE_PLAN.md, REFERENCES.md, PROJECT_STATUS.md, handoff.txt, research/{.gitignore,SOURCE_INDEX.tsv,REPOSITORY_AUDIT.md,PSP_PLATFORM_RESEARCH.md,PORTABILITY_MATRIX.md,GRAPHICS_BACKEND_PLAN.md,INPUT_AND_CONTROLS.md,PERFORMANCE_AND_MEMORY_PLAN.md}, implementation_prompts/INDEX.md and its 29 listed files. Local evidence research/{baseline/,host/,configure.log,host.log}.
+Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source and game/. Never stage private data. Source tree required separately from planning commits.
+Navigate CMakeLists.txt:24–184 and src/Libraries/SND/Source/lgsndx.h:31. src/MacSrc/Shock.c main enters src/GameSrc/mainloop.c. Desktop oracle precedes PSP integration.
+GNU 15.2, CMake ≥3.28, SDL2 2.32.10. Offline defaults failed at libfluidsynth target, sound-off compile still needs SDL_mixer.h. No game tests run. Missing PSP compiler and unverified target SDL services remain later gates.
+Single next task after authorization: execute implementation_prompts/01_desktop_baseline.md to pin root-local SDL2_mixer 2.8.2 requirements and create port/desktop.cmake for a reproducible desktop link. From root after PORTING_RULES.md shell setup and M01 file creation run
+cmake -S . -B .port/desktop -C port/desktop.cmake -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+cmake --build .port/desktop --target systemshock -j4
+cmake -P port/tests/M01.cmake

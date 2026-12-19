@@ -1,0 +1,237 @@
+# Ordered gates
+
+All pending. Each section is one independently reviewed commit and authorized push checkpoint with its title and ID. Require the previous passing gate. Preserve unrelated files and desktop behavior. Paths in the deliverable sentence are proposed changes. Source citations are inspection anchors. Each step also owns port/tests/ID.cmake and scoped fixtures, status, requirements and handoff. Register target files in port/psp/CMakeLists.txt and targets.cmake as available. Use the matching numbered prompt for commands. If blocked, keep last working target selectable, isolate changes and document failure. Roll back a published regression only with a separately reviewed corrective commit. Never discard work. Record hash, branch, test logs, push result, open issues and one next action after every gate.
+
+First establish a desktop oracle because source is mostly untracked. Probe services before binding them. Prove native presentation and synthetic fixtures before loading levels to isolate hardware failures. Defer geometry decisions until gameplay produces a representative load. Test media after silent gameplay to separate compute and audio contention. Recheck budgets with all services before campaign and device signoff.
+
+## M01 Desktop baseline
+
+After planning review, inspect CMakeLists.txt:24–184, src/Libraries/SND/Source/lgsndx.h:31. Deliver port/desktop.cmake, port/requirements.md.
+
+Inventory SDL and mixer headers and imported targets. Pin a compatible local mixer and transitive requirements, set paths in a CMake initial cache, enable sound and disable optional synth and GL. Record the source digest and build system versions.
+
+Pass when verified — systemshock links offline twice, missing dependency gives actionable error, capture startup to setup with private data or record separate runtime block. Risk — Missing mixer despite sound off. Hand off to M02 SDK smoke.
+
+## M02 SDK smoke
+
+After M01, inspect REFERENCES.md B, CMakeLists.txt:443. Deliver port/psp/CMakeLists.txt, port/psp/main.c, port/sdk.lock.
+
+Verify local SDK identity and cross tools. Build a separate C hello target with module metadata, exit callback and create_pbp_file. Print build ID, check link map and PBP.
+
+Pass when verified — PPSSPP shows correct ID and exits cleanly three times, absent toolchain fails before host fallback. Risk — Host linker leakage. Hand off to M03 Target structure and ABI.
+
+## M03 Target structure and ABI
+
+After M02, inspect src/Libraries/CMakeLists.txt, CMakeLists.txt:12–49,185–208. Deliver port/psp/abi.cpp, port/psp/targets.cmake.
+
+Split PSP source manifest from desktop, wire C and C++ link probe with generated version header. Assert signed char, integer widths, alignment, byte order and fixed arithmetic, emit ELF map.
+
+Pass when verified — Probe matches host fixed-width vectors, intentionally wrong width fails, hello still boots. Risk — Packed loads and C++ runtime size. Hand off to M04 SDL2 compatibility.
+
+## M04 SDL2 compatibility
+
+After M03, inspect src/MacSrc/Shock.c:229, src/MacSrc/SDLSound.c:18. Deliver port/psp/sdl_probe.c, port/services.md.
+
+Build isolated SDL2 probe using platform research table. Separate video from nonvideo tests, record exact version, drivers and errors. Choose per-service native fallback and verify a clean return to hello.
+
+Pass when verified — Each service has a measured result or an explicit disabled path, no SDL3 linkage, failed initialization unwinds. Risk — SDL video may claim GU. Hand off to M05 Lifecycle and clock.
+
+## M05 Lifecycle and clock
+
+After M04, inspect src/MacSrc/Shock.c:145, src/GameSrc/mainloop.c:125, src/GameSrc/tickcount.c TickCount. Deliver port/platform.h, port/psp/lifecycle.c, port/psp/main.c.
+
+Define start, now_ms, suspend, resume and stop with one owner. Queue callback flags, convert elapsed ticks using wide intermediates and drain in reverse order. Keep hello runnable.
+
+Pass when verified — Controlled clock matches 100/357 conversion including wrap test, failed start and suspend produce no stale delta or double cleanup. Risk — Long stalls corrupt simulation. Hand off to M06 Resource paths.
+
+## M06 Resource paths
+
+After M05, inspect src/MacSrc/Modding.c AddResourceFile, src/Libraries/RES/Source/caseless.c, resfile.c. Deliver port/paths.h, port/psp/paths.c.
+
+Define read and write roots. Resolve res/data case once, bound component lengths and reject traversal. Test open, seek and close through adapter with synthetic file before RES integration.
+
+Pass when verified — Mixed-case file reads exactly, missing file, duplicate case and read-only save path report errors without touching originals. Risk — Storage semantics. Hand off to M07 Control classifier.
+
+## M07 Control classifier
+
+After M06, inspect src/GameSrc/movekeys.c parse_motion_key, src/MacSrc/Prefs.c:551–575. Deliver port/pad.h, port/pad.c.
+
+Define timestamped samples, ownership and action edges. Implement complete input plan conflict table, neutral gates, radial scaling and configurable timers. Serialize traces for host replay.
+
+Pass when verified — All gameplay mappings and boundary cases give identical action sequences at three dispatch rates, overflow cancels safely. Risk — Duplicate actions. Hand off to M08 Pad and pointer transport.
+
+## M08 Pad and pointer transport
+
+After M07, inspect src/Libraries/INPUT/Source/sdl_events.c pump_events, mouse.c:655, src/Libraries/UI/Source/event.c uiPoll. Deliver port/psp/controller.c, port/pointer.c, port/pointer.h.
+
+Read native samples into bounded queue, apply classifier once per generation. Produce logical mouse motion, button pairs and capture using shared viewport. Instrument sample loss with mock UI sink.
+
+Pass when verified — Device trace covers all corners, drift, held drag, disconnect and nested switch without gameplay leakage. Risk — Missed short taps. Hand off to M09 GE display.
+
+## M09 GE display
+
+After M08, inspect src/MacSrc/Shock.c SDLDraw, REFERENCES.md E/G. Deliver port/psp/ge.c, port/psp/ge.h.
+
+Reserve VRAM offsets and aligned list, implement begin, finish, fence and swap. Clear alternating colors with four corner markers, add guard checks and teardown.
+
+Pass when verified — 1000 correct frames and resume, forced undersized list fails safely, nonvideo SDL coexistence checked. Risk — Cache or stride artifacts. Hand off to M10 Indexed frame transport.
+
+## M10 Indexed frame transport
+
+After M09, inspect src/MacSrc/ShockBitmap.c SetupOffscreenBitmaps, src/MacSrc/Shock.c SetSDLPalette. Deliver port/frame.h, port/psp/present.c.
+
+Define borrowed frame and palette generations, implement pitched staging and CLUT strips per graphics plan. Share exact viewport with pointer. Test CPU conversion fallback when T8 fails.
+
+Pass when verified — Padded checkerboard, palette-only fade and index 255 fixtures match reference, invalid pitch rejected. Risk — Clipped edges or stale palette. Hand off to M11 Canvas and fonts.
+
+## M11 Canvas and fonts
+
+After M10, inspect src/GameSrc/screen.c:152, src/Libraries/2D/Source/ctxmac.h gr_set_font, src/GameSrc/gamestrn.c get_string. Deliver port/psp/canvas.c, port/psp/canvas.h.
+
+Link minimal flat8 and font paths with indexed storage. Bind rowbytes and palette lifetimes, render synthetic glyphs, clipped text and cursor to frame transport.
+
+Pass when verified — Indexed CRC matches desktop including clipped strings, missing glyph fallback bounded and legible. Risk — Canvas pitch and localization. Hand off to M12 Bitmap resources.
+
+## M12 Bitmap resources
+
+After M11, inspect src/GameSrc/citres.c master_load_bitmap_from_res, src/Libraries/RES/Source/resload.c:93, lzw.c. Deliver port/psp/resources.c, port/resources.h.
+
+Connect paths to RES read subset. Validate lengths, instrument locks and scratch, decode raw and RSD8 fixtures, cap cache and release between levels.
+
+Pass when verified — Compare bytes and anchors with desktop, truncated stream and forced eviction cannot free pinned data. Risk — Decode spikes. Hand off to M13 Object interpreter safety.
+
+## M13 Object interpreter safety
+
+After M12, inspect src/Libraries/3D/Source/interp.c g3_interpret_object, clip.c, matrix.c. Deliver port/model_read.h, src/Libraries/3D/Source/interp.c.
+
+Trace bytecode bounds and opcode argument widths. Introduce checked alignment-safe reads where needed, separate runtime handles from serialized offsets. Run same model through CPU transform and clip.
+
+Pass when verified — Host and target match polygon order and landmarks for aligned and odd-address fixtures, bad opcode rejected. Risk — Pointer casts corrupt model state. Hand off to M14 World frame.
+
+## M14 World frame
+
+After M13, inspect src/GameSrc/frmain.c fr_rend, frterr.c, rendtool.c:435, gamerend.c gamesys_draw_func, render.c render_run. Deliver port/psp/scene.c, port/psp/scene.h.
+
+Link software traversal with deterministic static room harness. Bind callback tables and frame sink, preserve clipping, camera, overlaps, palette effects and HUD composition. Add real room capture when level loader lands.
+
+Pass when verified — Reference room and overlap captures meet graphics criteria, camera allocation failure returns safely. Risk — Hidden GL dependencies. Hand off to M15 World loading.
+
+## M15 World loading
+
+After M14, inspect src/GameSrc/saveload.c load_current_map, archiveformat.c, gamewrap.c decode_player, objsim.c obj_init. Deliver port/psp/world.c, port/world.h.
+
+Open private archive through RES adapter. Decode one map with objects using existing formats. Validate IDs, dispose partial state, bind world to room harness and cycle levels.
+
+Pass when verified — Real room landmarks and object counts match desktop twice, corrupt map rejected without leaks. Risk — Archive layout. Hand off to M16 Simulation clock and events.
+
+## M16 Simulation clock and events
+
+After M15, inspect src/GameSrc/gameloop.c game_loop, gamesys.c gamesys_run, schedule.c compare_tstamps, trigger.c comparator_check. Deliver port/psp/simulation.c, port/simulation.h.
+
+Connect fixed trace clock to update_state and existing event dispatch in loaded world. Preserve pause gates and quest data, record deterministic event IDs and times.
+
+Pass when verified — Timed switch and door sequence matches desktop, paused ticks and wrap do not duplicate events. Risk — Event ordering. Hand off to M17 AI and collision.
+
+## M17 AI and collision
+
+After M16, inspect src/GameSrc/newai.c ai_run, pathfind.c request_pathfind, physics.c cit_collision_callback, src/Libraries/EDMS. Deliver port/psp/actors.cpp, port/actors.h.
+
+Link EDMS and FIXPP, expose C bridge only where needed. Run normal game_loop order with seeded AI, movement and collision callbacks. Record state hashes per tick.
+
+Pass when verified — Enemy reaches same waypoint, blocked route stays blocked, door collision and projectile damage agree within documented fixed units. Risk — CPU spikes and arithmetic drift. Hand off to M18 Gameplay integration.
+
+## M18 Gameplay integration
+
+After M17, inspect src/GameSrc/input.c input_chk and fire_player_weapon, movekeys.c process_motion_keys, mouselook.c mouse_look_physics, mainloop.c mainloop. Deliver port/psp/play.c, port/psp/main.c, src/GameSrc/mainloop.c.
+
+Connect mode dispatch and single input pump, target use and fire at current aim, feed motion and look separately. Route SDLDraw through frame sink. Launch controlled gameplay fixture and return to shell.
+
+Pass when verified — Movement, cyber look, jump, lean, stance, lantern, weapons, use, held attack and pause trace match action counts, invalid target harmless. Risk — Input order changes. Hand off to M19 Menus and inventory.
+
+## M19 Menus and inventory
+
+After M18, inspect src/GameSrc/setup.c, invent.c push_inventory_cursors, newmfd.c, src/Libraries/UI/Source/event.c uiPoll. Deliver port/psp/menu.c, port/menu.h.
+
+Enter setup at boot, register focus stack for main menu, inventory, map, MFD and dialogs. Connect pointer events, drag capture and scrolling, map unhandled right tap to reject.
+
+Pass when verified — Open and close every mode, drag item and use keypad, no fire or movement on held transitions. Risk — Invisible focus. Hand off to M20 Mini-games and text.
+
+## M20 Mini-games and text
+
+After M19, inspect src/GameSrc/mfdgames.c mfd_games_handler:243–267 and 1439–1443, src/GameSrc/gamewrap.c saveload_string. Deliver src/GameSrc/mfdgames.c, port/psp/text.c, port/psp/minigame.c.
+
+Extract GamesMenu transition for stop action, forward modified click via Triangle. Build pointer character grid and bounded edit buffer for keyboard-only fields.
+
+Pass when verified — Play Pong, test modifier-dependent click and Circle stop once, accept/cancel full-length name and guard overflow. Risk — Right-click conflicts. Hand off to M21 Audio output and SFX.
+
+## M21 Audio output and SFX
+
+After M20, inspect src/MacSrc/SDLSound.c snd_start_digital and snd_sample_play, src/GameSrc/sndcall.c. Deliver port/audio.h, port/psp/audio.c.
+
+Use M04 device result to open one sink, preallocate voice handles and mix ring. Preserve stop, pan, volumes and sample ownership. Silence on underflow and drain on suspend.
+
+Pass when verified — Impulse stereo and concurrent effects match timing, invalid handle harmless, device reopen succeeds. Risk — Callback starvation. Hand off to M22 Renderer profile decision.
+
+## M22 Renderer profile decision
+
+After M21, inspect src/MacSrc/OpenGL.cc draw_vertex and opengl_bitmap, src/GameSrc/frpipe.c. Deliver port/psp/ge_metrics.c, port/renderer-decision.md.
+
+Time dense world and HUD separately, capture state transitions and upload bytes. Evaluate indexed route against budget. If draw-bound specify isolated ordered batch experiment for approval before replacing any path.
+
+Pass when verified — Publish measurements and retain working fallback, reject incomplete traces. Block dependent performance signoff if new renderer work required. Risk — Premature optimization. Hand off to M23 Speech and cutscenes.
+
+## M23 Speech and cutscenes
+
+After M22, inspect src/GameSrc/cutsloop.c cutscene_audiostream, audiolog.c, src/MacSrc/SDLSound.c. Deliver port/psp/stream.c, port/stream.h.
+
+Stream bounded speech items and movie chunks into same sink. Drive palette frames against sample clock and handle skip, pause, EOF and cleanup.
+
+Pass when verified — Intro and log complete with ≤1 frame drift, truncated input or skip releases buffers and restores palette. Risk — A/V drift. Hand off to M24 Music sequencing.
+
+## M24 Music sequencing
+
+After M23, inspect src/MacSrc/Xmi.c MyThread and ShutdownReadXMI, src/MusicSrc/MusicDevice.c, src/GameSrc/musicai.c. Deliver port/psp/music.c, port/music.h.
+
+Connect theme changes to XMI scheduler, measure ADLMIDI cost and route synthesis into existing sink. Bound synchronization and join before shutdown.
+
+Pass when verified — Theme transition and note times match trace within one audio block, failed bank and repeated shutdown safe. Risk — Synth exceeds CPU. Hand off to M25 Persistence and preferences.
+
+## M25 Persistence and preferences
+
+After M24, inspect src/GameSrc/gamewrap.c save_game, saveload.c save_current_map, src/MacSrc/Prefs.c GetPrefsPathFilename. Deliver port/psp/storage.c, port/storage.h.
+
+Redirect settings and current archive to writable tree. Preserve enhanced player layout and legacy decoder. Write temporary sibling, close, verify, retain known good backup then replace and recover.
+
+Pass when verified — Desktop↔PSP round trip inventory, quest, map and settings, legacy fixture loads, simulated full disk and interruption preserve previous save. Risk — Partial writes. Hand off to M26 Memory and timing.
+
+## M26 Memory and timing
+
+After M25, inspect src/GameSrc/cybmem.c:150, frsetup.c:449, src/Libraries/RES/Source/resload.c:93. Deliver port/psp/metrics.c, port/benchmark.md.
+
+Run memory plan scenes, record map, stacks, decoder peaks and frame percentiles. Apply one measured cache or allocation fix if needed, rerun identical traces.
+
+Pass when verified — Meet all memory plan limits or document failing scene and stop for focused follow-up, injected OOM unwinds. Risk — Fragmentation. Hand off to M27 Campaign regression.
+
+## M27 Campaign regression
+
+After M26, inspect src/GameSrc/mainloop.c citadel_loops, gamewrap.c closedown_game, src/GameSrc/cyber.c. Deliver port/campaign.md, port/tests/campaign.tsv.
+
+Record private save IDs and trace normal progression, level returns, hacking, cyberspace, death, load, end sequence and restart. Compare desktop progression and optional hardware functions.
+
+Pass when verified — Complete campaign from new game with no blockers or unexplained state drift, corrupted slot rejected. Risk — Late scripted dependencies. Hand off to M28 Package and device.
+
+## M28 Package and device
+
+After M27, inspect port/psp/CMakeLists.txt, README.md:34–59. Deliver port/package.cmake, port/device.md.
+
+Build clean PBP staging tree with code and license allowlist, verify digest, test missing data message then private data. Run platform boot and performance protocol on emulator and authorized devices.
+
+Pass when verified — Three cold boots each, suspend, saves and full benchmark pass on target hardware, no commercial data shipped. Risk — Emulator hides device faults. Hand off to M29 Release record.
+
+## M29 Release record
+
+After M28, inspect port/device.md, port/requirements.md, LICENSE, COPYING.txt. Deliver port/release.md, port/manifest.tsv.
+
+Rebuild from pinned inputs, compare manifest and licenses, document controls, save backup, setup, known limitations and rollback. Link evidence by commit and device.
+
+Pass when verified — Independent rebuild and clean install match reviewed manifest, missing license or test blocks signoff. Risk — Unreproducible distribution. Hand off to retain release evidence and await direction.
