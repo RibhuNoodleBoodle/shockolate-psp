@@ -1026,6 +1026,9 @@ uchar MacQuitFunc(ushort keycode, uint32_t context, intptr_t data) {
 }
 
 uchar MacResFunc(ushort keycode, uint32_t context, intptr_t data) {
+#ifdef PSP_FULL_GAME
+    return TRUE;
+#endif
     DoubleSize = !DoubleSize;
     change_svga_screen_mode();
 

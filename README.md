@@ -29,9 +29,19 @@ PSP/GAME/SHOCKOLATE/
 
 For an update, replace only `EBOOT.PBP`. Keep the directory writable for saves, preferences and the boot log.
 
+## Display
+
+The PSP renders a 320×200 canvas and stretches it to fill the 480×272 screen. The 3D view keeps the original vertical framing and widens the horizontal field of view from 80° to about 96°. The HUD and pointer use the original canvas coordinates. Saved desktop resolution and half-resolution settings are ignored on PSP.
+
+### Performance measurements
+
+The top-left counter shows gameplay frames presented per second, refreshed every half second. Pausing or leaving gameplay resets the sample. After playing for at least five seconds, look for `perf` lines in `psp_boot.log` before restarting.
+
+Each line summarizes a sampling window. `frames` counts successful presentations and `draws` counts frames that ran the world renderer. Times are in microseconds (1,000 µs = 1 ms). `avg`, `p95` and `max` describe frame intervals. The remaining fields give average time per frame spent rendering, simulating physics, submitting the display list, waiting for the GE and swapping buffers (including VSync). Other game logic and I/O also contribute to frame time.
+
 ## Controls
 
-Press **Select** to switch between the pointer-driven HUD and fullscreen play. If the nub moves a cursor when you want to walk, switch to fullscreen. If it turns your view, press **D-pad Down** to switch back to movement.
+Press **Select** to switch between the pointer-driven HUD and fullscreen play. If the nub moves a cursor when you want to walk, switch to fullscreen. If it turns your view, press **D-pad Down** to switch back to movement. This levels the camera while keeping your facing direction.
 
 | Button | Menus and HUD | Fullscreen play |
 | --- | --- | --- |

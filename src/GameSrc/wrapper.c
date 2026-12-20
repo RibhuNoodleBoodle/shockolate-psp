@@ -1573,6 +1573,10 @@ void sound_screen_init(void) {
 uchar wrapper_screenmode_hack = FALSE;
 void screenmode_change(uchar new_mode) {
     extern short mode_id;
+#ifdef PSP_FULL_GAME
+    if (new_mode != 0)
+        return;
+#endif
     mode_id = new_mode;
     QUESTVAR_SET(SCREENMODE_QVAR, new_mode);
     change_mode_func(0, 0, _current_loop);
@@ -1995,6 +1999,9 @@ void screenmode_screen_init(void) {
                 mode_ok = TRUE;
             j++;
         }
+#ifdef PSP_FULL_GAME
+        mode_ok = i == 0;
+#endif
         if (!mode_ok)
             dim_pushbutton(i);
         else if (i == convert_use_mode)

@@ -24,6 +24,7 @@
 #include "status.h"
 #include "version.h"
 
+#include "profile.h"
 #include "port/frame.h"
 #include "port/platform.h"
 #include "port/psp/ge.h"
@@ -134,12 +135,7 @@ void psp_load_failure(const char *reason) {
 void InitSDL(void) {
     gr_init();
 
-    // Clamp initial mode to 320x200 if prefs haven't requested 640x480
-    extern short svga_mode_data[];
-    if (gShockPrefs.doVideoMode < 0 || gShockPrefs.doVideoMode > 3) {
-        gShockPrefs.doVideoMode = 0;
-    }
-    gr_set_mode(svga_mode_data[gShockPrefs.doVideoMode], TRUE);
+    gr_set_mode(GRM_320x200x8, TRUE);
 
     SetupOffscreenBitmaps(grd_cap->w, grd_cap->h);
     window = &s_win_stub;
@@ -211,6 +207,7 @@ void SDLDraw(void) {
     frame.width = drawSurface->w;
     frame.height = drawSurface->h;
     frame.pitch = drawSurface->pitch;
+    extern uchar game_paused;
     static bool presented;
     bool playing = _current_loop == GAME_LOOP || _current_loop == FULLSCREEN_LOOP;
     if (!playing)
@@ -218,7 +215,13 @@ void SDLDraw(void) {
     if (playing && !presented)
         boot_trace("game: presenting");
     int result = port_present_frame(&frame, &g_psp_pal, false, NULL);
+    if (result == PORT_FRAME_OK)
+        profile_frame(playing && !game_paused);
     if (playing && !presented && result == PORT_FRAME_OK) {
+        char display[80];
+        snprintf(display, sizeof display, "display: %dx%d -> %dx%d", frame.width, frame.height,
+                 PORT_GE_SCREEN_W, PORT_GE_SCREEN_H);
+        boot_trace(display);
         presented = true;
         boot_trace("game: presented");
     }
@@ -278,8 +281,6 @@ int main(int argc, char **argv) {
 
     InitMac();
     SetDefaultPrefs();
-    // Default PSP resolution to 320x200 for fast software fr* + headroom
-    gShockPrefs.doVideoMode = 0;
     LoadPrefs();
     // Skip intro splash/cutscene on boot; go straight to the Main Menu (Journey screen)
     gShockPrefs.prefPlayIntro = 0;
@@ -318,12 +319,18 @@ int main(int argc, char **argv) {
     boot_trace("test: New Game");
     journey_difficulty_func(TRUE);
     journey_newgame_func();
-    for (int i = 0; i < 45 && mainloop_step(); ++i) {}
+    for (int i = 0; i < 45 && mainloop_step(); ++i) {
+        if (i == 15)
+            change_mode_func(0, 0, FULLSCREEN_LOOP);
+        if (i == 30)
+            change_mode_func(0, 0, GAME_LOOP);
+    }
     boot_trace("test: loop complete");
 #else
     mainloop(argc, argv);
 #endif
 
+    profile_frame(false);
     boot_trace("boot: shutdown");
     status_bio_end();
     stop_music();

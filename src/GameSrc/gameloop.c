@@ -26,6 +26,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <string.h>
 
 #include "Prefs.h"
+#ifdef PSP_FULL_GAME
+#include "profile.h"
+#endif
 #include "cyber.h"
 #include "leanmetr.h"
 #include "mainloop.h"
@@ -128,7 +131,13 @@ void game_loop(void) {
 
         if (localChanges) {
             TRACE("%s: render_run", __FUNCTION__);
+#ifdef PSP_FULL_GAME
+            uint32_t render_start = profile_now();
+#endif
             loopLine(GL | 0x1A, render_run());
+#ifdef PSP_FULL_GAME
+            profile_add(PROF_RENDER, render_start);
+#endif
 
             TRACE("%s: status_vitals_update", __FUNCTION__);
             loopLine(GL | 0x17, if (!full_game_3d) status_vitals_update(FALSE));
@@ -170,7 +179,13 @@ void game_loop(void) {
         }
 
         TRACE("%s: physics_run", __FUNCTION__);
+#ifdef PSP_FULL_GAME
+        uint32_t physics_start = profile_now();
+#endif
         loopLine(GL | 0x15, physics_run());
+#ifdef PSP_FULL_GAME
+        profile_add(PROF_PHYSICS, physics_start);
+#endif
         {
             if (!olh_overlay_on && olh_active && !global_fullmap->cyber) {
                 TRACE("%s: olh_scan_objects", __FUNCTION__);

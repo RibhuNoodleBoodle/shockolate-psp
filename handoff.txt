@@ -1,15 +1,25 @@
-Shockolate PSP • preserve game behavior, use native GE and PSP input.
-main source baseline dc3529780c4b14370695c4258f852b12d1424cab.
-M01–M28 (`6b490ad`..`a2486b4`) pushed to origin/main; M29 Release record PASSED.
-All milestones M01–M29 PASSED and verified; retain release evidence and await physical PSP device / release direction.
-M29 files added/updated: port/release.md, port/manifest.tsv, port/psp/CMakeLists.txt, port/psp/main.c, port/tests/M29.cmake, MILESTONE_PLAN.md, PROJECT_STATUS.md, handoff.txt. Local evidence: .port/logs/M29.build.log, .port/package/PACKAGE_SHA256.txt, .port/psp/{EBOOT.PBP,shockolate_psp.map}.
-Inspect git status --short --branch before editing. No writes outside this root. Preserve all user changes including modified README and LICENSE, untracked source, game/, and .port/. Never stage private data, .port/, or untracked source.
-Constraint: PSP rendering is 100% native GE (sceGu/sceGe) with zero OpenGL wrapper (no libGL/libSDL2/libpspvram in shockolate_psp).
-GNU 15.2.0, CMake 4.2.3, host SDL2 2.32.10, pinned SDL2_mixer 2.8.2, psp-gcc 15.2.0 at .port/sdk/bin, PPSSPP v2.0.1 at .port/ppsspp/app.
-M29 verified: clean rebuild .port/desktop/systemshock (EXIT 0), clean rebuild .port/psp + independent rebuild match (EBOOT.PBP SHA256=d14955ec1178ba50d64334e0cd0c7323c441b5ee2a68bd3e842d066e9c366c6f, 1385388-byte ELF), M29.cmake (M29_TEST_EXIT=0: 21 manifest entries matched, GPL-3.0 COPYING.txt/LICENSE verified, zero commercial assets, clean-install PPSSPPHeadless v2.0.1 missing-data + private-data CAMP_TEST PASS (0), zero libUI_LIB.a/OpenGL/SDL/VRAM in shockolate_psp.map). Physical PSP hardware remains UNVERIFIED ON PHYSICAL HARDWARE.
-Next optional verification on authorized physical PSP-1000/2000/3000 hardware per port/device.md and port/release.md: copy .port/package/PSP/GAME/SHOCKOLATE/ + private DATA/ to Memory Stick, confirm missing-data screen, then execute 3 cold boots + suspend + save/recovery + p95 frame benchmark. From root run:
-mkdir -p .port/tmp .port/home .port/cache .port/logs
-export TMPDIR="$PWD/.port/tmp" HOME="$PWD/.port/home" XDG_CACHE_HOME="$PWD/.port/cache"
-export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
-export PSPDEV="$PWD/.port/sdk" PATH="$PWD/.port/sdk/bin:$PATH"
-cmake -P port/tests/M29.cmake
+Shockolate PSP handoff — 2026-12-20
+
+Repository and working tree
+
+The project is on main. The last published commit before this handoff is 870c82f (Publish the full PSP game source, fix packed object reads and document installation). The M01–M29 results in PROJECT_STATUS.md and port/release.md refer to the older port/psp milestone harness. The interactive game is built from port/psp_game. Those historical harness results do not establish full-game hardware completion.
+
+Preserve local user changes. LICENSE is independently modified and was left out of the performance work. The working tree also contains unrelated untracked files, including docs/, .github/, sanitizers material and local planning inputs. Private game assets, SDKs, emulator installations, builds, device logs and backups live under game/ and .port/ and must not be published. Inspect git status before working.
+
+Current full-game state
+
+The full game includes resource-handle caching, resource validation and diagnostics, safe packed object comparisons, and a software-rendered world presented by native PSP GE. The latest local changes add a movement-mode camera reset, a 320×200 canvas stretched to 480×272, wider projection preserving vertical framing, and an FPS overlay and buffered frame-time statistics. The 320×200 and widescreen changes ignore old desktop video settings on PSP. The profile source is port/psp_game/profile.c and profile.h. These changes are separate from the historical milestone harness. The proposed native GE world renderer does not exist yet, and PSP_GE_WORLD has not been implemented.
+
+Local evidence
+
+The last profile Release build copied to the PSP card is .port/package/profile/EBOOT.PBP, SHA-256 11ca6db3d2de6d4786738ac98129ca6a6f6d6d6f133a01dcd03f597cda5a5e0a. The preceding widescreen EBOOT is backed up under .port/backups/pre-profile/. The SD card was not checked as part of this handoff.
+
+A physical PSP gameplay trace is saved at .port/logs/hardware-profile-11ca6db3.log. The user reports a 333 MHz CPU clock. Across 2,831 frames and 29 windows the trace averaged 19.62 FPS and 50.96 ms per frame. Approximate weighted means were 13.41 ms render, 1.68 ms physics, 0.91 ms submission, 8.14 ms GE wait, 8.49 ms swap and 18.32 ms outside those timers. Those waits are elapsed time, so do not assume their sum is recoverable. A run-wide p95 cannot be derived from the window percentiles. Full evidence and methodology are in implementation_prompts/PSP_PERFORMANCE.md.
+
+The recorded profile regression run passed New Game and four truncated-resource cases in PPSSPP. It exercised HUD and fullscreen projection. The desktop build also passed. These results do not establish performance targets or full gameplay, save and suspend coverage on hardware. See .port/logs/profile-reg.log, .port/logs/profile-release.log and .port/logs/profile-desktop.log.
+
+Next work
+
+Follow implementation_prompts/INDEX.md and PSP_PERFORMANCE.md, starting with 32_frame_time_attribution.md. Prompts 33–39 cover overlapping CPU/GE work, native GE world geometry, textures, objects and lighting, HUD composition, remaining CPU costs and validation. Maintain a selectable software reference, 320×200 logical HUD, widescreen FOV, input and saves. The performance targets are 60 distinct gameplay FPS in PPSSPP at normal speed and 40 FPS on physical PSP, evaluated independently. Both remain unverified targets. A stable 30 FPS hardware mode is optional.
+
+Use the real full-game build for future work. PSP_TEST_NEW_GAME=ON is an automated New Game build for disposable emulator data; OFF is the interactive build. The exact SDK setup, test procedure, input data and platform-specific acceptance criteria are in implementation_prompts/PSP_PERFORMANCE.md. Hardware deployment requires the user's current direction and must preserve saves and the previous EBOOT.

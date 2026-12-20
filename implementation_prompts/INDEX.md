@@ -34,7 +34,20 @@ After implementation authorization, run one file per gate in order. Each inherit
 
 ## Full-game PSP fixes after M29
 
-Use the local `port/psp_game` target for these two prompts. The M29 harness exercises a different executable. These are pending fixes.
+Use the local `port/psp_game` target for these two prompts. The M29 harness exercises a different executable. These describe the boot fixes already present in the local full game.
 
 * [30 Diagnose the silent boot log and close leaked files](30_psp_game_boot_trace_and_leaks.md) starts from the 20 December device log.
 * [31 Fix the menu-to-game resource load](31_psp_game_resource_loading.md) uses the measurements from 30 and verifies New Game and Continue.
+
+## Native PSP GE world rendering • 60 FPS on PPSSPP and 40 FPS on PSP
+
+Start at 32. Read the [device baseline, renderer contract and build instructions](PSP_PERFORMANCE.md) with each prompt. Keep the software path available throughout. These stages are planned work.
+
+1. [32 Measure the frame budget](32_frame_time_attribution.md) and identify unmeasured CPU time.
+2. [33 Overlap CPU and GE work](33_psp_presentation.md) with bounded frame ownership.
+3. [34 Draw real world geometry on the GE](34_world_rendering.md) using the existing visibility pipeline.
+4. [35 Cache textures and palettes](35_texture_cache.md) within the PSP memory budget.
+5. [36 Draw sprites, models and lighting](36_objects_and_lighting.md) with correct visibility and blending.
+6. [37 Composite the software HUD](37_hud_and_widescreen.md) and compare native 480×272 world rendering.
+7. [38 Optimize remaining CPU costs](38_remaining_frame_cost.md) using the new measurements.
+8. [39 Validate both FPS targets and frame pacing](39_hardware_validation.md) and test an optional evenly paced 30 FPS mode.

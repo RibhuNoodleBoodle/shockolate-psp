@@ -1,3 +1,4 @@
+#include "profile.h"
 #include "port/frame.h"
 #include "port/psp/ge.h"
 
@@ -96,6 +97,7 @@ int port_present_frame(const PortIndexedFrame *frame, const PortPalette256 *pal,
         return PORT_FRAME_ERR_GE;
     }
 
+    uint32_t start = profile_now();
     PortViewport vp;
     vp.screen_w = PORT_GE_SCREEN_W;
     vp.screen_h = PORT_GE_SCREEN_H;
@@ -225,13 +227,20 @@ int port_present_frame(const PortIndexedFrame *frame, const PortPalette256 *pal,
 
 #ifdef __PSP__
     sceGuDisable(GU_TEXTURE_2D);
+    profile_overlay();
 #endif
 
-    if (port_ge_finish(&g_present_ge) != PORT_GE_OK ||
-        port_ge_fence(&g_present_ge) != PORT_GE_OK ||
-        port_ge_swap(&g_present_ge) != PORT_GE_OK) {
+    if (port_ge_finish(&g_present_ge) != PORT_GE_OK)
         return PORT_FRAME_ERR_GE;
-    }
+    profile_add(PROF_SUBMIT, start);
+    start = profile_now();
+    if (port_ge_fence(&g_present_ge) != PORT_GE_OK)
+        return PORT_FRAME_ERR_GE;
+    profile_add(PROF_FENCE, start);
+    start = profile_now();
+    if (port_ge_swap(&g_present_ge) != PORT_GE_OK)
+        return PORT_FRAME_ERR_GE;
+    profile_add(PROF_SWAP, start);
 
     if (out_stats != NULL) {
         out_stats->strips_drawn = strips;

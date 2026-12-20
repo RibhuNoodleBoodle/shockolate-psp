@@ -483,6 +483,14 @@ frc *fr_place_view(frc *view, void *v_cam, void *cnvs, int pflags, char axis, in
     if (axis == 0)
         axis = FR_DEF_AXIS;
     fr->viewer_zoom = g3_get_zoom(axis, build_fix_angle(fov), wid, hgt);
+#ifdef PSP_FULL_GAME
+    // g3_get_zoom stores tan(FOV/2) scaled by the viewport's physical h/w.
+    // Preserve the original 4:3 vertical framing after stretching to 480x272.
+    // Apply the same scale to picking, but keep explicit and auxiliary cameras.
+    if (axis == 'X' && fr->fov == 0 && !(pflags & (FR_HACKCAM_MASK | FR_CURVIEW_MASK))) {
+        fr->viewer_zoom = fix_mul_div(fr->viewer_zoom, 480 * 3, 272 * 4);
+    }
+#endif
     fr->detail = _fr_default_detail; /* default to lowest detail level. */
     fr->last_detail = -1;            /* always need to init detail. */
     return (frc *)fr;
@@ -770,6 +778,19 @@ int fr_start_view(void) {
         g3_set_view_angles(&viewer_position, &viewer_orientation, ANGLE_ORDER, use_zoom);
 
     g3_set_bitmap_scale(fix_make(0, (int)(2048 / 3)), fix_make(0, (int)(2048 / 3)));
+#ifdef PSP_TEST_NEW_GAME
+    static int last_width;
+    if (_fr->xwid != last_width && (_fr->xwid == 320 || _fr->xwid == 268)) {
+        extern void psp_boot_trace(const char *);
+        fixang horizontal, vertical;
+        g3_get_FOV(&horizontal, &vertical);
+        char message[96];
+        snprintf(message, sizeof message, "projection: %dx%d angles=%u,%u", _fr->xwid, _fr->ywid,
+                 (unsigned)horizontal, (unsigned)vertical);
+        psp_boot_trace(message);
+        last_width = _fr->xwid;
+    }
+#endif
     //	g3_get_FOV(&x_fov,&y_fov);
     if (!(_fr->flags & FR_DOUBLEB_MASK))
         (*fr_mouse_hide)();

@@ -88,6 +88,11 @@ void mouse_look_toggle(void) {
         int mvelx, mvely;
         get_mouselook_vel(&mvelx, &mvely);
     } else {
+#ifdef PSP_FULL_GAME
+        // The nub now controls movement. Keep heading and level the view.
+        player_reset_eye();
+        mlook_vel_x = mlook_vel_y = 0;
+#endif
         SDL_SetRelativeMouseMode(SDL_FALSE);
 
         int w, h;

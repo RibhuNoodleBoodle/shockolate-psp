@@ -296,6 +296,12 @@ static void SetShockGlobals(void) {
     curr_sfx_vol = gShockPrefs.soSfxVolume;
     curr_alog_vol = gShockPrefs.soAudioLogVolume;
 
+#ifdef PSP_FULL_GAME
+    // The GE scales the complete 320x200 canvas. Ignore old desktop modes.
+    gShockPrefs.doVideoMode = 0;
+    gShockPrefs.doResolution = 0;
+    gShockPrefs.doUseQD = 0;
+#endif
     mode_id = gShockPrefs.doVideoMode;
     DoubleSize = (gShockPrefs.doResolution == 1); // Set this True for low-res.
     SkipLines = gShockPrefs.doUseQD;

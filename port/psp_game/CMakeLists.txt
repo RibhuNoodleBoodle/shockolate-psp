@@ -627,6 +627,7 @@ set(PSP_GAME_CORE_SRCS
 )
 
 add_library(psp_game_lib STATIC ${PSP_GAME_CORE_SRCS})
+target_include_directories(psp_game_lib PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
 target_include_directories(psp_game_lib BEFORE PUBLIC ${_SHIM_DIRS})
 target_compile_definitions(psp_game_lib PUBLIC SVGA_SUPPORT USE_SDL_MIXER=1)
 target_compile_options(psp_game_lib PRIVATE
@@ -639,6 +640,7 @@ shockolate_psp_apply_common_flags(psp_game_lib)
 
 add_executable(shockolate_psp_game
     "${CMAKE_CURRENT_LIST_DIR}/psp_shock.c"
+    "${CMAKE_CURRENT_LIST_DIR}/profile.c"
     "${CMAKE_CURRENT_LIST_DIR}/psp_bitmap.c"
     "${CMAKE_CURRENT_LIST_DIR}/psp_sound.c"
     "${CMAKE_CURRENT_LIST_DIR}/edms_bridge.cc"
@@ -717,4 +719,5 @@ create_pbp_file(
 option(PSP_TEST_NEW_GAME "Start a new game automatically on a disposable test installation" OFF)
 if(PSP_TEST_NEW_GAME)
     target_compile_definitions(shockolate_psp_game PRIVATE PSP_TEST_NEW_GAME=1)
+    target_compile_definitions(shockolate_psp_fr PRIVATE PSP_TEST_NEW_GAME=1)
 endif()
