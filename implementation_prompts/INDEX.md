@@ -31,3 +31,10 @@ After implementation authorization, run one file per gate in order. Each inherit
 * [M27 Campaign regression](27_campaign_regression.md) after M26.
 * [M28 Package and device](28_package_and_device.md) after M27.
 * [M29 Release record](29_release_record.md) after M28.
+
+## Full-game PSP fixes after M29
+
+Use the local `port/psp_game` target for these two prompts. The M29 harness exercises a different executable. These are pending fixes.
+
+* [30 Diagnose the silent boot log and close leaked files](30_psp_game_boot_trace_and_leaks.md) starts from the 20 December device log.
+* [31 Fix the menu-to-game resource load](31_psp_game_resource_loading.md) uses the measurements from 30 and verifies New Game and Continue.
